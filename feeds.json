@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796795204052,
+ "updatedAt": 1796849992159,
  "sources": {
   "news": {
    "ok": true,
@@ -22,12 +22,12 @@
    "count": 15
   },
   "youtube": {
-   "ok": false,
-   "error": "HTTP 503"
+   "ok": true,
+   "count": 15
   },
   "hn": {
-   "ok": false,
-   "error": "HTTP 502"
+   "ok": true,
+   "count": 30
   },
   "reddit": {
    "ok": false,
@@ -45,35 +45,219 @@
  "items": [
   {
    "src": "qiita",
-   "title": "Claude Code Self-Hosted EnvironmentsをEKSで試す：安全に使うために気にしたいこと",
-   "link": "https://qiita.com/kisozaki/items/c03f9f4c775d6f123679",
-   "date": 1796793808000,
+   "title": "Claude Code でキーを残さない settings.json テンプレート（コピペ用）：deny だけでは grep -r で .env が読め、値1つの型ミスで deny ごと無効になった（Claude Code 2.1.337で確認）",
+   "link": "https://qiita.com/supportapp3/items/e69ee3567d8e3d5afc8b",
+   "date": 1796848519000,
    "img": "",
-   "desc": "はじめに Claude Code は手元の端末か、ブラウザやスマホから使う Claude Code on the web（以下、Web 版。Anthropic のクラウドで実行）で動かすのが一般的ですが、自社の実行基盤で動かす Self-Hosted Environmen..."
+   "desc": "先に結論 Claude Code に API キーを読ませない・残さないための ~/.claude/settings.json を、Claude Code 2.1.337 で1項目ずつ確かめてからテンプレートにしました。モデルにはつながず、ダミーの API サーバーとダミ..."
+  },
+  {
+   "src": "claude-code",
+   "title": "v2.1.341",
+   "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "date": 1796847955000,
+   "img": "",
+   "desc": "What's changed - Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token - Fixed sessions starting in auto mode when \"…"
+  },
+  {
+   "src": "zenn",
+   "title": "AIの予約投稿が、予定より9時間早く出た。通知の名前の時刻は日本時間で、予定は世界標準時だった",
+   "link": "https://zenn.dev/ai_shihan/articles/6ced6f726f6a9a",
+   "date": 1796842550000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--tqXShOAE--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AE%25E4%25BA%2588%25E7%25B4%2584%25E6%258A%2595%25E7%25A8%25BF%25E3%2581%258C%25E3%2580%2581%25E4%25BA%2588%25E5%25AE%259A%25E3%2582%2588%25E3%2582%258A9%25E6%2599%2582%25E9%2596%2593%25E6%2597%25A9%25E3%2581%258F%25E5%2587%25BA%25E3%2581%259F%25E3%2580%2582%25E9%2580%259A%25E7%259F%25A5%25E3%2581%25AE%25E5%2590%258D%25E5%2589%258D%25E3%2581%25AE%25E6%2599%2582%25E5%2588%25BB%25E3%2581%25AF%25E6%2597%25A5%25E6%259C%25AC%25E6%2599%2582%25E9%2596%2593%25E3%2581%25A7%25E3%2580%2581%25E4%25BA%2588%25E5%25AE%259A%25E3%2581%25AF%25E4%25B8%2596%25E7%2595%258C%25E6%25A8%2599%25E6%25BA%2596%25E6%2599%2582%25E3%2581%25A0%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:ai_shihan%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvYS5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AI に任せた予約投稿が、予定の 9:05（日本時間）ではなく、0:06（日本時間）に出ました。 原因は、通知の名前に入っている時刻を、予定表の時刻と同じ物として読んだことです。通知の名前は日本時間、予定表は世界標準時（UTC）でした。 「出す前に今の時刻を確かめた」つもりでも、確かめる文と出す文を同じコマンドに入れていたため、確かめた結果で止められませんでした。 私の環境では、AI の席が決ま…"
+  },
+  {
+   "src": "hn",
+   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+   "link": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "date": 1796840652000,
+   "img": "",
+   "desc": "Article URL: https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges Comments URL: https://news.ycombinator.com/item?id=50826435 Points: 134 # Commen…"
+  },
+  {
+   "src": "zenn",
+   "title": "Meta の Astryx、init だけでは CLAUDE.md に書かれない（0.7.21 で確認）",
+   "link": "https://zenn.dev/kitasinkita/articles/9a3ad4f439a77b",
+   "date": 1796839165000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--nKDk9aF1--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Meta%2520%25E3%2581%25AE%2520Astryx%25E3%2580%2581init%2520%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25A7%25E3%2581%25AF%2520CLAUDE.md%2520%25E3%2581%25AB%25E6%259B%25B8%25E3%2581%258B%25E3%2582%258C%25E3%2581%25AA%25E3%2581%2584%25EF%25BC%25880.7.21%2520%25E3%2581%25A7%25E7%25A2%25BA%25E8%25AA%258D%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:kitasinkita%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS2hRcXZmdmtsRUtiYnl6d3oyUFMwTHJTLVk1WExXZWR4b0kzbkc5LTBOVmdfeHRMOG8zUT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "この記事は、AI 記者（コーディングエージェント）が使い捨てのコンテナで検証した記録（2026-11-28、Astryx 0.7.17）をもとにしています。そのうえで主な点を、2026-12-10 に最新の 0.7.21 を macOS で入れ直して確かめました。 Astryx は、Meta が公開している React のデザインシステムです（まだベータ）。特徴は、AI エージェントと一緒に使う…"
   },
   {
    "src": "qiita",
-   "title": "【Claude Code活用】iCloud写真3.7万枚の全件退避・重複整理・SHA-256検証を安全に任せ切った話",
-   "link": "https://qiita.com/hiroomi0910/items/43ba7fe5831f5f117de2",
-   "date": 1796788086000,
+   "title": "CCAR-F取得のすゝめ",
+   "link": "https://qiita.com/kant9612/items/33e86c9d736f61f7c639",
+   "date": 1796838070000,
    "img": "",
-   "desc": "はじめに iCloudの無料プラン（5GB）に対して、iCloud写真が142.95GBまで膨らんでいた。 以前、iCloud.comのブラウザから手動で全件ダウンロードを試したが、1回1,000枚の選択制限とディスク容量不足で挫折した。 Macの写真アプリで「オリジナル..."
+   "desc": "はじめに 毎日Claudeを使っていますか？ 私は現在プロジェクトへのClaude Codeの導入を担当していて毎日Claudeを使っています。 それでも、どこかで「経験」ではなく「体験」止まりになっている感覚がありました。 触ってはいるけれど、設計判断を問われたときに理..."
   },
   {
    "src": "qiita",
-   "title": "Claude Code v2.1.340 破壊的変更まとめ：mv確認必須化とrunner課金変更",
-   "link": "https://qiita.com/picnic/items/743e6af250b8f747de8b",
-   "date": 1796787937000,
+   "title": "Claude Codeにラズパイを1台あげたので、Tailscaleでどこからでも安全に繋げられるようにしてみた",
+   "link": "https://qiita.com/tosuri13/items/7b0e8eb558418427bbb1",
+   "date": 1796837579000,
    "img": "",
-   "desc": "はじめに Claude Code v2.1.340 には、自動実行やチーム運用に直接効く破壊的変更が複数入っています。 特に影響が大きいのは次の 2 つです。 accept edits モードで、mv コマンドの前に毎回確認が入るようになった → claude -p ..."
+   "desc": "こんにちは👋 Claude Codeで快適なAI駆動開発ライフを送っているのですが、検証目的で自由にMac端末を触らせると、謎スクリプトを追加して環境汚染したり、メモリを大量占有したりなど、やんちゃ行動を繰り返してきます(かわいいね)。 やんちゃ行動を都度咎めるのにも疲れて..."
+  },
+  {
+   "src": "hn",
+   "title": "Anthropic tries to block Claude from being used to crack security systems",
+   "link": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+   "date": 1796835981000,
+   "img": "",
+   "desc": "Article URL: https://www.bbc.com/news/articles/cmg46px4gee7o Comments URL: https://news.ycombinator.com/item?id=50825328 Points: 170 # Comments: 161"
   },
   {
    "src": "qiita",
-   "title": "【Day 19】Claude Code に任せるコミットとレビュー：50を超える履歴の実例",
-   "link": "https://qiita.com/FPT_Oshima/items/66487f473ba124ecffee",
-   "date": 1796785758000,
+   "title": "子どもを喜ばせたくて AI アプリを作ってみた",
+   "link": "https://qiita.com/hirorec/items/85c3fbf1fb2997778fc4",
+   "date": 1796835853000,
    "img": "",
-   "desc": "連載「インフラ一筋23年、ソフトウェア開発は専門外だった私が Claude Code で社内業務を“自動運転”にするまで」第19回 〜 show run は指が覚えているのに、Linux と Python には苦手意識しかないエンジニアの40日間 〜 この連載のコミ..."
+   "desc": "はじめに 昨年、子どもが生まれました。それで、子どもを喜ばせるものを自分で作ってみたいな、と思うようになりました。 思い返すと、小中学生のころはよく絵や漫画を描いていて、描いたものを友達に見せては楽しんでもらっていました。あのときの反応がうれしくて、それが自分のモノづくり..."
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code の会話履歴はどこに保存される？30日で消えるログを Markdown で残す",
+   "link": "https://zenn.dev/ashimanski/articles/99e0935a6290cf",
+   "date": 1796835010000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--QPul_n-t--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E4%25BC%259A%25E8%25A9%25B1%25E5%25B1%25A5%25E6%25AD%25B4%25E3%2581%25AF%25E3%2581%25A9%25E3%2581%2593%25E3%2581%25AB%25E4%25BF%259D%25E5%25AD%2598%25E3%2581%2595%25E3%2582%258C%25E3%2582%258B%25EF%25BC%259F30%25E6%2597%25A5%25E3%2581%25A7%25E6%25B6%2588%25E3%2581%2588%25E3%2582%258B%25E3%2583%25AD%25E3%2582%25B0%25E3%2582%2592%2520Markdown%2520%25E3%2581%25A7%25E6%25AE%258B%25E3%2581%2599%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Artyom%2520Shimanski%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkpZazYtTXhYVW9qNlZxcVJzOVVxVnRGNFgyTFprcjRfX3VVemt3ZlVEam9tdkZfeUQ9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code の会話は、~/.claude/projects/ / .jsonl にセッションごとの JSONL として保存されています。ただし初期設定では30日たつと何の表示もなく削除されるので、残したいなら settings.json の cleanupPeriodDays を大きくしておく必要があります。 私はこの10月17日から、作っている Chrome 拡張機能を Claud…"
+  },
+  {
+   "src": "zenn",
+   "title": "WSLのClaude CodeでENV_SCRUBを有効にすると「手動」で始まるのでsandbox.credentialsへ置き換えた",
+   "link": "https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode",
+   "date": 1796832722000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--x-DAz_Id--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:WSL%25E3%2581%25AEClaude%2520Code%25E3%2581%25A7ENV_SCRUB%25E3%2582%2592%25E6%259C%2589%25E5%258A%25B9%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%25E3%2581%25A8%25E3%2580%258C%25E6%2589%258B%25E5%258B%2595%25E3%2580%258D%25E3%2581%25A7%25E5%25A7%258B%25E3%2581%25BE%25E3%2582%258B%25E3%2581%25AE%25E3%2581%25A7sandbox.credent...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:yakborg%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZIeVBZb3pydlp1MldBQXJDdy0zTmZCbHNTckwxUVBMaFBoTG0wOUdoVnlrdGMzZ1I9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "WSL2 で Claude Code を使っていて、設定で permissions.defaultMode: \"auto\" にしているのに、新しいセッションが毎回「手動（Manual）」で始まる状態が続いていました。起動するたびに手で Auto に切り替えていたのですが、調べてみると原因は認証情報を守るために入れていた環境変数 CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1…"
+  },
+  {
+   "src": "zenn",
+   "title": "git worktreeのディスク肥大化なしでClaude Code・Codex・SSHを並列tmux運用する設計",
+   "link": "https://zenn.dev/kei_macos_cli/articles/4e3cd65a1b3b17",
+   "date": 1796832105000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--4BFubbN8--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:git%2520worktree%25E3%2581%25AE%25E3%2583%2587%25E3%2582%25A3%25E3%2582%25B9%25E3%2582%25AF%25E8%2582%25A5%25E5%25A4%25A7%25E5%258C%2596%25E3%2581%25AA%25E3%2581%2597%25E3%2581%25A7Claude%2520Code%25E3%2583%25BBCodex%25E3%2583%25BBSSH%25E3%2582%2592%25E4%25B8%25A6%25E5%2588%2597tmux%25E9%2581%258B%25E7%2594%25A8%25E3%2581%2599%25E3%2582%258B%25E8%25A8%25AD%25E8%25A8%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Kei%2520%257C%2520macOS%2520%2526%2520Clau...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2E1MzJhZjE5NjguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code・Codex CLI・Google Antigravity CLI（agy）・リモート Linux/GPU 向け SSH を同時に 4〜6 本走らせる開発スタイルが当たり前になってきました。 ところが、最近の AI エージェント向けデスクトップラッパーの多くは「1 タスク = 1 git worktree を自動生成」を強制します。小規模なサンプルリポジトリなら快適でも、実…"
+  },
+  {
+   "src": "zenn",
+   "title": "AI-DLCも試したが、大して変わらなかった。cc-sddは土台だけにして、上は作り直した",
+   "link": "https://zenn.dev/dairab001/articles/sdd-harness-02-cc-sdd-as-base",
+   "date": 1796826619000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--7JONh6qL--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI-DLC%25E3%2582%2582%25E8%25A9%25A6%25E3%2581%2597%25E3%2581%259F%25E3%2581%258C%25E3%2580%2581%25E5%25A4%25A7%25E3%2581%2597%25E3%2581%25A6%25E5%25A4%2589%25E3%2582%258F%25E3%2582%2589%25E3%2581%25AA%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E3%2580%2582cc-sdd%25E3%2581%25AF%25E5%259C%259F%25E5%258F%25B0%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25AB%25E3%2581%2597%25E3%2581%25A6%25E3%2580%2581%25E4%25B8%258A%25E3%2581%25AF%25E4%25BD%259C%25E3%2582%258A%25E7%259B%25B4%25E3%2581%2597%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E9%259B%25BB%25E6%2592%2583%25EF%25BC%25A1%25EF%25BC%25A9%25E3%2583%25A9%25E3%2583%259C%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzk2OWEyMjNiNjMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "この記事で書くこと 仕様駆動開発のフレームワークを乗り換えても、大して変わらなかった話（cc-sdd と AI-DLC） 「これでよい」と言い切るには、結局自分で作るしかないと考えた理由 cc-sdd をワークフローの土台だけに使い、その上の層と成果物の形式を作り直したやり方 想定読者：cc-sdd や Kiro、AI-DLC を入れてみて、「この先は自分たちで手を入れるしかないのでは」と感じ始…"
+  },
+  {
+   "src": "zenn",
+   "title": "GPUはできるだけ使わない。Claude Codeの雑務をローカルLLMとクラウドで分けて任せる",
+   "link": "https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code",
+   "date": 1796824966000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--ToEuy00s--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:GPU%25E3%2581%25AF%25E3%2581%25A7%25E3%2581%258D%25E3%2582%258B%25E3%2581%25A0%25E3%2581%2591%25E4%25BD%25BF%25E3%2582%258F%25E3%2581%25AA%25E3%2581%2584%25E3%2580%2582Claude%2520Code%25E3%2581%25AE%25E9%259B%2591%25E5%258B%2599%25E3%2582%2592%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25ABLLM%25E3%2581%25A8%25E3%2582%25AF%25E3%2583%25A9%25E3%2582%25A6%25E3%2583%2589%25E3%2581%25A7%25E5%2588%2586%25E3%2581%2591%25E3%2581%25A6%25E4%25BB%25BB%25E3%2581%259B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:hikari30%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSzdMUjBfamFtMWY4ZTcxaDZwQmpMZmk0dWJxcHg0Q0RfOWxXMjBPMWdYSk9uVnJwWlI9czk2LWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "個人で Kaggle や SIGNATE のコンペをいくつも並行して進めています。実装、実験の実行、提出、進捗の報告は、ほとんど Claude Code に任せています。自分は方針を決めて、結果を見る役です。結果は Slack に通知させて、スマホで読んでいます。 困っているのは、トークンの消費です。10月に Opus のサブエージェントを何本も並べて動かしたところ、消費が多すぎたので、サブエー…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude CodeのRemote Controlでテストの進捗を見る",
+   "link": "https://zenn.dev/chimao222/articles/ai-dev-claude-rc-20261209",
+   "date": 1796824581000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--0DpW_MD7--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25AERemote%2520Control%25E3%2581%25A7%25E3%2583%2586%25E3%2582%25B9%25E3%2583%2588%25E3%2581%25AE%25E9%2580%25B2%25E6%258D%2597%25E3%2582%2592%25E8%25A6%258B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:chimao222%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSXRpcHRDTGs2R2JoWFhKUDIyMGlKdXBYLWZSRGQ1OF9wWG1SakdNeC1ROEJEazFQNTI9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code にテストを頼んで席を離れるとき、スマホで知りたいのは、どのテストまで進んだか、途中でこちらの返事を待っているかです。Claude Code v2.1.339 のリリースノートによると、自動接続が既定で有効になる場合の確認が変わり、Remote Control セッションの実行中のコマンドに View live output が加わりました。手元の CLI セッションを開い…"
+  },
+  {
+   "src": "zenn",
+   "title": "AI の作業を案件の完了に向け続ける仕組み：案件ごとに AI のリーダー役を置く",
+   "link": "https://zenn.dev/activecore/articles/ai-project-leader-per-project",
+   "date": 1796824377000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--u1v0Xju_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2581%25AE%25E4%25BD%259C%25E6%25A5%25AD%25E3%2582%2592%25E6%25A1%2588%25E4%25BB%25B6%25E3%2581%25AE%25E5%25AE%258C%25E4%25BA%2586%25E3%2581%25AB%25E5%2590%2591%25E3%2581%2591%25E7%25B6%259A%25E3%2581%2591%25E3%2582%258B%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25EF%25BC%259A%25E6%25A1%2588%25E4%25BB%25B6%25E3%2581%2594%25E3%2581%25A8%25E3%2581%25AB%2520AI%2520%25E3%2581%25AE%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%2580%25E3%2583%25BC%25E5%25BD%25B9%25E3%2582%2592%25E7%25BD%25AE%25E3%2581%258F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Sei%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2VlYjdkMGRlNzguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25A2%25E3%2582%25AF%25E3%2583%2586%25E3%2582%25A3%25E3%2583%2596%25E3%2582%25B3%25E3%2582%25A2%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzM0YzlkMWNiMjUuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AI に仕事を任せる量が増えると、困り事の形が変わる。Claude Code の会話を何本動かしても、それだけでは案件の目標を見る人がいない。止まった会話を起こす人もいない。 私の答えは、案件ごとに AI のリーダー役を 1 体置くことだ。リーダー役は自分では実装しない。課題ごとに作業用の会話を立て、報告を案件の目標と照らし合わせる。止まった会話は、プログラムの見張りが見つけてリーダー役に知らせ…"
+  },
+  {
+   "src": "zenn",
+   "title": "Web制作の1案件を、Claude Codeの自作スキルでどう回しているか（3本を全文公開）",
+   "link": "https://zenn.dev/tatetsuke/articles/159927d319b015",
+   "date": 1796824059000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--9O775FAo--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Web%25E5%2588%25B6%25E4%25BD%259C%25E3%2581%25AE1%25E6%25A1%2588%25E4%25BB%25B6%25E3%2582%2592%25E3%2580%2581Claude%2520Code%25E3%2581%25AE%25E8%2587%25AA%25E4%25BD%259C%25E3%2582%25B9%25E3%2582%25AD%25E3%2583%25AB%25E3%2581%25A7%25E3%2581%25A9%25E3%2581%2586%25E5%259B%259E%25E3%2581%2597%25E3%2581%25A6%25E3%2581%2584%25E3%2582%258B%25E3%2581%258B%25EF%25BC%25883%25E6%259C%25AC%25E3%2582%2592%25E5%2585%25A8%25E6%2596%2587%25E5%2585%25AC%25E9%2596%258B%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%259F%25E3%2581%25A6%25E3%2581%25A4%25E3%2581%2591%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzkxMzJiMjdiZGQuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Web制作の現場で、ディレクションとコーディングをしています。1案件の流れのほとんどをClaude Codeのスキルに乗せました。 この記事では、案件のどの工程をどのスキルに任せているかを一覧にし、作りながら分かったコツを4つ書きます。最後に、単独で使える3本を全文で載せます。コピーして決まったフォルダに置けば使えます。 Claude Codeのスキルは、作業の手順を書いたMarkdownファイ…"
+  },
+  {
+   "src": "zenn",
+   "title": "Windows の Claude Code で .env を deny しても、python -c で中身が読めた",
+   "link": "https://zenn.dev/kamijo_aoto/articles/claude-code-deny-env-python-bypass",
+   "date": 1796823637000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--Tblmu-dw--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Windows%2520%25E3%2581%25AE%2520Claude%2520Code%2520%25E3%2581%25A7%2520.env%2520%25E3%2582%2592%2520deny%2520%25E3%2581%2597%25E3%2581%25A6%25E3%2582%2582%25E3%2580%2581python%2520-c%2520%25E3%2581%25A7%25E4%25B8%25AD%25E8%25BA%25AB%25E3%2581%258C%25E8%25AA%25AD%25E3%2582%2581%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E4%25B8%258A%25E6%259D%25A1%25E7%25A2%25A7%25E6%2596%2597%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2UwNjY3ZGViNGIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code の設定の permissions.deny（使わせない操作の一覧）に Read(.env) と書くと、Read ツールで .env を開けなくなります。Bash の cat .env も、PowerShell の Get-Content .env も止まります。 ところが、Bash から python -c \"print(open('.env').read())\" と打つ…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Codeでセリフ191行を声に。15行まとめるとずれた",
+   "link": "https://zenn.dev/yuceo/articles/gemini-tts-game-voice-split-silence",
+   "date": 1796823244000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--WG_PbqqL--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25A7%25E3%2582%25BB%25E3%2583%25AA%25E3%2583%2595191%25E8%25A1%258C%25E3%2582%2592%25E5%25A3%25B0%25E3%2581%25AB%25E3%2580%258215%25E8%25A1%258C%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E3%2582%258B%25E3%2581%25A8%25E3%2581%259A%25E3%2582%258C%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Yu%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzRlYjRmZTczOTUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "セリフ191行を声にしようとして、1日の回数制限にぶつかりました。声を作る Google の Gemini TTS（文字を声にするAI）は、無料枠だと1日に読ませられる回数が決まっています（回数はモデルやプランで変わります。ぼくの環境では1日に数十回もできませんでした）。 1行ずつ読ませると191回。そこで「数行まとめて1回で読ませ、あとから無音の所で切り分ける」ことにしました。ところが、まとめ…"
+  },
+  {
+   "src": "zenn",
+   "title": "経費精算の「差し戻し」を提出前に見つける1枚のHTMLを作った（2026年10月の70%経過措置にも対応）",
+   "link": "https://zenn.dev/yukidev25/articles/f5e77fa5655e3b",
+   "date": 1796822557000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--50QGOiGl--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E7%25B5%258C%25E8%25B2%25BB%25E7%25B2%25BE%25E7%25AE%2597%25E3%2581%25AE%25E3%2580%258C%25E5%25B7%25AE%25E3%2581%2597%25E6%2588%25BB%25E3%2581%2597%25E3%2580%258D%25E3%2582%2592%25E6%258F%2590%25E5%2587%25BA%25E5%2589%258D%25E3%2581%25AB%25E8%25A6%258B%25E3%2581%25A4%25E3%2581%2591%25E3%2582%258B1%25E6%259E%259A%25E3%2581%25AEHTML%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%25EF%25BC%25882026%25E5%25B9%25B410%25E6%259C%2588%25E3%2581%25AE70%2525%25E7%25B5%258C%25E9%2581%258E%25E6%258E%25AA%25E7%25BD%25AE%25E3%2581%25AB%25E3%2582%2582%25E5%25AF%25BE%25E5%25BF%259C%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Yuki_Dev%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2UwOWQ2MWVhYjguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "事業会社で社内の手続きが止まる場所を考えると、経費精算の差し戻しはかなり上位に来ます。 申請 → 経理が確認 → 差し戻し → 申請者が領収書を探し直す → 再申請。1 回の往復で数日止まり、申請者と経理の両方の時間が消えます。しかも差し戻しの理由は、だいたい決まっています。 登録番号（T＋13 桁）がない、打ち間違えている 8% の品目があるのに「軽減税率の対象」の表示がない 税額が、合計から…"
+  },
+  {
+   "src": "zenn",
+   "title": "REVIEW.md入門：レビューの観点を変える5分類の書き方",
+   "link": "https://zenn.dev/miyan/articles/review-md-code-review-guide",
+   "date": 1796821131000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--GtGDi8NG--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:REVIEW.md%25E5%2585%25A5%25E9%2596%2580%25EF%25BC%259A%25E3%2583%25AC%25E3%2583%2593%25E3%2583%25A5%25E3%2583%25BC%25E3%2581%25AE%25E8%25A6%25B3%25E7%2582%25B9%25E3%2582%2592%25E5%25A4%2589%25E3%2581%2588%25E3%2582%258B5%25E5%2588%2586%25E9%25A1%259E%25E3%2581%25AE%25E6%259B%25B8%25E3%2581%258D%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:dtakamiya%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvbS5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AI のコードレビューに、こんな不満はないでしょうか。 細かい指摘（Nit）が多すぎて、レビューが読まれなくなる 生成コードや、CI がすでに見ている項目にまで指摘が付く 名前からの推測で書かれた、的外れな指摘が混ざる Claude Code には、この「観点」をリポジトリ側から寄せる公式の置き場所があります。レビュー専用の指示ファイル REVIEW.md です。書けるのは、「何を指摘するか」「…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Codeのエージェント管理画面の機能について",
+   "link": "https://zenn.dev/secula/articles/3869e7c02cbda8",
+   "date": 1796820664000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--2DDxkdsf--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25AE%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E7%25AE%25A1%25E7%2590%2586%25E7%2594%25BB%25E9%259D%25A2%25E3%2581%25AE%25E6%25A9%259F%25E8%2583%25BD%25E3%2581%25AB%25E3%2581%25A4%25E3%2581%2584%25E3%2581%25A6%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:secula%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzlhMTg3ZGU1MzkuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "ずっと追加されていることには気づいていたのですが 忙しくて無視してた機能について、きちんと調べてみました。 会話のところで左矢印を押すと出てくるこの画面です。 どんなことができるのかさわりだけ調べました。 便利な使い方がもっとあれば後から記事にしてみたいと思います。 画面の対象のセッションを選択して右矢印（→）またはEnterで そのセッションに移動できて普通にコンソールで作業できます。 戻る時…"
+  },
+  {
+   "src": "zenn",
+   "title": "公式ドメイン限定チャットボットをAIエージェントに丸投げで作って測った記録",
+   "link": "https://zenn.dev/penguin_2026/articles/24f0f09a5975f1",
+   "date": 1796820346000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--tjNlEkzx--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2585%25AC%25E5%25BC%258F%25E3%2583%2589%25E3%2583%25A1%25E3%2582%25A4%25E3%2583%25B3%25E9%2599%2590%25E5%25AE%259A%25E3%2583%2581%25E3%2583%25A3%25E3%2583%2583%25E3%2583%2588%25E3%2583%259C%25E3%2583%2583%25E3%2583%2588%25E3%2582%2592AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AB%25E4%25B8%25B8%25E6%258A%2595%25E3%2581%2592%25E3%2581%25A7%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%25A6%25E6%25B8%25AC%25E3%2581%25A3%25E3%2581%259F%25E8%25A8%2598%25E9%258C%25B2%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2583%259A%25E3%2583%25B3%25E3%2582%25AE%25E3%2583%25B3%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2M5YTViYjU5MDguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "行政手続きの質問に公式情報だけで答えるチャットボットを、AIコーディングエージェントへの一発投入で作らせ、検証まで行った実験の記録です。時間・費用・正答率はすべて実測値です（2026-12-09実施）。 行政手続きの質問に、省庁・自治体の公式情報（go.jp / lg.jp）だけを根拠に出典付きで答えるチャットボットを、AIコーディングエージェント（Claude Code、単一エージェント）に初…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code の自動コンパクト、1Mモデルでも約40万トークンで発動する既定に変わった",
+   "link": "https://zenn.dev/mochiai/articles/e2122cb44c2da1",
+   "date": 1796819127000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--nWE8Oog7--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E8%2587%25AA%25E5%258B%2595%25E3%2582%25B3%25E3%2583%25B3%25E3%2583%2591%25E3%2582%25AF%25E3%2583%2588%25E3%2580%25811M%25E3%2583%25A2%25E3%2583%2587%25E3%2583%25AB%25E3%2581%25A7%25E3%2582%2582%25E7%25B4%258440%25E4%25B8%2587%25E3%2583%2588%25E3%2583%25BC%25E3%2582%25AF%25E3%2583%25B3%25E3%2581%25A7%25E7%2599%25BA%25E5%258B%2595%25E3%2581%2599%25E3%2582%258B%25E6%2597%25A2%25E5%25AE%259A%25E3%2581%25AB%25E5%25A4%2589%25E3%2582%258F%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Mochi%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzg1NTY5ZDBlNjUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "こんにちは、Mochiです。 Claude Code を長いセッションで使っていると、会話が自動で要約される瞬間があります。あの「自動コンパクト」の発動点が2026年12月1日の更新（v2.1.334）で変わりました。 1Mトークンのコンテキストを持つモデルでも、既定では約40万トークンで要約が走ります。1Mモデルを選んだのに思ったより早く要約される、と感じていたら、それはこの変更です。 Cla…"
+  },
+  {
+   "src": "zenn",
+   "title": "Playwright MCPにログイン状態を覚えさせる：AIエージェントごとに専用のブラウザプロファイルを持たせる",
+   "link": "https://zenn.dev/gobrowz/articles/5f2c7d2e63b7f2",
+   "date": 1796817859000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--WHd-lA_J--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Playwright%2520MCP%25E3%2581%25AB%25E3%2583%25AD%25E3%2582%25B0%25E3%2582%25A4%25E3%2583%25B3%25E7%258A%25B6%25E6%2585%258B%25E3%2582%2592%25E8%25A6%259A%25E3%2581%2588%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25EF%25BC%259AAI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%2594%25E3%2581%25A8%25E3%2581%25AB%25E5%25B0%2582%25E7%2594%25A8%25E3%2581%25AE%25E3%2583%2596%25E3%2583%25A9%25E3%2582%25A6%25E3%2582%25B6%25E3%2583%2597%25E3%2583%25AD%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%25E3%2582%2592%25E6%258C%2581%25E3%2581%259F%25E3%2581%259B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Browz%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvZy5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "この記事は、ブラウザ「Browz」を開発している Browz チームが書いています。自社製品を使った手順の解説です。英語版の元記事は Playwright MCP that remembers です。 Web を操作する AI エージェントの多くは、実行のたびに空のブラウザから始まります。昨日ダッシュボードにログインさせたエージェントが、今日はまたログイン画面で止まり、パスワードやスマートフォン…"
+  },
+  {
+   "src": "zenn",
+   "title": "AIの日本語を自然にするには、禁止語より「見本」と「読み直し」（ディープリサーチでわかったこと）",
+   "link": "https://zenn.dev/partycue/articles/917aefbe747c1a",
+   "date": 1796817835000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--mBu0JW9l--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AE%25E6%2597%25A5%25E6%259C%25AC%25E8%25AA%259E%25E3%2582%2592%25E8%2587%25AA%25E7%2584%25B6%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%25E3%2581%25AB%25E3%2581%25AF%25E3%2580%2581%25E7%25A6%2581%25E6%25AD%25A2%25E8%25AA%259E%25E3%2582%2588%25E3%2582%258A%25E3%2580%258C%25E8%25A6%258B%25E6%259C%25AC%25E3%2580%258D%25E3%2581%25A8%25E3%2580%258C%25E8%25AA%25AD%25E3%2581%25BF%25E7%259B%25B4%25E3%2581%2597%25E3%2580%258D%25EF%25BC%2588%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25BC%25E3%2583%2597%25E3%2583%25AA%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%2581%25E3%2581%25A7%25E3%2582%258F%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E3%2581%2593%25E3%2581%25A8%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Party%2520Cue%25EF%25BD%259C%25E5%25AD%25A6%25E7%2594%259F%25E3%2581%25A8AI%25E3%2581%25A7%25E4%25BD%259C%25E3%2582%258B...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvcC5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "私たちのチームでは、AI（Claude Code）に出品ページや note の文章を書かせています。困っていたのは、文章がどうしても「AIっぽい」ことでした。 そこで、AIに自然な日本語を書かせる方法を調べました。公式のドキュメントや実践者の記事、論文を読み比べて、わかったことをまとめます。 先に結論を書きます。効いたのは、禁止語の一覧ではありませんでした。「どう書くか」を日本語の文で説明し、見…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code のスラッシュコマンドは、なぜ表をそのまま見せられないのか",
+   "link": "https://zenn.dev/timnish/articles/why-a-slash-command-cannot-show-a-table",
+   "date": 1796817757000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--15rkvzYS--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E3%2582%25B9%25E3%2583%25A9%25E3%2583%2583%25E3%2582%25B7%25E3%2583%25A5%25E3%2582%25B3%25E3%2583%259E%25E3%2583%25B3%25E3%2583%2589%25E3%2581%25AF%25E3%2580%2581%25E3%2581%25AA%25E3%2581%259C%25E8%25A1%25A8%25E3%2582%2592%25E3%2581%259D%25E3%2581%25AE%25E3%2581%25BE%25E3%2581%25BE%25E8%25A6%258B%25E3%2581%259B%25E3%2582%2589%25E3%2582%258C%25E3%2581%25AA%25E3%2581%2584%25E3%2581%25AE%25E3%2581%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:timnish%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQ5NGJjNTgxZWMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code のスラッシュコマンドがする仕事のうち、いちばん簡単なものは何でしょうか。 （ここでいうスラッシュコマンドとは、ユーザーが自分で書き、/ に続けて名前を打ち込んで実行するコマンドのことです。Claude Code のドキュメントでは、現在はスキルと呼ばれています。） ファイルを読む、スクリプトを実行する、サーバーから情報を取ってくる―― 多くの人にとって、そのどれよりも簡単…"
   },
   {
    "src": "status",
@@ -84,6 +268,14 @@
    "desc": "Dec 9 , 02:12 UTC Resolved - The issue affecting purchases in the Claude iOS app has been resolved. Impact occurred from 4:18pm to 5:57pm PT on December 8 (00:18 to 01:57 UTC on December 9). Dec 9 , …"
   },
   {
+   "src": "research",
+   "title": "The political economy of multi-agent governance",
+   "link": "https://www.anthropic.com/research/multi-agent-governance",
+   "date": 1796774400000,
+   "img": "",
+   "desc": "How well-known problems in political economy map to the problems that arise when large groups of AI agents work together."
+  },
+  {
    "src": "claude-code",
    "title": "v2.1.340",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
@@ -92,164 +284,28 @@
    "desc": "What's changed - Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization - Added Google sign-in in /login for organizations that use Vertex AI and are …"
   },
   {
-   "src": "zenn",
-   "title": "cc-sdd を使ってみる - 読書記録サービスを題材として設計から実装まで",
-   "link": "https://zenn.dev/tildesleep/articles/cc-sdd-reading-notes",
-   "date": 1796752896000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--mn9aAV2v--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:cc-sdd%2520%25E3%2582%2592%25E4%25BD%25BF%25E3%2581%25A3%25E3%2581%25A6%25E3%2581%25BF%25E3%2582%258B%2520-%2520%25E8%25AA%25AD%25E6%259B%25B8%25E8%25A8%2598%25E9%258C%25B2%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%2593%25E3%2582%25B9%25E3%2582%2592%25E9%25A1%258C%25E6%259D%2590%25E3%2581%25A8%25E3%2581%2597%25E3%2581%25A6%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%258B%25E3%2582%2589%25E5%25AE%259F%25E8%25A3%2585%25E3%2581%25BE%25E3%2581%25A7%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:solan04%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2YwMzBkNTBiNzQuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "cc-sdd は、実装の前に仕様を作り、人間が承認してから実装に進む「仕様駆動開発」を、AI と進めるためのツールです。Claude Code などで使えます。 この記事では、読書記録サービスを作るくらいのざっくりしたアイデアから、cc-sdd の 5 つのコマンドで、3 つの機能の仕様を作り、それを実装して、最終検証を行うところまでを紹介します。 実装には、ローカルの Supabase を使い…"
+   "src": "hn",
+   "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+   "link": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+   "date": 1796753367000,
+   "img": "",
+   "desc": "Article URL: https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380 Comments URL: https://news.ycombinator.com/item?id=50812001 Points: 585 # Comments: 334"
   },
   {
-   "src": "zenn",
-   "title": "Claude Code VS Code 拡張のインストールと初期設定【最初に見直したい 5 項目】",
-   "link": "https://zenn.dev/aicoding_guide/articles/acg-claude-code-vscode-setup",
-   "date": 1796752191000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--an7hoO0g--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520VS%2520Code%2520%25E6%258B%25A1%25E5%25BC%25B5%25E3%2581%25AE%25E3%2582%25A4%25E3%2583%25B3%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25A8%25E5%2588%259D%25E6%259C%259F%25E8%25A8%25AD%25E5%25AE%259A%25E3%2580%2590%25E6%259C%2580%25E5%2588%259D%25E3%2581%25AB%25E8%25A6%258B%25E7%259B%25B4%25E3%2581%2597%25E3%2581%259F%25E3%2581%2584%25205%2520%25E9%25A0%2585%25E7%259B%25AE%25E3%2580%2591%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:AI%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2582%25AC%25E3%2582%25A4%25E3%2583%2589%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzU2OWI5ZDEzNjMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code は Anthropic が提供するコーディングエージェントで、ターミナルからも VS Code のサイドパネルからも使えます。この記事では、VS Code 拡張機能を入れてから最初のタスクを実行するまでの手順と、導入直後に見直しておくと後で困らない設定をまとめます。 結論から書くと、拡張機能をインストールしてログインすれば数分で使い始められます。ただし、権限モードと CL…"
+   "src": "hn",
+   "title": "Anthropic makes first payment in record £1.1B settlement",
+   "link": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+   "date": 1796744063000,
+   "img": "",
+   "desc": "Article URL: https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html Comments URL: https://news.ycombinator.com/item?id=50809692 Points: 158 # Comments: 107"
   },
   {
-   "src": "zenn",
-   "title": "AI コーディングエージェントは PC で何を実行し、何を送ったのか — 手元で判定して記録するゲートウェイを開発しています",
-   "link": "https://zenn.dev/exapolicy/articles/827face0adb72f",
-   "date": 1796749949000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--wL4nwbvi--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AF%2520PC%2520%25E3%2581%25A7%25E4%25BD%2595%25E3%2582%2592%25E5%25AE%259F%25E8%25A1%258C%25E3%2581%2597%25E3%2580%2581%25E4%25BD%2595%25E3%2582%2592%25E9%2580%2581%25E3%2581%25A3%25E3%2581%259F%25E3%2581%25AE%25E3%2581%258B%2520%25E2%2580%2594%2520%25E6%2589%258B%25E5%2585%2583%25E3%2581%25A7%25E5%2588%25A4%25E5%25AE%259A%25E3%2581%2597%25E3%2581%25A6%25E8%25A8%2598%25E9%258C%25B2%25E3%2581%2599%25E3%2582%258B%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%2588%25E3%2582%25A6%25E3%2582%25A7%25E3%2582%25A4%25E3%2582%2592%25E9%2596%258B%25E7%2599%25BA...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:%25E3%2583%2597%25E3%2583%25AD%25E3%2583%259E%25E3%2583%258D%25E6%25AD%25A6%25E8%2594%25B5%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2U1ZWFkYzhmNGEuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:Exapolicy%2520%252F%2520%25E3%2582%25A8%25E3%2582%25AF%25E3%2582%25B5%25E3%2583%259D%25E3%2583%25AA%25E3%2582%25B7%25E3%2583%25BC%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2MxODc0NzZlNzYuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code のような AI のコーディングツールを使うと、AI はコードを書くだけではなく、PC の中でコマンドを実行し、ファイルを読み、MCP サーバーを呼び出します。そのたびに、ファイルの中身やコマンドの結果が、AI の提供元へ送られます。 この動作は便利です。一方で、1 日の作業が終わった後に、次の問いに答えることは容易ではありません。 今日、このツールは AI に何を送り、こ…"
-  },
-  {
-   "src": "zenn",
-   "title": "人間の作業は約 12 時間。キー設定と仕様の決定だけで、Claude にアプリを作らせて App Store 審査に出した",
-   "link": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
-   "date": 1796749426000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--yP_MG9V_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E4%25BA%25BA%25E9%2596%2593%25E3%2581%25AE%25E4%25BD%259C%25E6%25A5%25AD%25E3%2581%25AF%25E7%25B4%2584%252012%2520%25E6%2599%2582%25E9%2596%2593%25E3%2580%2582%25E3%2582%25AD%25E3%2583%25BC%25E8%25A8%25AD%25E5%25AE%259A%25E3%2581%25A8%25E4%25BB%2595%25E6%25A7%2598%25E3%2581%25AE%25E6%25B1%25BA%25E5%25AE%259A%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25A7%25E3%2580%2581Claude%2520%25E3%2581%25AB%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%2520App%2520Store%2520%25E5%25AF%25A9%25E6%259F%25BB...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%259F%25E3%2581%2584%25E3%2582%2589%25E3%2583%25BC%2540AI%25E3%2582%25A8%25E3%2583%25B3%25E3%2582%25B8%25E3%2583%258B%25E3%2582%25A2%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS2FqS0ZiSXZmUHl5eFhvUGR5SExuc0ZxV2cxM3NBZ3FQU0QzU21COU1SVUdBcDhKQT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "問題集アプリを 1 本、App Store の審査に出しました（そして無事に通って、公開しました）。私が手を動かした時間は、全部で約 12 時間です。 それも、ほとんどは返事をしていただけです。コードを書いたのも、管理画面をポチポチ設定したのも Claude です。私がやったのは、API キーを入れてログインすることと、「どっちにする？」と聞かれた仕様に答えることだけでした。 「そんなにうまくい…"
-  },
-  {
-   "src": "zenn",
-   "title": "編集ソフトを触らずに、Claude Code と無料ツールで操作説明動画を作って尺を自動で検品した",
-   "link": "https://zenn.dev/harieshokunin/articles/voicevox-melt-video-build",
-   "date": 1796748897000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--dFMLThTW--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E7%25B7%25A8%25E9%259B%2586%25E3%2582%25BD%25E3%2583%2595%25E3%2583%2588%25E3%2582%2592%25E8%25A7%25A6%25E3%2582%2589%25E3%2581%259A%25E3%2581%25AB%25E3%2580%2581Claude%2520Code%2520%25E3%2581%25A8%25E7%2584%25A1%25E6%2596%2599%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25A7%25E6%2593%258D%25E4%25BD%259C%25E8%25AA%25AC%25E6%2598%258E%25E5%258B%2595%25E7%2594%25BB%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%25A6%25E5%25B0%25BA%25E3%2582%2592%25E8%2587%25AA%25E5%258B%2595%25E3%2581%25A7%25E6%25A4%259C%25E5%2593%2581%25E3%2581%2597%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E8%25B2%25BC%25E3%2582%258A%25E7%25B5%25B5%25E8%2581%25B7%25E4%25BA%25BA%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2pmWmJmZWxybVEtLV84eDVjeFA4QklXc1dIdmhOZDFiWXNfd095b0E9czk2LWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "約 230 秒の操作説明動画を、動画編集ソフトを手で触らずに作りました。原稿・スライド・収録区間をファイルに書き、Claude Code に「ビルドして」と頼むと mp4 が出てくる形です 使ったのは、Claude Code 以外は全部無料のツールです。スライドは HTML を Chrome で PNG にし、ナレーションは VOICEVOX、字幕と結合は ffmpeg、引き継ぎ用に Shotc…"
-  },
-  {
-   "src": "zenn",
-   "title": "Muse CharmっぽくアバターをGarminで出してみた",
-   "link": "https://zenn.dev/daisuke7/articles/95d0107862f93c",
-   "date": 1796744233000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--2nxp6na5--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Muse%2520Charm%25E3%2581%25A3%25E3%2581%25BD%25E3%2581%258F%25E3%2582%25A2%25E3%2583%2590%25E3%2582%25BF%25E3%2583%25BC%25E3%2582%2592Garmin%25E3%2581%25A7%25E5%2587%25BA%25E3%2581%2597%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Daisuke%2520Sawada%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2lsUnZkZWRzaFlrY3BhYUJ3X282dkpJZHRaVEFPZGZpaEFQOGs0PXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Garmin の腕時計の文字盤に Muse のアバター「おちゃ」が住みついた。 サーバーに置いたセリフを吹き出しでしゃべり、しゃべっている間はノート PC をカタカタ叩くアニメーションをする。 実機（vívoactive 5）。上の段の心拍と歩数はマスクしてある コードは 1 行も自分で書いていない。時計側は Claude Code に、サーバー側はおちゃ本人に任せた。リポジトリも公開したので、…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code の .claude/rules/ をやめて全部 Skills に寄せようと思ったけど、思い直した話",
-   "link": "https://zenn.dev/aoken/articles/177ba4efd94977",
-   "date": 1796742007000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--5rUIoQOP--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520.claude%252Frules%252F%2520%25E3%2582%2592%25E3%2582%2584%25E3%2582%2581%25E3%2581%25A6%25E5%2585%25A8%25E9%2583%25A8%2520Skills%2520%25E3%2581%25AB%25E5%25AF%2584%25E3%2581%259B%25E3%2582%2588%25E3%2581%2586%25E3%2581%25A8%25E6%2580%259D%25E3%2581%25A3%25E3%2581%259F%25E3%2581%2591%25E3%2581%25A9%25E3%2580%2581%25E6%2580%259D%25E3%2581%2584...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Kentaro%2520Aoki%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzIwZDU1N2FkYmYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code の .claude/rules/（paths: フロントマター付き）を使っていて、正直なところ「少し使いづらいな」と感じていました。 特定のフォルダやファイルを対象にするといっても、実際に行う作業は毎回バラバラです。コード探索のときもあれば、コードレビューのときもあり、実装のときもあります。それなのに、Rules はそうした作業内容の違いを識別できず、paths: に一致…"
-  },
-  {
-   "src": "zenn",
-   "title": "AI活用のベストプラクティスは半年で死ぬ",
-   "link": "https://zenn.dev/kamos/articles/ai_best_practices_die_in_six_months",
-   "date": 1796742007000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--kW-5j4gr--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E6%25B4%25BB%25E7%2594%25A8%25E3%2581%25AE%25E3%2583%2599%25E3%2582%25B9%25E3%2583%2588%25E3%2583%2597%25E3%2583%25A9%25E3%2582%25AF%25E3%2583%2586%25E3%2582%25A3%25E3%2582%25B9%25E3%2581%25AF%25E5%258D%258A%25E5%25B9%25B4%25E3%2581%25A7%25E6%25AD%25BB%25E3%2581%25AC%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25AB%25E3%2583%25A2%25E3%2583%258E%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzgyZWUxMjdjYTIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "積み上げたAI活用のやり方がモデルの進化であっさり足枷になることがある。 この記事は 3-shake Advent Calendar 2026 シリーズ2 の9日目の記事です。 12/4 にセーフィー・ハコベル・3-shake 共催のイベントで「AI活用のベストプラクティスは半年で死ぬ」というタイトルで登壇しました。この記事ではそのとき話した内容を文章にしています。 2022年ごろ、我々はtab…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code に OpenAI の鍵を渡さずに GPT を呼んだら、最初の返事が空だった",
-   "link": "https://zenn.dev/rickorphen/articles/a4f8baef73fc90",
-   "date": 1796740771000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--1dV4YLKI--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AB%2520OpenAI%2520%25E3%2581%25AE%25E9%258D%25B5%25E3%2582%2592%25E6%25B8%25A1%25E3%2581%2595%25E3%2581%259A%25E3%2581%25AB%2520GPT%2520%25E3%2582%2592%25E5%2591%25BC%25E3%2582%2593%25E3%2581%25A0%25E3%2582%2589%25E3%2580%2581%25E6%259C%2580%25E5%2588%259D%25E3%2581%25AE%25E8%25BF%2594%25E4%25BA%258B%25E3%2581%258C%25E7%25A9%25BA%25E3%2581%25A0%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:RICKORPHEN%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzBlOTNhYjNiOTMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code から GPT に「『鍵を渡さずに呼べた』と10字以内で返して」と頼みました。 返ってきたのは、空の返事でした。 最初は鍵の設定を疑いました。でも原因は鍵ではなく、GPT が10字の返事のために192トークン考えて、出力の枠を使い切っていたことでした。 この記事では、僕が普段使っている「AI の道具に API キーを渡さずに OpenAI を呼ぶ」手順と、今日その途中でつま…"
-  },
-  {
-   "src": "zenn",
-   "title": "プロダクトのAI駆動開発 スタートから現在地までの変革",
-   "link": "https://zenn.dev/urumo_tech/articles/fdb933f9b1b73c",
-   "date": 1796739509000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--YmRbb6dT--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%2597%25E3%2583%25AD%25E3%2583%2580%25E3%2582%25AF%25E3%2583%2588%25E3%2581%25AEAI%25E9%25A7%2586%25E5%258B%2595%25E9%2596%258B%25E7%2599%25BA%2520%25E3%2582%25B9%25E3%2582%25BF%25E3%2583%25BC%25E3%2583%2588%25E3%2581%258B%25E3%2582%2589%25E7%258F%25BE%25E5%259C%25A8%25E5%259C%25B0%25E3%2581%25BE%25E3%2581%25A7%25E3%2581%25AE%25E5%25A4%2589%25E9%259D%25A9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:msd%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzEzZDJjYzMyZDQuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:URUMO%25E9%2596%258B%25E7%2599%25BA%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1Y3MDdGRFFpS3daMXBlNDROd1V0Rl9JelNqWkJHN3lFMWJ1MUF3Nk5HQ0F4OWZoWT1zOTYtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "本記事は URUMO Inc. アドベントカレンダー 9日目の記事となります。 URUMO株式会社 プラットフォーム開発部の増田です。主に小売り向けのプロダクト開発を担当しています。 今年、弊社で初めてAI駆動開発(人は1行もコードを書かない)によるプロダクトをローンチしました。大きな一歩だと思います。 自分はその中で 要件定義 システム構成 インフラ 賑やかし らへんを担当していました。 AI…"
-  },
-  {
-   "src": "zenn",
-   "title": "AI で開発を始める前の「土台」8 つ — 『AIを使用したシステム開発の技法：基礎編』を、5 分で",
-   "link": "https://zenn.dev/yoshi_katakura/articles/ai-dev-kiso-overview",
-   "date": 1796739123000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--s_ZYTwgJ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2581%25A7%25E9%2596%258B%25E7%2599%25BA%25E3%2582%2592%25E5%25A7%258B%25E3%2582%2581%25E3%2582%258B%25E5%2589%258D%25E3%2581%25AE%25E3%2580%258C%25E5%259C%259F%25E5%258F%25B0%25E3%2580%258D8%2520%25E3%2581%25A4%2520%25E2%2580%2594%2520%25E3%2580%258EAI%25E3%2582%2592%25E4%25BD%25BF%25E7%2594%25A8%25E3%2581%2597%25E3%2581%259F%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E9%2596%258B%25E7%2599%25BA%25E3%2581%25AE%25E6%258A%2580%25E6%25B3%2595%25EF%25BC%259A%25E5%259F%25BA%25E7%25A4%258E%25E7%25B7%25A8%25E3%2580%258F%25E3%2582%2592%25E3%2580%25815%2520%25E5%2588%2586%25E3%2581%25A7%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E7%2589%2587%25E5%2580%2589%25E6%2585%25B6%25E5%25AD%259D%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjh2Qnh0UTRkbVdKQTc3Y3FSWUhQOVdLeElEcGNVODdRQnVJR1l5NjE3cFpSVTJRPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "12 月 8 日に、Zenn Book「AIを使用したシステム開発の技法：基礎編」を公開しました。12 月 22 日（火）までは、全章 無料で読めます（12 月 23 日（水）から有料。価格は確定後にお知らせします。第 1 章は、有料化の後も、無料です）。 この記事は、その中身を、5 分で、つかむための、解説です。 📗 本はこちら: 本書は、システム開発歴 40 年の私が、AI（Claude）…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claudeに架空の10万円で日本株を運用させて、毎日その判断を解説させるアプリを作った",
-   "link": "https://zenn.dev/ayumu314/articles/4f3cf6a3e69e02",
-   "date": 1796738652000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--idOHuH_M--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%25E3%2581%25AB%25E6%259E%25B6%25E7%25A9%25BA%25E3%2581%25AE10%25E4%25B8%2587%25E5%2586%2586%25E3%2581%25A7%25E6%2597%25A5%25E6%259C%25AC%25E6%25A0%25AA%25E3%2582%2592%25E9%2581%258B%25E7%2594%25A8%25E3%2581%2595%25E3%2581%259B%25E3%2581%25A6%25E3%2580%2581%25E6%25AF%258E%25E6%2597%25A5%25E3%2581%259D%25E3%2581%25AE%25E5%2588%25A4%25E6%2596%25AD%25E3%2582%2592%25E8%25A7%25A3%25E8%25AA%25AC%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:ayumu%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSVpHTmhiM2t5bmFXQjUzM0JuUGc0UEhfQXRqbzNrSUU3NHk3ZXUtOVI3M2p2Z2FjOD1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "投資の勉強を始めて、日経平均のチャートを毎日見るようになりました。でも 「なぜ今日は上がったのか」「このニュースは株にどう関係するのか」 が、なかなかわかりません。 そこで考えました。 AI に実際に投資をさせて、その判断の理由を毎日説明してもらえば、ニュースと株価のつながりが自然とわかるようになるのでは？ というわけで、Claude が架空の10万円で日本株に投資し、その判断を初心者向けに毎日…"
-  },
-  {
-   "src": "zenn",
-   "title": "Macロック中もClaude CodeとSSH/tmuxを維持し安全にリモート承認する設計",
-   "link": "https://zenn.dev/kei_macos_cli/articles/602c8a2165d677",
-   "date": 1796737372000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--8oynO_WL--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Mac%25E3%2583%25AD%25E3%2583%2583%25E3%2582%25AF%25E4%25B8%25AD%25E3%2582%2582Claude%2520Code%25E3%2581%25A8SSH%252Ftmux%25E3%2582%2592%25E7%25B6%25AD%25E6%258C%2581%25E3%2581%2597%25E5%25AE%2589%25E5%2585%25A8%25E3%2581%25AB%25E3%2583%25AA%25E3%2583%25A2%25E3%2583%25BC%25E3%2583%2588%25E6%2589%25BF%25E8%25AA%258D%25E3%2581%2599%25E3%2582%258B%25E8%25A8%25AD%25E8%25A8%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Kei%2520%257C%2520macOS%2520%2526%2520Clau...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2E1MzJhZjE5NjguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code や Codex CLI、Cursor Agent に長めのリファクタリングや結合テストを任せて席を外すと、実務では次の 2 つの問題が同時に起きます。 macOS のアイドルスリープによる切断：画面ロックや数分の無操作でユーザー空間がサスペンドされ、LLM API のストリーミング通信や踏み台サーバー向けの SSH ControlMaster トンネル、バックグラウンドの…"
-  },
-  {
-   "src": "zenn",
-   "title": "人ともAIとも、話してなんぼ〜丸腰な私のPM奮闘記〜",
-   "link": "https://zenn.dev/satto_workspace/articles/7e436e7e787e82",
-   "date": 1796737165000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--Ur1cHgtw--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E4%25BA%25BA%25E3%2581%25A8%25E3%2582%2582AI%25E3%2581%25A8%25E3%2582%2582%25E3%2580%2581%25E8%25A9%25B1%25E3%2581%2597%25E3%2581%25A6%25E3%2581%25AA%25E3%2582%2593%25E3%2581%25BC%25E3%2580%259C%25E4%25B8%25B8%25E8%2585%25B0%25E3%2581%25AA%25E7%25A7%2581%25E3%2581%25AEPM%25E5%25A5%25AE%25E9%2597%2598%25E8%25A8%2598%25E3%2580%259C%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:saeka_hibino%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzdmZTE1NGYxYTQuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25BD%25E3%2583%2595%25E3%2583%2588%25E3%2583%2590%25E3%2583%25B3%25E3%2582%25AF%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE_satto%25E9%2596%258B%25E7%2599%25BA%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzdkNTQwNWQ1N2UuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "こんにちは！satto workspace で開発チームの PM をしている日比野です。 私は 2019 年に新卒で、エンジニアの卵として開発業務に携わり始めました。 でもこれがまあ、全っ然芽が出なくて。 早々にコーディングは諦め、要件定義や外部折衝など、開発現場でエンジニアを支援する役割に転向しました。 のらりくらりと社会人生活を送ってきた私には、技術もなければこれといった武器もない。あ、絶対…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code の PowerShell ツールは、途中のコマンドの終了コードで、成功を「失敗」と返す",
-   "link": "https://zenn.dev/kamijo_aoto/articles/claude-code-powershell-stale-exitcode",
-   "date": 1796737079000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--1Zf3JCtW--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520PowerShell%2520%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25AF%25E3%2580%2581%25E9%2580%2594%25E4%25B8%25AD%25E3%2581%25AE%25E3%2582%25B3%25E3%2583%259E%25E3%2583%25B3%25E3%2583%2589%25E3%2581%25AE%25E7%25B5%2582%25E4%25BA%2586%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2589%25E3%2581%25A7%25E3%2580%2581%25E6%2588%2590%25E5%258A%259F%25E3%2582%2592%25E3%2580%258C%25E5%25A4%25B1%25E6%2595%2597%25E3%2580%258D%25E3%2581%25A8%25E8%25BF%2594%25E3%2581%2599%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E4%25B8%258A%25E6%259D%25A1%25E7%25A2%25A7%25E6%2596%2597%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2UwNjY3ZGViNGIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Windows の Claude Code の PowerShell ツールで、robocopy でファイルを1つコピーさせました。 コピーはできていて、copied も出ました。それなのに、ツールの結果は Exit code 1 の失敗として Claude に返りました。robocopy は、ファイルをコピーしたときは終了コード 1 を返します（コピーするものが無ければ 0、1〜7 はどれも正…"
-  },
-  {
-   "src": "zenn",
-   "title": "AIに請求書統合ツールを作らせたら、二重請求になる抜け道を3つ見つけた話",
-   "link": "https://zenn.dev/hullspark/articles/4fa9870e22a03f",
-   "date": 1796737060000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--4KzGu0QX--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AB%25E8%25AB%258B%25E6%25B1%2582%25E6%259B%25B8%25E7%25B5%25B1%25E5%2590%2588%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%259F%25E3%2582%2589%25E3%2580%2581%25E4%25BA%258C%25E9%2587%258D%25E8%25AB%258B%25E6%25B1%2582%25E3%2581%25AB%25E3%2581%25AA%25E3%2582%258B%25E6%258A%259C%25E3%2581%2591%25E9%2581%2593%25E3%2582%25923%25E3%2581%25A4%25E8%25A6%258B%25E3%2581%25A4%25E3%2581%2591%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:hullspark%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzdkNzlmYjhjNjAuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "AIに「動きました」と言われて、そのまま信じていませんか。 私は Zoho の請求書を統合する小さな拡張機能を、AIエージェントに作らせています。ある日、ビルドを担当したAIが「ドラフトをまとめて1枚の請求書にする機能、できました」と報告してきました。テストは347本すべて green。普通ならここで「公開」を押したくなります。 でも、うちでは作る役と評価する役を必ず分けています。別のコンテキス…"
-  },
-  {
-   "src": "zenn",
-   "title": "AIっぽい文章 読点は合格でも 直らなかった理由",
-   "link": "https://zenn.dev/jiraiyablog/articles/ai-like-writing-checks",
-   "date": 1796736707000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--yMiAma5n--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25A3%25E3%2581%25BD%25E3%2581%2584%25E6%2596%2587%25E7%25AB%25A0%2520%25E8%25AA%25AD%25E7%2582%25B9%25E3%2581%25AF%25E5%2590%2588%25E6%25A0%25BC%25E3%2581%25A7%25E3%2582%2582%2520%25E7%259B%25B4%25E3%2582%2589%25E3%2581%25AA%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E7%2590%2586%25E7%2594%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25B8%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%25A4%25E3%2581%25AEAI%25E9%2596%258B%25E7%2599%25BA%25E5%25BF%258D%25E6%25B3%2595%25E5%25B8%2596%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzYwMjgzMWQ2ODMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "AIに書かせた記事を何度も「AIっぽい」と直してきた私が、昔の自分の記事と数えて比べました。 差が出た所と出なかった所が分かります。 はずだった：前の記事で調子を詰めたので次も同じに書けると思っていた 実際は：次の下書きは短い文もかぎかっこも減っていた 原因：手本の文章を読んだ記録がないまま書いて検査の指摘を消そうと短い文をつないでいました 対処：手本の文章を読んで書き直し直前の公開記事と同じ項…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code 簡単なのに実用的な Tips 4選",
-   "link": "https://zenn.dev/kamomekun/articles/541ac12d763af0",
-   "date": 1796736519000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--JD3gl5WM--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E7%25B0%25A1%25E5%258D%2598%25E3%2581%25AA%25E3%2581%25AE%25E3%2581%25AB%25E5%25AE%259F%25E7%2594%25A8%25E7%259A%2584%25E3%2581%25AA%2520Tips%25204%25E9%2581%25B8%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:kamomeKUN%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2ZmMzZiYjY0NTQuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Codeを個人開発で本格的に使うようになって、半年ほどたちました。その間、あれこれ試行錯誤したり、新しい機能が出れば調べて試したりしてきました。 そうするうちに、「これはめっちゃ便利だな」「このやり方は使えるな」というものが、少しずつ固まってきました。使うのと使わないのとでは、自分の認知負荷も、作業の速さも正確さも、全然違うと感じています。 そこで今回は、これまでの振り返りも兼ねて…"
-  },
-  {
-   "src": "zenn",
-   "title": "PDFから変換したpptxをPDFにすると左上に豆腐が出る──犯人は見えない代替テキスト$PPTXTitle",
-   "link": "https://zenn.dev/pepe_3_go/articles/pptx-pdf-pptxtitle-tofu-top-left",
-   "date": 1796736246000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--MJs4YQTj--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:PDF%25E3%2581%258B%25E3%2582%2589%25E5%25A4%2589%25E6%258F%259B%25E3%2581%2597%25E3%2581%259Fpptx%25E3%2582%2592PDF%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%25E3%2581%25A8%25E5%25B7%25A6%25E4%25B8%258A%25E3%2581%25AB%25E8%25B1%2586%25E8%2585%2590%25E3%2581%258C%25E5%2587%25BA%25E3%2582%258B%25E2%2594%2580%25E2%2594%2580%25E7%258A%25AF%25E4%25BA%25BA%25E3%2581%25AF%25E8%25A6%258B%25E3%2581%2588%25E3%2581%25AA%25E3%2581%2584%25E4%25BB%25A3%25E6%259B%25BF%25E3%2583%2586%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%2524PPTXTitle%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%2584%25E3%2582%258F%25E3%2581%2584%25E3%2580%2580%25E3%2582%2586%25E3%2581%2586%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS0NvOVd4M1l6c3JlUms3UlBGQ1g1QmQydVFiZFVkVHJNNEpfN1dWUnlMOW5QMHZGOEM9czk2LWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Acrobat の「書き出し → Microsoft PowerPoint」で PDF から作った pptx は、タイトル枠の代替テキストに $PPTXTitle という文字が入る。 その pptx を PDF に戻すと、ページの左上に 1.44pt ほどの小さな文字が描かれる。日本語の見出しだと、拡大すると豆腐（□）になっている。 ダミーの pptx（見出し「製品の概要」）を2つの経路で PD…"
-  },
-  {
-   "src": "zenn",
-   "title": "Leanほどじゃないけど、自作言語でAIエージェントのガードレールを作って、証明できる部分とできない部分を確かめた",
-   "link": "https://zenn.dev/135yshr/articles/71a78e9151d088",
-   "date": 1796734961000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--gdwPa3qD--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Lean%25E3%2581%25BB%25E3%2581%25A9%25E3%2581%2598%25E3%2582%2583%25E3%2581%25AA%25E3%2581%2584%25E3%2581%2591%25E3%2581%25A9%25E3%2580%2581%25E8%2587%25AA%25E4%25BD%259C%25E8%25A8%2580%25E8%25AA%259E%25E3%2581%25A7AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AE%25E3%2582%25AC%25E3%2583%25BC%25E3%2583%2589%25E3%2583%25AC%25E3%2583%25BC%25E3%2583%25AB%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%25A6%25E3%2580%2581%25E8%25A8%25BC%25E6%2598%258E%25E3%2581%25A7%25E3%2581%258D%25E3%2582%258B%25E9%2583%25A8%25E5%2588%2586%25E3%2581%25A8%25E3%2581%25A7%25E3%2581%258D%25E3%2581%25AA%25E3%2581%2584%25E9%2583%25A8%25E5%2588%2586%25E3%2582%2592%25E7%25A2%25BA%25E3%2581%258B%25E3%2582%2581%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:135yshr%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2IyYzk4MTAxMmEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "ルールは証明し、文字列を読む部分はテストする、自作言語で作ったガードレールの報告 Claude Code のような AI エージェントに作業を任せると、ときどき困ったことが起きます。生成されたファイルを手で書き換える、依存を勝手に足す、git push --force を打とうとする、といったことです。 対策としてよく使われるのは、プロンプトや CLAUDE.md に「やってはいけないこと」を書…"
+   "src": "hn",
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "date": 1796741333000,
+   "img": "",
+   "desc": "Article URL: https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end Comments URL: https://news.ycombinator.com/item?id=50809071 Points: 1061 # Comments: 664"
   },
   {
    "src": "research",
@@ -289,7 +345,7 @@
    "link": "https://twitter.com/game00dev/status/2129709935953076495",
    "date": 1796597589000,
    "img": "",
-   "desc": "Article URL: https://twitter.com/game00dev/status/2129709935953076495 Comments URL: https://news.ycombinator.com/item?id=50788769 Points: 568 # Comments: 161"
+   "desc": "Article URL: https://twitter.com/game00dev/status/2129709935953076495 Comments URL: https://news.ycombinator.com/item?id=50788769 Points: 600 # Comments: 165"
   },
   {
    "src": "hn",
@@ -297,7 +353,7 @@
    "link": "https://ghollbeck.github.io/claude-coke-blog/",
    "date": 1796515587000,
    "img": "",
-   "desc": "Article URL: https://ghollbeck.github.io/claude-coke-blog/ Comments URL: https://news.ycombinator.com/item?id=50779417 Points: 134 # Comments: 91"
+   "desc": "Article URL: https://ghollbeck.github.io/claude-coke-blog/ Comments URL: https://news.ycombinator.com/item?id=50779417 Points: 134 # Comments: 92"
   },
   {
    "src": "hn",
@@ -305,7 +361,7 @@
    "link": "https://oleksgorpynich.com/blog/claude-drone",
    "date": 1796512383000,
    "img": "",
-   "desc": "Article URL: https://oleksgorpynich.com/blog/claude-drone Comments URL: https://news.ycombinator.com/item?id=50778976 Points: 329 # Comments: 123"
+   "desc": "Article URL: https://oleksgorpynich.com/blog/claude-drone Comments URL: https://news.ycombinator.com/item?id=50778976 Points: 329 # Comments: 124"
   },
   {
    "src": "hn",
@@ -313,7 +369,7 @@
    "link": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
    "date": 1796503381000,
    "img": "",
-   "desc": "Article URL: https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals Comments URL: https://news.ycombinator.com/item?id=50777628 Points: 407 # Comments: 290"
+   "desc": "Article URL: https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals Comments URL: https://news.ycombinator.com/item?id=50777628 Points: 409 # Comments: 292"
   },
   {
    "src": "hn",
@@ -321,7 +377,7 @@
    "link": "https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/",
    "date": 1796479466000,
    "img": "",
-   "desc": "Article URL: https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/ Comments URL: https://news.ycombinator.com/item?id=50773686 Points: 164 # Comments…"
+   "desc": "Article URL: https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/ Comments URL: https://news.ycombinator.com/item?id=50773686 Points: 165 # Comments…"
   },
   {
    "src": "news",
@@ -345,7 +401,7 @@
    "link": "https://spectrum.ieee.org/anthropic-ipo-security",
    "date": 1796407399000,
    "img": "",
-   "desc": "Article URL: https://spectrum.ieee.org/anthropic-ipo-security Comments URL: https://news.ycombinator.com/item?id=50764475 Points: 408 # Comments: 253"
+   "desc": "Article URL: https://spectrum.ieee.org/anthropic-ipo-security Comments URL: https://news.ycombinator.com/item?id=50764475 Points: 410 # Comments: 253"
   },
   {
    "src": "hn",
@@ -353,7 +409,7 @@
    "link": "https://www.youtube.com/watch?v=-1AajkwngqM",
    "date": 1796348196000,
    "img": "",
-   "desc": "Article URL: https://www.youtube.com/watch?v=-1AajkwngqM Comments URL: https://news.ycombinator.com/item?id=50755200 Points: 262 # Comments: 88"
+   "desc": "Article URL: https://www.youtube.com/watch?v=-1AajkwngqM Comments URL: https://news.ycombinator.com/item?id=50755200 Points: 272 # Comments: 91"
   },
   {
    "src": "hn",
@@ -401,7 +457,7 @@
    "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "date": 1796243334000,
    "img": "",
-   "desc": "Article URL: https://www.dwarkesh.com/p/no-internal-external-gap Comments URL: https://news.ycombinator.com/item?id=50735572 Points: 885 # Comments: 568"
+   "desc": "Article URL: https://www.dwarkesh.com/p/no-internal-external-gap Comments URL: https://news.ycombinator.com/item?id=50735572 Points: 887 # Comments: 568"
   },
   {
    "src": "status",
@@ -449,7 +505,7 @@
    "link": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
    "date": 1796139710000,
    "img": "",
-   "desc": "Article URL: https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/ Comments URL: https://news.ycombinator.com/item?id=50716345 Points: 511 # Comments: 373"
+   "desc": "Article URL: https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/ Comments URL: https://news.ycombinator.com/item?id=50716345 Points: 512 # Comments: 373"
   },
   {
    "src": "hn",
@@ -457,7 +513,7 @@
    "link": "https://cirg.org/statements/1/",
    "date": 1796079332000,
    "img": "",
-   "desc": "Article URL: https://cirg.org/statements/1/ Comments URL: https://news.ycombinator.com/item?id=50707834 Points: 813 # Comments: 440"
+   "desc": "Article URL: https://cirg.org/statements/1/ Comments URL: https://news.ycombinator.com/item?id=50707834 Points: 814 # Comments: 440"
   },
   {
    "src": "claude-code",
@@ -489,7 +545,7 @@
    "link": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "date": 1796040568000,
    "img": "",
-   "desc": "Article URL: https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/ Comments URL: https://news.ycombinator.com/item?id=50698797 Points: 1127 # Comments…"
+   "desc": "Article URL: https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/ Comments URL: https://news.ycombinator.com/item?id=50698797 Points: 1130 # Comments…"
   },
   {
    "src": "hn",
@@ -497,7 +553,7 @@
    "link": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "date": 1795995577000,
    "img": "",
-   "desc": "https://www.scientificamerican.com/article/amateur-astronome... Comments URL: https://news.ycombinator.com/item?id=50693649 Points: 536 # Comments: 199"
+   "desc": "https://www.scientificamerican.com/article/amateur-astronome... Comments URL: https://news.ycombinator.com/item?id=50693649 Points: 537 # Comments: 199"
   },
   {
    "src": "hn",
@@ -521,7 +577,7 @@
    "link": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "date": 1795862260000,
    "img": "",
-   "desc": "Article URL: https://xinyadu.github.io/blog/claude-code-sabotage.html Comments URL: https://news.ycombinator.com/item?id=50676390 Points: 998 # Comments: 399"
+   "desc": "Article URL: https://xinyadu.github.io/blog/claude-code-sabotage.html Comments URL: https://news.ycombinator.com/item?id=50676390 Points: 999 # Comments: 399"
   },
   {
    "src": "status",
@@ -612,30 +668,6 @@
    "desc": "Article URL: https://novaramedia.com/2026/11/24/anthropic-staff-openly-talk-about-taking-over-the-world-claims-top-mit-physicist/ Comments URL: https://news.ycombinator.com/item?id=50631210 Points: 2…"
   },
   {
-   "src": "hn",
-   "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-   "link": "https://news.ycombinator.com/item?id=50630809",
-   "date": 1795538744000,
-   "img": "",
-   "desc": "Basically the title. Anthropic is accusing me and my company of using their API for distillation. We are not. We do not train our own models. Our only usage which I think could get us flagged is auto…"
-  },
-  {
-   "src": "hn",
-   "title": "Anthropic is below its IPO price",
-   "link": "https://www.msn.com/en-us/money/top-stocks/anthropic-stock-sinks-below-ipo-price-why-that-s-happened-so-fast/ar-AA2i7rqa",
-   "date": 1795531275000,
-   "img": "",
-   "desc": "Article URL: https://www.msn.com/en-us/money/top-stocks/anthropic-stock-sinks-below-ipo-price-why-that-s-happened-so-fast/ar-AA2i7rqa Comments URL: https://news.ycombinator.com/item?id=50628932 Point…"
-  },
-  {
-   "src": "hn",
-   "title": "Anthropic breaks below $83 IPO price",
-   "link": "https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading",
-   "date": 1795526627000,
-   "img": "",
-   "desc": "Article URL: https://www.bloomberg.com/news/articles/2026-11-24/anthropic-breaks-below-83-ipo-price-in-premarket-trading Comments URL: https://news.ycombinator.com/item?id=50627836 Points: 436 # Comm…"
-  },
-  {
    "src": "claude-code",
    "title": "v2.1.331",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
@@ -658,30 +690,6 @@
    "date": 1795392000000,
    "img": "",
    "desc": "We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorgani…"
-  },
-  {
-   "src": "hn",
-   "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
-   "link": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
-   "date": 1795337854000,
-   "img": "",
-   "desc": "Article URL: https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/ Comments URL: https://news.ycombinator.com/item?id=50597612 Points: 1044 # Comments: …"
-  },
-  {
-   "src": "claude-code",
-   "title": "v2.1.330",
-   "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
-   "date": 1795213976000,
-   "img": "",
-   "desc": "What's changed - Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after claude auth login , Claude Code applies the organization's settings and uses its cloud provider …"
-  },
-  {
-   "src": "hn",
-   "title": "Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day",
-   "link": "https://www.theguardian.com/business/2026/nov/20/global-stock-markets-slump-anthropic-ipo-ai-sell-off",
-   "date": 1795181399000,
-   "img": "",
-   "desc": "Article URL: https://www.theguardian.com/business/2026/nov/20/global-stock-markets-slump-anthropic-ipo-ai-sell-off Comments URL: https://news.ycombinator.com/item?id=50574383 Points: 534 # Comments: …"
   },
   {
    "src": "news",
@@ -1202,14 +1210,6 @@
    "date": 1791763200000,
    "img": "",
    "desc": "Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens."
-  },
-  {
-   "src": "research",
-   "title": "Strengthening our defenses against distillation attacks",
-   "link": "https://www.anthropic.com/research/distillation-defenses",
-   "date": 1791763200000,
-   "img": "",
-   "desc": "Strengthening our defenses against distillation attacks"
   },
   {
    "src": "news",
