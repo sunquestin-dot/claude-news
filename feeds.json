@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797602000718,
+ "updatedAt": 1797620130333,
  "sources": {
   "news": {
    "ok": true,
@@ -45,35 +45,107 @@
  "items": [
   {
    "src": "qiita",
-   "title": "【セールス×AI】AIに仕事を渡してみて分かった、営業の手元に残る仕事",
-   "link": "https://qiita.com/eiichi_watanabe/items/e4d484ce5bb4dd12fcd4",
-   "date": 1797600808000,
+   "title": "Claude Code に GitHub トークンを持たせるのが怖いので、Docker Sandboxes と herdr で環境を作った",
+   "link": "https://qiita.com/GawinGowin/items/58bc8f6a0a29d92d547d",
+   "date": 1797617047000,
    "img": "",
-   "desc": "Qiitaでビジネスを担当している渡邉です！ ここ数か月、営業の仕事をAIにどこまで渡せるのかを、自分の業務で試してきました。 今回は、作った仕組みの話ではなく、やってみて考え方がどう変わったかについて記事を書いてみようと思います。 最初は「AIで業務効率を高めたい」という..."
+   "desc": "寝ている間も Claude Code に作業を進めてほしい。でも、確認なしで動く Claude に GitHub のトークンを持たせておくのは避けたい。 この記事では、GitHub のトークンの値を Claude から読めない場所に置いたまま、Claude に gh と g..."
+  },
+  {
+   "src": "hn",
+   "title": "Anthropic's Rattle Language",
+   "link": "https://github.com/anthropics/rattle",
+   "date": 1797610501000,
+   "img": "",
+   "desc": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 288 # Comments: 216"
+  },
+  {
+   "src": "status",
+   "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
+   "link": "https://status.claude.com/incidents/2bh29nlrjdcv",
+   "date": 1797609564000,
+   "img": "",
+   "desc": "Dec 18 , 15:59 UTC Resolved - The issue affecting Claude Fable 5.2 and Claude Mythos 5.2 has been resolved. Impact occurred from 07:08 PT / 15:08 UTC to 07:27 PT / 15:27 UTC. Dec 18 , 15:32 UTC Monit…"
   },
   {
    "src": "qiita",
-   "title": "Claude Code の Python hook を pyenv の shim を通さずに起動すると、macOS のカーネルメモリの増加が減った",
-   "link": "https://qiita.com/mori-dev@github/items/cc44e27e3a6c6dfe1fba",
-   "date": 1797600596000,
+   "title": "AIで消した機能が戻ってこないようにするClaude Codeプラグイン「rest-in-code」を作りました",
+   "link": "https://qiita.com/naririn/items/6ab54696d18c68386bc1",
+   "date": 1797605046000,
    "img": "",
-   "desc": "Claude Code の Python で書いた hook を、pyenv の shim を経由せずに Python の実体から直接起動する形に変えました。すると、カーネルの data.kalloc.1024 というゾーンの使用中要素数の増加が、hook 1 回あたり 1..."
+   "desc": "はじめに とある日、新たなプロジェクトでテストをしていると、廃止して削除したはずの機能が動いていました。 いつの間にか作り直していたのはAIで、削除から数日後のことです。 原因は、削除したコードの近くに残っていたコメント1文。 AIはこのコメントを読んで「まだ実装されてい..."
   },
   {
    "src": "qiita",
-   "title": "【Issue駆動開発】自分はPRを承認するだけの開発スタイルを試してみた",
-   "link": "https://qiita.com/sshhdd/items/054b1aad84d1524ede3f",
-   "date": 1797594889000,
+   "title": "AIエージェントに TODO を渡す3つの方法を比較：チャット貼り付け・TODO.md・ローカルメモ+MCP",
+   "link": "https://qiita.com/zhiyuanvision/items/6338776c324fb333052d",
+   "date": 1797604461000,
    "img": "",
-   "desc": "はじめに 最近、個人開発で次のような進め方を試しています。 ゲーム開発、Webアプリ開発で実践しています。 自分は GitHub Issueを書く Claude Code がIssueを読んで実装し、プルリクエスト（PR）を作る 自分は PRをレビューして承認する..."
+   "desc": "コーディングエージェントに「あとでこれやっておいて」と渡したい TODO は、だいたい自分のメモの中にあります。問題は渡し方です。ここ数週間、Claude Code と Cursor で 3 つの渡し方を試したので、どこで困ったかを比較としてまとめます。 公式ページ（デモ動..."
   },
   {
    "src": "qiita",
-   "title": "プロンプトインジェクションは防ぎきれない。Claude Codeで最初に塞ぐ4つの入口",
-   "link": "https://qiita.com/Xim2jp/items/ab463fea5aa9361fe729",
-   "date": 1797594134000,
+   "title": "長年できなかった「Excel UserForm → HTMLフォーム自動変換」をついに実現・公開しました ── 自作の業務用22本で変換不可96行→0行にした話",
+   "link": "https://qiita.com/shu15511551/items/c5334a8a8b3930641231",
+   "date": 1797604438000,
    "img": "",
-   "desc": "先に知っておきたいこと プロンプトインジェクションには、今のところ根本的な対策がありません。LLMは「命令」と「データ」を同じテキストとして読むため、SQLのプレースホルダのような分離の仕組みが作れないからです。 だからといって、AIエージェントを使わない理由にはなりませ..."
+   "desc": "はじめに Excel VBA を長く使っていると、誰もが一度はぶつかる壁があります。 「UserForm の見た目を、なんとか HTML みたいにきれいにできないか？」 私自身も、ずっとやりたかったことの一つです。けれど VBA の世界では、これは長年の難題でした。Act..."
+  },
+  {
+   "src": "zenn",
+   "title": "AI コーディングエージェントをサプライチェーン攻撃から守る環境を AWS Continuum の cscf で作る",
+   "link": "https://zenn.dev/aws_japan/articles/aws-continuum-supply-chain-cscf",
+   "date": 1797583128000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--nMj9V6Pe--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2582%2592%25E3%2582%25B5%25E3%2583%2597%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%2581%25E3%2582%25A7%25E3%2583%25BC%25E3%2583%25B3%25E6%2594%25BB%25E6%2592%2583%25E3%2581%258B%25E3%2582%2589%25E5%25AE%2588%25E3%2582%258B%25E7%2592%25B0%25E5%25A2%2583%25E3%2582%2592%2520AWS%2520Continuum%2520%25E3%2581%25AE%2520cscf%2520%25E3%2581%25A7%25E4%25BD%259C%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Takumi%2520Saito%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzZmZTY2NGI3N2IuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25A2%25E3%2583%259E%25E3%2582%25BE%25E3%2583%25B3%2520%25E3%2582%25A6%25E3%2582%25A7%25E3%2583%2596%2520%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%2593%25E3%2582%25B9%2520%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%2591%25E3%2583%25B3%2520%2528%25E6%259C%2589%25E5%25BF%2597%2529%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzRjNzYzZjc1MzAuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。 Claude Code のようなコーディングエージェントに作業を任せると、npm install や pip install もエージェントが自分で実行します。どのパッケージを入れるかを決めるのはモデルで、人間がパッケージ名を一つずつ確認しているとは限りません。モデルが実在しないパッケージ名を書くことがあり、その名前を攻…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code にスマホのファイルを整理させる｜Tailscale + Termux + SSH で、外出先からもつながる",
+   "link": "https://zenn.dev/job/articles/pc-to-phone-termux-ssh",
+   "date": 1797583077000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--QYjJWiKT--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AB%25E3%2582%25B9%25E3%2583%259E%25E3%2583%259B%25E3%2581%25AE%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%25E3%2582%2592%25E6%2595%25B4%25E7%2590%2586%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25EF%25BD%259CTailscale%2520%252B%2520Termux%2520%252B%2520SSH%2520%25E3%2581%25A7%25E3%2580%2581%25E5%25A4%2596%25E5%2587%25BA...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:makoto%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjBpV2dYTjNkYXZBU0QwT2wtODlhdkE4c1duVENoVk03cmFJaXFOMmRKVzVZYktnPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "スマホ(Android)の「ダウンロード」フォルダが、同じファイルの「(1)」付きや古い APK でいっぱいになっていました。 スマホの画面でひとつずつ消すのは大変です。そこで、PC の Claude Code がスマホに SSH で入れるようにして、「スマホの容量見て」と頼むだけで整理してもらう形にしました。 試した環境: Windows 11 の PC / Claude Code / Pix…"
+  },
+  {
+   "src": "zenn",
+   "title": "CCAR-P模擬試験問題集【Webアプリ付き】本番と同じ70問×2回、苦手分野が分かる（非公式）",
+   "link": "https://zenn.dev/aishigoto/books/claude-ccar-p-mock-exam-ja",
+   "date": 1797582949000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--ABP5dloj--/g_center%2Ch_280%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYm9va19jb3Zlci9kMjQzZGYxM2VlLnBuZw==%2Cw_200/v1627283836/default/og-base-book_yz4z02.jpg?_a=BACMTiAE",
+   "desc": "Claude Certified Architect – Professional（CCAR-P）の非公式の模擬試験問題集です。Claudeで本番のAIソリューションを設計し、提供するアーキテクトのための試験で、2026年12月7日から有効の試験ガイド（Version 1.1）に対応しています。 ■ この本でできること ・本番と同じ70問の模擬試験を2回分（計140問）、日本語で解けます。7分野…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code / Codex / Antigravity の利用枠ルールと Codex リセットカードの最適タイミングを整理した",
+   "link": "https://zenn.dev/duoasa/articles/731ea70828347a",
+   "date": 1797582677000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--ogsML20u--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%252F%2520Codex%2520%252F%2520Antigravity%2520%25E3%2581%25AE%25E5%2588%25A9%25E7%2594%25A8%25E6%259E%25A0%25E3%2583%25AB%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25A8%2520Codex%2520%25E3%2583%25AA%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%25E3%2581%25AE...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:duoasa%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzI3YmJmMTRlNTIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "複数の AI コーディングエージェント（Claude Code、OpenAI Codex、Google Antigravity、Gemini CLI など）を並列で動かしていると、「今のペースで何時間持つのか」「Codex の期限付きリセットカード（Banked Reset）はいつ切るべきか」が分かりにくく、作業の途中で突然 limit reached や 429 に当たることがよくあります。 …"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code Projectsにすべての作業を移して、ターミナルでClaude Codeを起動しなくなった",
+   "link": "https://zenn.dev/atamaplus/articles/04f7cca0ef37b0",
+   "date": 1797580989000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--N7wQ5TbP--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520Projects%25E3%2581%25AB%25E3%2581%2599%25E3%2581%25B9%25E3%2581%25A6%25E3%2581%25AE%25E4%25BD%259C%25E6%25A5%25AD%25E3%2582%2592%25E7%25A7%25BB%25E3%2581%2597%25E3%2581%25A6%25E3%2580%2581%25E3%2582%25BF%25E3%2583%25BC%25E3%2583%259F%25E3%2583%258A%25E3%2583%25AB%25E3%2581%25A7Claude%2520Code%25E3%2582%2592%25E8%25B5%25B7%25E5%258B%2595%25E3%2581%2597%25E3%2581%25AA%25E3%2581%258F%25E3%2581%25AA%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:yutake27%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2RjOTM3M2I1YWUuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:atama%2520plus%2520techblog%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQyNTc2ZTM0OTQuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "こんにちは！ atama plusのtakeiです。 最近、Claude CodeのProjectsがTeamプランでも使えるようになりました。2週間ほど使ってみてとても気に入り、Claude Codeでの作業はすべてProjectsに移しました。ターミナルでClaude Codeを起動することもなくなりました。もともとクラウドセッション（Claude Code on the web）をよく使っ…"
+  },
+  {
+   "src": "zenn",
+   "title": "個人開発のAIアプリ、どこに置くか——クラウドに出す前に、課金・トークン・セキュリティを公式資料で整理する",
+   "link": "https://zenn.dev/singularity/articles/indie-ai-app-where-to-put",
+   "date": 1797580568000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--CFkcanyg--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2580%258B%25E4%25BA%25BA%25E9%2596%258B%25E7%2599%25BA%25E3%2581%25AEAI%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2580%2581%25E3%2581%25A9%25E3%2581%2593%25E3%2581%25AB%25E7%25BD%25AE%25E3%2581%258F%25E3%2581%258B%25E2%2580%2594%25E2%2580%2594%25E3%2582%25AF%25E3%2583%25A9%25E3%2582%25A6%25E3%2583%2589%25E3%2581%25AB%25E5%2587%25BA%25E3%2581%2599%25E5%2589%258D%25E3%2581%25AB%25E3%2580%2581%25E8%25AA%25B2%25E9%2587%2591%25E3%2583%25BB%25E3%2583%2588%25E3%2583%25BC%25E3%2582%25AF%25E3%2583%25B3%25E3%2583%25BB%25E3%2582%25BB%25E3%2582%25AD%25E3%2583%25A5%25E3%2583%25AA%25E3%2583%2586%25E3%2582%25A3%25E3%2582%2592%25E5%2585%25AC%25E5%25BC%258F%25E8%25B3%2587%25E6%2596%2599%25E3%2581%25A7%25E6%2595%25B4%25E7%2590%2586%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Isamu%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzZiNjM5MTg4YzEuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25B7%25E3%2583%25B3%25E3%2582%25AE%25E3%2583%25A5%25E3%2583%25A9%25E3%2583%25AA%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25BB%25E3%2582%25BD%25E3%2582%25B5%25E3%2582%25A8%25E3%2583%2586%25E3%2582%25A3%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2g3ODg4Mk5lcU4xYUxYZWxhbjZ5TDYzUVBVdGs3MjQ0aGs0QjdBdWc9czI1MC1j%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AI アプリができた。次はクラウドにデプロイしてサービスにしよう。その前に、一度止まってください。 多くの人に使ってもらい、課金して大きくしたい → クラウド 作ったものを使ってもらいたいだけ → 手元で動くツールとして配る 個人開発の多くは、後者で足りると思っています。後者なら、個人開発の AI アプリで重い3つの課題（AI の利用料、課金、セキュリティ）が、ほとんど消えるか、ぐっと軽くなるか…"
+  },
+  {
+   "src": "zenn",
+   "title": "ボット10体と働いてみた — Grok Botで、起動を人から剥がした話",
+   "link": "https://zenn.dev/innovation/articles/8f7651fb112380",
+   "date": 1797576472000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--_5BhIZQ5--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%259C%25E3%2583%2583%25E3%2583%258810%25E4%25BD%2593%25E3%2581%25A8%25E5%2583%258D%25E3%2581%2584%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2520%25E2%2580%2594%2520Grok%2520Bot%25E3%2581%25A7%25E3%2580%2581%25E8%25B5%25B7%25E5%258B%2595%25E3%2582%2592%25E4%25BA%25BA%25E3%2581%258B%25E3%2582%2589%25E5%2589%25A5%25E3%2581%258C%25E3%2581%2597%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:azumaya%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzFkYjgxMTIyYzAuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25A4%25E3%2583%258E%25E3%2583%2599%25E3%2583%25BC%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%25B3%2520Tech%2520Blog%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzY1Nzg1ZjJiNTAuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Grok Botでボットを10体つくって、業務に組み込んでみました。 今はQA対応とPRレビューが、Slackのメンションや GitHub の通知で勝手に始まります。自分が気づかなくても動いている状態です。 （ここで言うQAは品質保証ではなく、社内の他部署から開発チームに来る問い合わせのことです） 社内のLTで話した内容をまとめたものになります。資料はこちら。 記事のほうでは、資料では触れなかっ…"
   },
   {
    "src": "zenn",
@@ -180,62 +252,6 @@
    "desc": "Windows で Claude Code を入れる時、「Git も入れないといけないの？」と迷う人が多いと思います。公式の手順（Set up Claude Code・Troubleshoot installation）をもとに、要るかどうかと、入れたのに見つからない時の直し方をまとめます。 公式の setup ページでは、Git for Windows は「おすすめ」ですが「任意」です。 Gi…"
   },
   {
-   "src": "zenn",
-   "title": "Herdrから新Claude Projectsに乗り換えた話",
-   "link": "https://zenn.dev/gemcook/articles/herdr-to-claude-desktop",
-   "date": 1797561982000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--xtiisiHe--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Herdr%25E3%2581%258B%25E3%2582%2589%25E6%2596%25B0Claude%2520Projects%25E3%2581%25AB%25E4%25B9%2597%25E3%2582%258A%25E6%258F%259B%25E3%2581%2588%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:muranakaaa%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQyYzJiNzVlZTIuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:Gemcook%2520Tech%2520Blog%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2QwMTBmMDM3MGYuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Herdr × Ghostty × Claude Code ↓ Herdr UI × Claude Code ↓ Claude Desktop という感じで開発環境を乗り換えてきました、村中（@wage790）と申します。 この記事では、どのような経緯で開発環境を乗り換えていったのかをまとめていきます。 詳しくは以下の記事に書いています。 この頃は、GhosttyのターミナルでHerdrを起動し…"
-  },
-  {
-   "src": "zenn",
-   "title": "閉じる確認が、無害なcontinueの1行でREVISEを返した：AIレビューを原則3回で区切る仕組み",
-   "link": "https://zenn.dev/cutlet_of_pork/articles/ai-agent-review-loop-budget-closure-check",
-   "date": 1797560903000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--gjkv5-xq--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E9%2596%2589%25E3%2581%2598%25E3%2582%258B%25E7%25A2%25BA%25E8%25AA%258D%25E3%2581%258C%25E3%2580%2581%25E7%2584%25A1%25E5%25AE%25B3%25E3%2581%25AAcontinue%25E3%2581%25AE1%25E8%25A1%258C%25E3%2581%25A7REVISE%25E3%2582%2592%25E8%25BF%2594%25E3%2581%2597%25E3%2581%259F%25EF%25BC%259AAI%25E3%2583%25AC%25E3%2583%2593%25E3%2583%25A5%25E3%2583%25BC%25E3%2582%2592%25E5%258E%259F%25E5%2589%25873%25E5%259B%259E%25E3%2581%25A7%25E5%258C%25BA%25E5%2588%2587%25E3%2582%258B%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%25A8%25E3%2582%2593%25E3%2581%25AE%25E3%2581%258B%25E3%2581%25A4%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSUp5QXFrWGZSb2FxNHNaNVdvMHItMEJPQWVja29BdGlMRGFEeUw3NGNEYTRKSUJ4UT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "レビューの最後の1回、前回の指摘が直ったかだけを確かめる照合で、Codexがこう返してきた。 判定基準3に該当する。前回照合済みの木からの増分では、lint.py:633のファイル不存在の分岐にcontinueが追加されている。この分岐はループ本体の末尾にあり、追加前も次の反復へ進む。印に応じた重大度の修正に関与しない差分が含まれるため、通常の照合に戻す。 VERDICT: REVISE 指摘は…"
-  },
-  {
-   "src": "zenn",
-   "title": "Windows で「claude は認識されません」と出た時に見る3か所（Claude Code）",
-   "link": "https://zenn.dev/tomonari01/articles/908f2521828229",
-   "date": 1797560531000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--w4BM5N67--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Windows%2520%25E3%2581%25A7%25E3%2580%258Cclaude%2520%25E3%2581%25AF%25E8%25AA%258D%25E8%25AD%2598%25E3%2581%2595%25E3%2582%258C%25E3%2581%25BE%25E3%2581%259B%25E3%2582%2593%25E3%2580%258D%25E3%2581%25A8%25E5%2587%25BA%25E3%2581%259F%25E6%2599%2582%25E3%2581%25AB%25E8%25A6%258B%25E3%2582%258B3%25E3%2581%258B%25E6%2589%2580%25EF%25BC%2588Claude%2520Code%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:shinta%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSVlXLWUydG1QTHFUT3k0cmo1bFlRbTkzQ29ocGd5UEhlV1Q4QTRDd1RvRHYwVHNRPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Windows に Claude Code を入れて claude と打ったら、こう出ることがあります。 入れ直す前に、次の3か所を見てください。どれも公式の手順（Set up Claude Code・Troubleshoot installation）にある内容です。 実は自分の PC（Windows 11）も、この状態でした。2の確認は True、claude.exe --version を…"
-  },
-  {
-   "src": "zenn",
-   "title": "Museに3Dの部屋を作らせて、Claude CodeにBlenderでキャラを作らせたら、訂正とはまりだらけだった話",
-   "link": "https://zenn.dev/toridelaw/articles/muse-3d-room-claudecode",
-   "date": 1797560238000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s---Hw2YbJT--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Muse%25E3%2581%25AB3D%25E3%2581%25AE%25E9%2583%25A8%25E5%25B1%258B%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%25E3%2580%2581Claude%2520Code%25E3%2581%25ABBlender%25E3%2581%25A7%25E3%2582%25AD%25E3%2583%25A3%25E3%2583%25A9%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%259F%25E3%2582%2589%25E3%2580%2581%25E8%25A8%2582%25E6%25AD%25A3%25E3%2581%25A8%25E3%2581%25AF%25E3%2581%25BE%25E3%2582%258A%25E3%2581%25A0%25E3%2582%2589%25E3%2581%2591%25E3%2581%25A0%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E5%25BC%2581%25E8%25AD%25B7%25E5%25A3%25AB%25E3%2580%2580%25E8%25B2%259D%25E5%25A1%259A%25E8%2581%25A1%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvdC5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "2026年12月17日の深夜、Xで「Museに自分の部屋（スペース）を持たせている」投稿を見た。3Dの部屋の中でキャラクターが自律的に歩き回り、ほしいものリストのアイテムを追加すると実際に部屋に配置される、というものだった。 投稿自体に作り方は書かれていなかった。動画と画像から分かるのは、Museのスペースとして作ったWebアプリらしいことだけだった。そこで、自分のMuse（名前はmuse）にも…"
-  },
-  {
-   "src": "zenn",
-   "title": "450件超のPRで運用したAIレビューとCI規約チェックの設計と課題",
-   "link": "https://zenn.dev/counterworks/articles/cw_26_review_skill_winter",
-   "date": 1797559205000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--IiaBJOLn--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:450%25E4%25BB%25B6%25E8%25B6%2585%25E3%2581%25AEPR%25E3%2581%25A7%25E9%2581%258B%25E7%2594%25A8%25E3%2581%2597%25E3%2581%259FAI%25E3%2583%25AC%25E3%2583%2593%25E3%2583%25A5%25E3%2583%25BC%25E3%2581%25A8CI%25E8%25A6%258F%25E7%25B4%2584%25E3%2583%2581%25E3%2582%25A7%25E3%2583%2583%25E3%2582%25AF%25E3%2581%25AE%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%25A8%25E8%25AA%25B2%25E9%25A1%258C%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Daigo%2520Chiba%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2E3YTAwMGU1MjUuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:COUNTERWORKS%2520%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2E4Y2FmZmQyMjEuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "※この記事は「COUNTER WORKS Advent Calendar 2026」の18日目の記事です。 同じ18日目には、竹馬さんのAI を組織にする ─ ヒエラルキーかティールか (llm-worker の実践)も公開されています。 株式会社カウンターワークスで、商業施設向けSaaS「SHOPCOUNTER Enterprise」の開発チームリーダーをしている千葉です。 AIコーディングが…"
-  },
-  {
-   "src": "zenn",
-   "title": "AIを組織にする ─ ヒエラルキーかティールか（llm-workerの実践）",
-   "link": "https://zenn.dev/counterworks/articles/ai-team-hierarchy-or-teal",
-   "date": 1797559205000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--grqVnecO--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2582%2592%25E7%25B5%2584%25E7%25B9%2594%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%2520%25E2%2594%2580%2520%25E3%2583%2592%25E3%2582%25A8%25E3%2583%25A9%25E3%2583%25AB%25E3%2582%25AD%25E3%2583%25BC%25E3%2581%258B%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%258B%25EF%25BC%2588llm-worker%25E3%2581%25AE%25E5%25AE%259F%25E8%25B7%25B5%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:tchikuba%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2E3YTAwMGU1MjUuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:COUNTERWORKS%2520%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2lCU19yVFVTZHkzd1NZcEh2VDJVeE9lNzU5ejU0NnZRdFRfTjkzMExvPXMyNTAtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "※この記事は「COUNTER WORKS Advent Calendar 2026」の18日目の記事です。 同じ18日目には、千葉さんの「450件超のPRで運用したAIレビューとCI規約チェックの設計と課題」も公開されています。 カウンターワークスで主にDevOpsなところでお手伝いしている@tchikubaです。ベンチャー企業のTech支援やアジャイルコーチ、エンジニア向け研修など複数社に関わ…"
-  },
-  {
-   "src": "zenn",
-   "title": "AIは毎日変わってもいい、本番環境は毎日変えない ― AIエージェントの変更と本番への影響を分けて設計する",
-   "link": "https://zenn.dev/hironobuarakawa/articles/ai-agent-change-boundary",
-   "date": 1797555608000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--gFqrgnfx--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AF%25E6%25AF%258E%25E6%2597%25A5%25E5%25A4%2589%25E3%2582%258F%25E3%2581%25A3%25E3%2581%25A6%25E3%2582%2582%25E3%2581%2584%25E3%2581%2584%25E3%2580%2581%25E6%259C%25AC%25E7%2595%25AA%25E7%2592%25B0%25E5%25A2%2583%25E3%2581%25AF%25E6%25AF%258E%25E6%2597%25A5%25E5%25A4%2589%25E3%2581%2588%25E3%2581%25AA%25E3%2581%2584%2520%25E2%2580%2595%2520AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AE%25E5%25A4%2589%25E6%259B%25B4%25E3%2581%25A8%25E6%259C%25AC%25E7%2595%25AA%25E3%2581%25B8%25E3%2581%25AE%25E5%25BD%25B1%25E9%259F%25BF%25E3%2582%2592%25E5%2588%2586%25E3%2581%2591%25E3%2581%25A6%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Hironobu%2520Arakawa%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTFh6elJQTmhRSWN4Mk5fZUxXUVd4N1ZGZ3kyQWljVGRjSGhSU2lLRnRWYUgydEhET0UzUT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "AIエージェントに本番環境を触らせるとき、何をどこまで任せてよいのか。 これを考えるときに引っかかるのが、AIは「変わり続けるもの」だという点である。モデルは更新され、プロンプトは書き直され、使える道具も増えていく。同じ指示を与えても、先月と今月で同じ動きをする保証はない。 一方で、本番環境の変更は慎重に行うものだとされてきた。仕様を決め、テストし、承認してからリリースする。 この二つを同じ変更…"
-  },
-  {
    "src": "claude-code",
    "title": "v2.1.352",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
@@ -265,7 +281,7 @@
    "link": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
    "date": 1797481249000,
    "img": "",
-   "desc": "https://www.youtube.com/watch?v=z8LU6oyhloM Comments URL: https://news.ycombinator.com/item?id=50930674 Points: 325 # Comments: 349"
+   "desc": "https://www.youtube.com/watch?v=z8LU6oyhloM Comments URL: https://news.ycombinator.com/item?id=50930674 Points: 326 # Comments: 354"
   },
   {
    "src": "news",
@@ -274,6 +290,14 @@
    "date": 1797465600000,
    "img": "",
    "desc": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing th…"
+  },
+  {
+   "src": "research",
+   "title": "Progress on FlashProve: New features and improved efficiency",
+   "link": "https://www.anthropic.com/research/progress-on-flashprove",
+   "date": 1797465600000,
+   "img": "",
+   "desc": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architect…"
   },
   {
    "src": "hn",
@@ -305,7 +329,7 @@
    "link": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
    "date": 1797448505000,
    "img": "",
-   "desc": "Article URL: https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html Comments URL: https://news.ycombinator.com/item?id=50924467 Points: 176 # Comments: 128"
+   "desc": "Article URL: https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html Comments URL: https://news.ycombinator.com/item?id=50924467 Points: 177 # Comments: 128"
   },
   {
    "src": "claude-code",
@@ -756,14 +780,6 @@
    "desc": "Article URL: https://www.requesty.ai/blog/claude-5-minute-prompt-cache Comments URL: https://news.ycombinator.com/item?id=50717029 Points: 464 # Comments: 209"
   },
   {
-   "src": "hn",
-   "title": "Anthropic suspended us in the busiest week of the year",
-   "link": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
-   "date": 1796139710000,
-   "img": "",
-   "desc": "Article URL: https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/ Comments URL: https://news.ycombinator.com/item?id=50716345 Points: 513 # Comments: 373"
-  },
-  {
    "src": "status",
    "title": "Claude for Microsoft 365 add-in missing for some users",
    "link": "https://status.claude.com/incidents/3vbyqgnswwxq",
@@ -906,14 +922,6 @@
    "date": 1794837026000,
    "img": "https://preview.redd.it/y7ftiu2zbz1i1.jpeg?width=640&crop=smart&auto=webp&s=580959cc4594869acd22cc5fa0e557e0d719cff9",
    "desc": "Credits to u/Next-Drink for the picture Anthropic is making Claude the everything app imo, what do you guys think? Especially with the recent releases submitted by /u/Poatri_US [link] [comments]"
-  },
-  {
-   "src": "status",
-   "title": "Elevated errors for Claude Sonnet 5.5 and Claude Fable 5.2",
-   "link": "https://status.claude.com/incidents/r1b4f9bbnsx1",
-   "date": 1794819879000,
-   "img": "",
-   "desc": "Nov 16 , 09:04 UTC Resolved - The issue affecting claude.ai, the Claude API, Claude Code, and Claude Cowork has been resolved. Impact occurred from 23:32 PT on November 15 / 07:32 UTC on November 16 …"
   },
   {
    "src": "research",
@@ -1242,14 +1250,6 @@
    "date": 1792281600000,
    "img": "",
    "desc": "We’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a structure that increases the stake as the company grows."
-  },
-  {
-   "src": "research",
-   "title": "Working at the frontier shapes expectations for the future",
-   "link": "https://www.anthropic.com/research/expectations-for-the-future",
-   "date": 1792108800000,
-   "img": "",
-   "desc": "We’re sharing two reports: the first covers how AI is changing employment inside Anthropic, and the second looks at the gap between how the public and Anthropic employees expect AI to affect work and…"
   },
   {
    "src": "news",
