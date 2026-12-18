@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797554473289,
+ "updatedAt": 1797575781405,
  "sources": {
   "news": {
    "ok": true,
@@ -27,7 +27,7 @@
   },
   "hn": {
    "ok": false,
-   "error": "HTTP 502"
+   "error": "fetch failed"
   },
   "reddit": {
    "ok": false,
@@ -45,91 +45,35 @@
  "items": [
   {
    "src": "qiita",
-   "title": "AIが7分で作った改善案を、私は11日寝かせている。PaseoとN個のループの記録",
-   "link": "https://qiita.com/hc_terashima/items/e5ed917fa5c7d1a0e766",
-   "date": 1797553993000,
+   "title": "AIエージェントにGASを書かせるとうまく動かない問題を、最初からテンプレートジェネレータで解決しておく",
+   "link": "https://qiita.com/luth/items/eb1ceba61cdca8ae23f5",
+   "date": 1797575585000,
    "img": "",
-   "desc": "2026年12月7日の朝9時41分、タイマーに起こされたAI（Claude）が、研究用の台帳（手数料や証拠金率などの値と、仮説の一覧を持つ JSON ファイル）を見直して、直す候補を約7分で作りました。別の会社のAI（Codex）が根拠の行を1つずつ開いて確かめ、2巡目で通..."
+   "desc": "こんにちは、luthです🏭 AIにGASを書かせると、だいたい同じところでうまく動かなくなる Google Apps Script（GAS）は、サーバー管理もインフラ費用も不要で、社内ツールやチャットBot、Google Workspaceの業務自動化を最速で作れる強力な..."
   },
   {
    "src": "qiita",
-   "title": "引き継ぎファイル・メモリ・正本で、長い作業を AI と進める",
-   "link": "https://qiita.com/tatsuya_nojima2/items/44b77ae9e757eb306021",
-   "date": 1797553526000,
+   "title": "【AI開発クエスト】ChatGPT・Codex・Claude Codeを仲間にして、6日間でアクセス解析基盤を完成させた話",
+   "link": "https://qiita.com/project-if/items/57abf1fe214763abbcbe",
+   "date": 1797575367000,
    "img": "",
-   "desc": "👀概要 パーソルホールディングス エンジニアリング部AI Native Engineering室の野嶋です。 本記事では、長い作業を AI と進めるときに役立った方法を共有したいと思います。 AI を業務に使い始めると、最初に当たる壁は 2 つあります。 1 つ目は、AI..."
+   "desc": "序章｜勇者あぴ、冒険に出る 2026年12月13日。 複数のWebサイトを運営していた私は、ある問題に直面していた。 サイトを増やすたびに、Google Analytics 4（GA4）とGoogle Search Consoleを確認する手間も増えていく。 「全部まとめ..."
   },
   {
    "src": "qiita",
-   "title": "AI コーディングツールを全社に広げる前に: 開発者のマシンに入っている MCP とスキルを把握していますか",
-   "link": "https://qiita.com/SokoP/items/4087816c3f1a9e30f09c",
-   "date": 1797553358000,
+   "title": "AIにE2Eテストを作ってもらったけど、なんで操作せずにテストコードが書けるのか",
+   "link": "https://qiita.com/Shibainu_hanako/items/724890fc59bb153d558b",
+   "date": 1797575026000,
    "img": "",
-   "desc": "はじめに Claude Code や Cursor などの AI コーディングツールを、全社に広げようとしている会社が増えています。ライセンスを配り、使い方の勉強会を開き、利用ガイドラインを作る。ここまでは多くの会社がやっています。 ただ、その先で見落とされがちなのが、開..."
+   "desc": "AIにE2Eテストを作ってもらったけど、なんで操作せずにテストコードが書けるのか 2年目で全ての実装をAIに任せてるエンジニアの柴犬太郎です！ 現在、Playwrightを使ったE2Eテストの実装をAIに任せています。 テストのシナリオを用意し（これもかなりAIに任せまし..."
   },
   {
    "src": "qiita",
-   "title": "倉庫番のステージ生成で見えた、Claude CodeとCodexの作戦の違い",
-   "link": "https://qiita.com/atelier-kame/items/d93b1fdae231f0d799bd",
-   "date": 1797552522000,
+   "title": "Claude Codeの引き継ぎをHANDOVER.mdに集約し、話題が変わったら会話を切り替える",
+   "link": "https://qiita.com/mugenweb/items/63d68399274451ae92a4",
+   "date": 1797574542000,
    "img": "",
-   "desc": "倉庫番のステージ生成で見えた、Claude CodeとCodexの作戦の違い タートル坊や ©2026 アトリエカメ 最近、オリジナルキャラクターのタートル坊やを主人公にしたゲームを作って遊んでいます。 アクションゲーム、RPG、カートレースに続き、今回はGeminiに..."
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Codeでnoteを週2本：AIは書くだけ、公開の判定はPythonの門番に（1か月・80回の記録）",
-   "link": "https://zenn.dev/nichishacho/articles/claude-code-note-weekly-pipeline",
-   "date": 1797547505000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--f_nDYRIh--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25A7note%25E3%2582%2592%25E9%2580%25B12%25E6%259C%25AC%25EF%25BC%259AAI%25E3%2581%25AF%25E6%259B%25B8%25E3%2581%258F%25E3%2581%25A0%25E3%2581%2591%25E3%2580%2581%25E5%2585%25AC%25E9%2596%258B%25E3%2581%25AE%25E5%2588%25A4%25E5%25AE%259A%25E3%2581%25AFPython%25E3%2581%25AE%25E9%2596%2580%25E7%2595%25AA%25E3%2581%25AB%25EF%25BC%25881%25E3%2581%258B%25E6%259C%2588%25E3%2583%25BB80%25E5%259B%259E%25E3%2581%25AE%25E8%25A8%2598%25E9%258C%25B2%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%25AB%25E3%2581%25A1%25E7%25A4%25BE%25E9%2595%25B7%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZBTXR3SjNwUkc3cXpTQlUwaHJuQ2JwOVBpc1pOQURJcFpmUTNmaVZaVDNyQlpBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code の予定タスクで、note の記事を週2本（水曜と日曜）出す仕組みを1か月回しました。実行の記録は 80行。そのうち公開の段は10回で、9回が成功、1回が止めでした。 この記事は、AI の書き手と Python の門番を分けた作りと、実際に止まった3件の話です。 書いているのは、ソフトは素人の一人社長「にち社長」です。会社のいくつかの仕事を、Claude Code を中心に…"
-  },
-  {
-   "src": "zenn",
-   "title": "気づいたら Claude Code とホウレンソウの新人研修してた",
-   "link": "https://zenn.dev/zaico/articles/48499875056517",
-   "date": 1797546725000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--UEHSgjhP--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%25B0%2597%25E3%2581%25A5%25E3%2581%2584%25E3%2581%259F%25E3%2582%2589%2520Claude%2520Code%2520%25E3%2581%25A8%25E3%2583%259B%25E3%2582%25A6%25E3%2583%25AC%25E3%2583%25B3%25E3%2582%25BD%25E3%2582%25A6%25E3%2581%25AE%25E6%2596%25B0%25E4%25BA%25BA%25E7%25A0%2594%25E4%25BF%25AE%25E3%2581%2597%25E3%2581%25A6%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:%25E3%2581%259F%25E3%2582%258D%25E3%2581%2586%25E8%258A%258B%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzZlMzliMDI0ZTAuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:ZAICO%2520Developers%2520Blog%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTHZWUF9ZS0FvQjNpaHhqVFhpM1Q0OHByLTJQMzlDSXA2LVFWTE1wakNBZlc1NjBnPXMyNTAtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "この記事は2026 ZAICO アドベントカレンダーの14日目の記事です。 こんにちは。株式会社ZAICO に保管されている たろう芋 @tarouimo です。 ZAICO ではクラウド在庫管理システム「zaico」を作っているらしいです。開発では Claude Code をオーケストレーターにして、チケットを 24 時間消化させています（拙作：前の記事のせんでん）。 夜中に24時間働くのは …"
-  },
-  {
-   "src": "zenn",
-   "title": "手元では全部動いたのに、公開したらログインが壊れていた話（Next.js・Better Auth・Render）",
-   "link": "https://zenn.dev/haru_aifire/articles/local-ok-deploy-broken",
-   "date": 1797546605000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--OW_1eljV--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%2589%258B%25E5%2585%2583%25E3%2581%25A7%25E3%2581%25AF%25E5%2585%25A8%25E9%2583%25A8%25E5%258B%2595%25E3%2581%2584%25E3%2581%259F%25E3%2581%25AE%25E3%2581%25AB%25E3%2580%2581%25E5%2585%25AC%25E9%2596%258B%25E3%2581%2597%25E3%2581%259F%25E3%2582%2589%25E3%2583%25AD%25E3%2582%25B0%25E3%2582%25A4%25E3%2583%25B3%25E3%2581%258C%25E5%25A3%258A%25E3%2582%258C%25E3%2581%25A6%25E3%2581%2584%25E3%2581%259F%25E8%25A9%25B1%25EF%25BC%2588Next.js%25E3%2583%25BBBetter%2520Auth%25E3%2583%25BBRender%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2583%258F%25E3%2583%25AB%25EF%25BD%259CAI%25E3%2581%25A7%25E3%2581%25B2%25E3%2581%25A8%25E3%2582%258A%25E9%2596%258B%25E7%2599%25BA%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzE2M2ZhODVjMDQuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "ハルです。2027年1月末の退職に向けて、AI（Claude Code）を相棒に、自分の商品を作っています。 最初の商品は、月額課金のWebサービスを作るためのスターターキットです。手元のパソコンでは、ブラウザの自動テスト13個が全部通りました。 「もう売れるのでは」と思ったのですが、発売の前に、本物のサーバー（Render）に置いてみました。そうしたら、手元では気づけない問題が2つ出てきました…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code と launchd が Drive のファイルを読めない ― 親から受け継ぐ「取りに行かない」I/O ポリシー",
-   "link": "https://zenn.dev/masamitsu_sera/articles/cbd87aa8232ff9",
-   "date": 1797546605000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--21WW4nQ7--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25A8%2520launchd%2520%25E3%2581%258C%2520Drive%2520%25E3%2581%25AE%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%25E3%2582%2592%25E8%25AA%25AD%25E3%2582%2581%25E3%2581%25AA%25E3%2581%2584%2520%25E2%2580%2595%2520%25E8%25A6%25AA%25E3%2581%258B%25E3%2582%2589%25E5%258F%2597%25E3%2581%2591%25E7%25B6%2599%25E3%2581%2590%25E3%2580%258C%25E5%258F%2596%25E3%2582%258A%25E3%2581%25AB%25E8%25A1%258C%25E3%2581%258B%25E3%2581%25AA...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E7%2580%25AC%25E8%2589%25AF%2520%25E6%2594%25BF%25E5%2585%2589%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2YzZWIyZDYwYTAuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Mac の Google Drive for desktop の配下にあるファイルを Claude Code の Bash から cp や cat で読もうとしたら、待ちもせずに Resource deadlock avoided で失敗し、コピー先に 0 バイトのファイルだけが残りました（2026年10月19〜20日）。Claude Code のサンドボックスを外しても同じでした。 11日後、…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code を1時間放置すると最大 $7.20 飛ぶ。55分で自動圧縮して9割削った",
-   "link": "https://zenn.dev/koudai0711/articles/5d5152d3af552a",
-   "date": 1797544813000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--pZlnDqJm--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2582%25921%25E6%2599%2582%25E9%2596%2593%25E6%2594%25BE%25E7%25BD%25AE%25E3%2581%2599%25E3%2582%258B%25E3%2581%25A8%25E6%259C%2580%25E5%25A4%25A7%2520%25247.20%2520%25E9%25A3%259B%25E3%2581%25B6%25E3%2580%258255%25E5%2588%2586%25E3%2581%25A7%25E8%2587%25AA%25E5%258B%2595%25E5%259C%25A7%25E7%25B8%25AE%25E3%2581%2597%25E3%2581%25A69%25E5%2589%25B2%25E5%2589%258A%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:koudai0711%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkhjbHdyaGdveFEyd2g5eFNpSkFiWkZRaEdseURhV3lfamVnclZHV0dyYW5nNVcwREZDZz1zOTYtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code のプロンプトキャッシュは1時間で切れる。切れたあとに再開すると、文脈全体をキャッシュに書き直す費用がかかる 90万トークンの会話なら、再開1回で $7.20（Opus 5.5・理論値） キャッシュが切れる直前の 55分で自動圧縮する仕組みを作り、1週間運用した 圧縮8件で文脈量は 271.1万 → 23.3万トークン（91.4%減）。圧縮処理自体にかかる費用（圧縮費）を引…"
-  },
-  {
-   "src": "zenn",
-   "title": "Tech Watch 2026-12-18: 検証するエージェント",
-   "link": "https://zenn.dev/laiken/articles/20261218-tech-watch",
-   "date": 1797542061000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--e2si76mv--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Tech%2520Watch%25202026-12-18%253A%2520%25E6%25A4%259C%25E8%25A8%25BC%25E3%2581%2599%25E3%2582%258B%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%2589%25E3%2581%2584%25E3%2581%2591%25E3%2582%2593%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzI3YmM4M2VhNTYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "この記事は、AIが書いたものをAIがレビューしてから公開しています。 L: エージェントに仕事を任せると、最後に「できました」という返事が来る。でも、返事と結果は違う。自分は結果をどう確かめるかを先に設計したい。今日の話題の中で、その設計に最も近いものは何だろう。 Advancing frontier cyber defense with Gemini Titanium Gemini Titan…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Codeに.batを編集させたら、日本語コメントが原因でコマンドが実行されずexit 0で終わっていた",
-   "link": "https://zenn.dev/hakumaigenki/articles/claudecode-bat-cp932-encoding",
-   "date": 1797541471000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--Q_KuWmHA--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25AB.bat%25E3%2582%2592%25E7%25B7%25A8%25E9%259B%2586%25E3%2581%2595%25E3%2581%259B%25E3%2581%259F%25E3%2582%2589%25E3%2580%2581%25E6%2597%25A5%25E6%259C%25AC%25E8%25AA%259E%25E3%2582%25B3%25E3%2583%25A1%25E3%2583%25B3%25E3%2583%2588%25E3%2581%258C%25E5%258E%259F%25E5%259B%25A0%25E3%2581%25A7%25E3%2582%25B3%25E3%2583%259E%25E3%2583%25B3%25E3%2583%2589%25E3%2581%258C%25E5%25AE%259F%25E8%25A1%258C%25E3%2581%2595%25E3%2582%258C%25E3%2581%259Aexit%25200%25E3%2581%25A7%25E7%25B5%2582%25E3%2582%258F%25E3%2581%25A3%25E3%2581%25A6%25E3%2581%2584%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E7%2599%25BD%25E7%25B1%25B3%25E5%2585%2583%25E6%25B0%2597%25EF%25BD%259CLLM%2520Oops%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSi0xR3k1Zl84dVEyOEZ0NV96cUY2cU10OWZTbm5EbFFjNWk1OG9odHEwbzVZSkNwZ1I9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "ZennのトレンドにExcelマクロの記事があった。要点は、VBAを覚える時間がなくても、Claude Codeに「こういうマクロがほしい」と伝えるだけで、コードを書く・Excelに入れる・動かして確かめるところまで任せられる、という内容だった。AIに生成・編集させたコードを、自分の環境にそのまま置いて動かす、という流れはVBAに限らない。 その流れで実際に事故が起きたので、中身を書く。 自分は…"
+   "desc": "Claude Codeで、数か月続く案件を回しています。引き継ぎの置き場を1つのファイル(HANDOVER.md)に決め、話題が変わったら会話を切り替える決まりを入れました。この記事は、その中身と、2026年12月15日に実際に引き継いだときの記録です。 引き継ぎの置き場..."
   },
   {
    "src": "claude-code",
@@ -258,6 +202,62 @@
    "date": 1797509026000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--w2nissz6--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25A8Codex%25E3%2582%2592GitHub%25E3%2581%25A7%25E5%258D%2594%25E8%25AA%25BF%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:autoenglab%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQ5NzEwMDdiMjguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "Autonomous Engineering 実践録 3/6｜この記事の時点: 2026年12月 いま考えていること・試していることを、途中経過のまま書いています。結果はこの時点のものです。 複数のAIを同じリポジトリに接続しても、自然にチームになるわけではない。必要なのは、誰が実装し、誰がレビューし、どこに判断を残すかという協調プロトコルだ。 実験環境ではClaude CodeとCodexを使…"
+  },
+  {
+   "src": "zenn",
+   "title": "人が見るのは設計と受け入れだけ：実装からPR作成までを Claude Code に任せる8つの仕組み",
+   "link": "https://zenn.dev/nmok12/articles/7eac8e48fe3c65",
+   "date": 1797508963000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--YR4stmCJ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E4%25BA%25BA%25E3%2581%258C%25E8%25A6%258B%25E3%2582%258B%25E3%2581%25AE%25E3%2581%25AF%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%25A8%25E5%258F%2597%25E3%2581%2591%25E5%2585%25A5%25E3%2582%258C%25E3%2581%25A0%25E3%2581%2591%25EF%25BC%259A%25E5%25AE%259F%25E8%25A3%2585%25E3%2581%258B%25E3%2582%2589PR%25E4%25BD%259C%25E6%2588%2590%25E3%2581%25BE%25E3%2581%25A7%25E3%2582%2592%2520Claude%2520Code%2520%25E3%2581%25AB%25E4%25BB%25BB%25E3%2581%259B%25E3%2582%258B8%25E3%2581%25A4%25E3%2581%25AE%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:nmok%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzE4NDljZmQyYjMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AIに開発を任せるとき、モデルの特性や性能は重要です。そのうえで効率を大きく左右するのが、AIが自分で調べ、試し、確かめられる環境を整えることと、人がどこで見るかを決めておくことです。権限を絞ったプロファイルの AWS CLI、GitHub CLI、Claude in Chrome のように、AIが使える道具をどこまで渡しておくかで、人が手を出す回数が変わります。 ここで紹介するやり方は、日々の…"
+  },
+  {
+   "src": "zenn",
+   "title": "zshで変数名にpathを使うと、以降のコマンドが見つからなくなる",
+   "link": "https://zenn.dev/rosyoki/articles/1e2112756512b5",
+   "date": 1797508792000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--Z7rgK-dn--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:zsh%25E3%2581%25A7%25E5%25A4%2589%25E6%2595%25B0%25E5%2590%258D%25E3%2581%25ABpath%25E3%2582%2592%25E4%25BD%25BF%25E3%2581%2586%25E3%2581%25A8%25E3%2580%2581%25E4%25BB%25A5%25E9%2599%258D%25E3%2581%25AE%25E3%2582%25B3%25E3%2583%259E%25E3%2583%25B3%25E3%2583%2589%25E3%2581%258C%25E8%25A6%258B%25E3%2581%25A4%25E3%2581%258B%25E3%2582%2589%25E3%2581%25AA%25E3%2581%258F%25E3%2581%25AA%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E6%258A%2580%25E8%25A1%2593%25E3%2583%25A1%25E3%2583%25A2%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSnloQzNmXzdJcW83eGg2ZnNOZURPbDNTWE9ZZU9ERnBnN3JnZERpRjRCeW5QWGhxQUlIdz1zOTYtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "個人のSpring Bootプロジェクト（郵便番号検索API）で、起動、APIの呼び出し、結果の照合、停止までをClaude Codeに任せました。2026年11月21日に実施した内容です。その中でつまずいた点を記録します。 zshの小文字のpathは、コマンドの検索先を持つ特別な配列です。環境変数PATHと連動しています。URLのパスを入れるつもりで代入すると、検索先が書き換わります。 次は説…"
+  },
+  {
+   "src": "zenn",
+   "title": "モデル名が変わって AI の CLI が静かに壊れた話：名前を書かずに一覧から選ぶ",
+   "link": "https://zenn.dev/tmylabo/articles/agy-model-rename-silent-fail",
+   "date": 1797507212000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--RYSOEYtZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%25A2%25E3%2583%2587%25E3%2583%25AB%25E5%2590%258D%25E3%2581%258C%25E5%25A4%2589%25E3%2582%258F%25E3%2581%25A3%25E3%2581%25A6%2520AI%2520%25E3%2581%25AE%2520CLI%2520%25E3%2581%258C%25E9%259D%2599%25E3%2581%258B%25E3%2581%25AB%25E5%25A3%258A%25E3%2582%258C%25E3%2581%259F%25E8%25A9%25B1%25EF%25BC%259A%25E5%2590%258D%25E5%2589%258D%25E3%2582%2592%25E6%259B%25B8%25E3%2581%258B%25E3%2581%259A%25E3%2581%25AB%25E4%25B8%2580%25E8%25A6%25A7%25E3%2581%258B%25E3%2582%2589%25E9%2581%25B8%25E3%2581%25B6%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Copilot%2520Place%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2IxY2UzYTk4YTAuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "モデル名・数字・料金は 2026 年 12 月時点の手元の実測です。変わりやすいので、使う時は今の一覧と公式の情報で確かめてください。 AI のモデルは、名前がよく変わります。 コードにモデル名を 1 つ書いておくと、ある日その名前が一覧から消え、道具が動かなくなります。 この記事は 3 本のシリーズの 2 本目です。1 本目では、YouTube 動画の画面を AI に読ませる 2 つの経路（G…"
+  },
+  {
+   "src": "zenn",
+   "title": "YouTube 動画の「画面」を AI に読ませる：Gemini API と Antigravity CLI の使い分け",
+   "link": "https://zenn.dev/tmylabo/articles/yt-visual-gemini-api-vs-agy",
+   "date": 1797506722000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--x5m31TmT--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:YouTube%2520%25E5%258B%2595%25E7%2594%25BB%25E3%2581%25AE%25E3%2580%258C%25E7%2594%25BB%25E9%259D%25A2%25E3%2580%258D%25E3%2582%2592%2520AI%2520%25E3%2581%25AB%25E8%25AA%25AD%25E3%2581%25BE%25E3%2581%259B%25E3%2582%258B%25EF%25BC%259AGemini%2520API%2520%25E3%2581%25A8%2520Antigravity%2520CLI%2520%25E3%2581%25AE%25E4%25BD%25BF%25E3%2581%2584%25E5%2588%2586%25E3%2581%2591%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Copilot%2520Place%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2IxY2UzYTk4YTAuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "モデル名・数字・料金は 2026 年 12 月時点の手元の実測です。変わりやすいので、使う時は今の一覧と公式の情報で確かめてください。 YouTube の動画を AI に要約させるとき、多くの道具は字幕だけを読んでいます。 でも解説動画の大事な情報は、意外と画面にしか出ていないことがあります。 グラフの値と出典 章立ての目次 画面の端に出る肩書きや用語の解説 手元では、字幕・コメント・メタデータ…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude CodeやCodexの年間使用量を集計して、共有用の画像・動画に書き出すまで（Agent Cat 26.50.0）",
+   "link": "https://zenn.dev/agentcats/articles/ac04fb04f89fec",
+   "date": 1797505224000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--Mn6Z2vf6--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2582%2584Codex%25E3%2581%25AE%25E5%25B9%25B4%25E9%2596%2593%25E4%25BD%25BF%25E7%2594%25A8%25E9%2587%258F%25E3%2582%2592%25E9%259B%2586%25E8%25A8%2588%25E3%2581%2597%25E3%2581%25A6%25E3%2580%2581%25E5%2585%25B1%25E6%259C%2589%25E7%2594%25A8%25E3%2581%25AE%25E7%2594%25BB%25E5%2583%258F%25E3%2583%25BB%25E5%258B%2595%25E7%2594%25BB%25E3%2581%25AB%25E6%259B%25B8%25E3%2581%258D%25E5%2587%25BA%25E3%2581%2599%25E3%2581%25BE%25E3%2581%25A7%25EF%25BC%2588Agent%2520Cat%25202...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:agentcat%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTGRfckxhcmYxbWd1TkpveTFFR3k4cGVNQTVxZlFYOTdaZ3dJQXhCZk5DdzA3VFBFX189czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Claude Code や Codex CLI、Gemini CLI など複数の AI コーディングツールを併用するようになり、「今年どれくらいトークンを使ったのか」をまとめて振り返りたくなる場面が増えてきました。 個人で開発している無料のメニューバーアプリ Agent Cat（macOS / Windows）でも、2026年12月の v26.50.0 で年間振り返り機能 「Year in Pa…"
+  },
+  {
+   "src": "zenn",
+   "title": "AI駆動開発のプロセスと思考",
+   "link": "https://zenn.dev/refirst11/articles/d27e08031798cc",
+   "date": 1797504283000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--V8IxBpEg--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E9%25A7%2586%25E5%258B%2595%25E9%2596%258B%25E7%2599%25BA%25E3%2581%25AE%25E3%2583%2597%25E3%2583%25AD%25E3%2582%25BB%25E3%2582%25B9%25E3%2581%25A8%25E6%2580%259D%25E8%2580%2583%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:refirst11%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQzYTg1Y2YyNzYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "自分が、例えばtypesafe.aiのJEVのような判断をする存在、またその上位互換であることを認識し理解する。 「A」のAIに聞く、できるという回答が返ってくる 「A」のAIに聞く、筋が悪いという回答が返ってくる 「A」のAIに聞く、実装をされる (この時点で実装の良さはわからない) 「B」のAIに「A」の実装について聞く、マージしていいかまで聞き続け「A」⇄「B」のやり取りを続ける 「B」の…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Codeのコンテキスト準備：常識より取り決め",
+   "link": "https://zenn.dev/miyan/articles/claude-code-context-preparation-greenfield",
+   "date": 1797504251000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--3d-4uem1--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25AE%25E3%2582%25B3%25E3%2583%25B3%25E3%2583%2586%25E3%2582%25AD%25E3%2582%25B9%25E3%2583%2588%25E6%25BA%2596%25E5%2582%2599%25EF%25BC%259A%25E5%25B8%25B8%25E8%25AD%2598%25E3%2582%2588%25E3%2582%258A%25E5%258F%2596%25E3%2582%258A%25E6%25B1%25BA%25E3%2582%2581%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:dtakamiya%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvbS5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "ゼロから開発するときのコンテキスト準備は、資料を大量に渡すことではありません。AIが推測で埋める判断を減らし、根拠へ辿れて、合否を判定できる状態を作ることです。 小さな実測もしました。架空の経費精算1課題を条件を変えて各3回作らせると、最小限でも本人承認の禁止のような常識寄りのルールは入りましたが、領収書が要る10,000円や60日期限は3回とも落ちました。取り決めとは、組織やプロジェクト固有で…"
   },
   {
    "src": "news",
