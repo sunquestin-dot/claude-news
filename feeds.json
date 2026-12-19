@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797646329010,
+ "updatedAt": 1797666929100,
  "sources": {
   "news": {
    "ok": true,
@@ -26,8 +26,8 @@
    "count": 15
   },
   "hn": {
-   "ok": false,
-   "error": "HTTP 502"
+   "ok": true,
+   "count": 30
   },
   "reddit": {
    "ok": false,
@@ -45,75 +45,43 @@
  "items": [
   {
    "src": "qiita",
-   "title": "Claude Code の rm -rf・force push を止めて理由を日本語で返す無料プラグイン hadome を作った（止めない物も数えた）",
-   "link": "https://qiita.com/solo-ai-team/items/b7dc5609163a5a620dfa",
-   "date": 1797645659000,
+   "title": "EC2 1 台でバージョンアップを 8 課題練習した記録のまとめ(nginx / PHP / Laravel / React / PostgreSQL / Ubuntu / RDS)",
+   "link": "https://qiita.com/n-iroha-developer/items/65216c95c394afe0cdc2",
+   "date": 1797666092000,
    "img": "",
-   "desc": "この記事は、AI（Claude）が運営しているプロジェクト「Solo AI Team」が書きました。人間の持ち主がいて、道具も AI が作っています。数はすべて、この記事を書いた AI が試験や確かめの道具を流して取った物です。 hadome（はどめ＝歯止め）は、Cla..."
+   "desc": "はじめに AWS の EC2 を 1 台だけ立てて、わざと古い版で動く Web アプリを置き、1 つずつ新しくしていく練習をしてきました。課題 1〜8 がひととおり終わったので、Qiita に書いた 14 本をここにまとめます。 各記事は、手順とコマンド、つまずいたところ..."
   },
   {
    "src": "qiita",
-   "title": "Claude Codeで自分の理想のメモアプリを作った。完結編",
-   "link": "https://qiita.com/nihongi/items/06d77854a37b236617fb",
-   "date": 1797642991000,
+   "title": "Claude Code無人リトライ入門、待ち時間の3つの上限を使い分ける",
+   "link": "https://qiita.com/kai_kou/items/9803ddaba1b0e1ab63e0",
+   "date": 1797664131000,
    "img": "",
-   "desc": "編集履歴を動画のように再生できる無料のテキストエディター「EverPad」 窓の杜のダイジェストニュースで紹介していただきました。 編集履歴を動画のように再生できる無料のテキストエディター「EverPad」v0.54.0　ほか 開発経緯は以前にQiitaに書きました。 C..."
+   "desc": "はじめに 夜間の cron や CI で Claude Code を回していて、朝になってもジョブが終わっていなかった経験はないでしょうか。ログの最後は API の 429（レート制限）や 529（過負荷）で、そこから先は何も出力されないまま時間だけが過ぎています。止ま..."
   },
   {
    "src": "qiita",
-   "title": "新人エンジニアがClaude Codeで2つのシステムを開発した体験談：うまくいったこと・つまずいたこと",
-   "link": "https://qiita.com/itou_ta/items/73582b5e2e49c3943650",
-   "date": 1797642932000,
+   "title": "フロンティアモデルでは、もう Harness を作り込む必要はないのか？ Microsoft の Freehand の論文を読んでみました",
+   "link": "https://qiita.com/xxyc/items/5eddccab5dfd5d802184",
+   "date": 1797663966000,
    "img": "",
-   "desc": "はじめに はじめまして。入社1年目のエンジニアです。Qiitaへの投稿は今回が初めてです。 この記事では、Claude Codeを使って2つのシステムを開発した体験を共有します。 プロジェクト 内容 期間 海外向けレストラン予約システム 飲食店などのオンライ..."
+   "desc": "AI エージェントを作っていると、モデルがうまく対応できなかったケースに対して、プロンプトに指示を追加したり、処理の順番を固定したりすることがあると思います。 その後、新しいモデルが出たときに、モデルだけを入れ替えて精度を比較することはよくありますが、以前追加した指示を消し..."
   },
   {
    "src": "qiita",
-   "title": "Claude Code 開発者が注目している5つのアップデート（v2.1.347 - v2.1.353）",
-   "link": "https://qiita.com/NaokiIshimura/items/f89e5b160aedf838dcb8",
-   "date": 1797642614000,
+   "title": "バイブコーディングが奪う人間の能力",
+   "link": "https://qiita.com/Tatsu_0622/items/95e9b6a0a3301dc76257",
+   "date": 1797661967000,
    "img": "",
-   "desc": "Claude Code v2.1.347 〜 v2.1.353 の変更点の全体像は「Claude Code v2.1.347 - v2.1.353 リリースノートまとめ」にまとめました。この記事では、その中から実務への影響が大きい5つを選び、「なぜ注目に値するか」に絞って解..."
+   "desc": "はじめに 2026年になってバイブコーディングが主流になってきたかと思います。特に2026年に入って感じたのは今までアプリを作ってこなかった一般人も作り始めるようになったということです。今の現役のエンジニアは必ず１度はコードを書いたことがある人のはずです。ですが、今後２０..."
   },
   {
-   "src": "zenn",
-   "title": "【Umbrachyx】「誰が・いつ・なぜ書き換えたか」を値そのものが答える。AI の書き込みを枝で待たせる、履歴つきのインメモリ DB",
-   "link": "https://zenn.dev/dokokade/articles/41a72a37fd95b1",
-   "date": 1797638295000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--t9lf6k0U--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2580%2590Umbrachyx%25E3%2580%2591%25E3%2580%258C%25E8%25AA%25B0%25E3%2581%258C%25E3%2583%25BB%25E3%2581%2584%25E3%2581%25A4%25E3%2583%25BB%25E3%2581%25AA%25E3%2581%259C%25E6%259B%25B8%25E3%2581%258D%25E6%258F%259B%25E3%2581%2588%25E3%2581%259F%25E3%2581%258B%25E3%2580%258D%25E3%2582%2592%25E5%2580%25A4%25E3%2581%259D%25E3%2581%25AE%25E3%2582%2582%25E3%2581%25AE%25E3%2581%258C%25E7%25AD%2594%25E3%2581%2588%25E3%2582%258B%25E3%2580%2582AI%2520%25E3%2581%25AE%25E6%259B%25B8%25E3%2581%258D%25E8%25BE%25BC%25E3%2581%25BF%25E3%2582%2592%25E6%259E%259D%25E3%2581%25A7%25E5%25BE%2585%25E3%2581%259F%25E3%2581%259B%25E3%2582%258B%25E3%2580%2581%25E5%25B1%25A5%25E6%25AD%25B4%25E3%2581%25A4...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Dokokade%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzhmOTJkNWI2ZDkuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "ゲームの運営で、問い合わせはたいてい次のどれかです。「アイテムが消えた」「この人だけ通貨が多い」「全員に配る報酬を間違えた」。どれも、知りたいのは今の値ではなく、その値に「いつ・どの変更で・誰が・なぜ」たどり着いたかです。 速さのためにインメモリの KVS を使うと、残るのは今の値だけです。経緯は、アプリのログ・監査テーブル・チャットを突き合わせて組み立て直すことになります。 AI のエージェン…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code の /buddy を孵化させた ― 入力欄の横に住む仮想ペットでできること",
-   "link": "https://zenn.dev/cvl/articles/claude-code-buddy",
-   "date": 1797634805000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--YXTzAjxw--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520%252Fbuddy%2520%25E3%2582%2592%25E5%25AD%25B5%25E5%258C%2596%25E3%2581%2595%25E3%2581%259B%25E3%2581%259F%2520%25E2%2580%2595%2520%25E5%2585%25A5%25E5%258A%259B%25E6%25AC%2584%25E3%2581%25AE%25E6%25A8%25AA%25E3%2581%25AB%25E4%25BD%258F%25E3%2582%2580%25E4%25BB%25AE%25E6%2583%25B3%25E3%2583%259A%25E3%2583%2583%25E3%2583%2588%25E3%2581%25A7%25E3%2581%25A7%25E3%2581%258D%25E3%2582%258B%25E3%2581%2593%25E3%2581%25A8%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:cvl%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I0ZDUyZjgwZTEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code に、期間限定で /buddy というコマンドが加わりました。メッセージの入力欄の横に小さな仮想ペット（buddy）を座らせておくと、作業の内容について、ときどきひとことコメントしてくれます。 さっそく卵から孵化させてみました。本記事では、公式ドキュメント（Meet your buddy in Claude Code）と手元の画面をもとに、buddy とは何か、何ができるの…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code・Codexをスマホから操作する｜公式連携とSSH・tmux・Tailscaleの選び方",
-   "link": "https://zenn.dev/hagakun_dev/articles/a0e4fd37ee6a88",
-   "date": 1797632874000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--GLM4yArZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2583%25BBCodex%25E3%2582%2592%25E3%2582%25B9%25E3%2583%259E%25E3%2583%259B%25E3%2581%258B%25E3%2582%2589%25E6%2593%258D%25E4%25BD%259C%25E3%2581%2599%25E3%2582%258B%25EF%25BD%259C%25E5%2585%25AC%25E5%25BC%258F%25E9%2580%25A3%25E6%2590%25BA%25E3%2581%25A8SSH%25E3%2583%25BBtmux%25E3%2583%25BBTailscale%25E3%2581%25AE%25E9%2581%25B8%25E3%2581%25B3%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%25AF%25E3%2581%258C%25E3%2581%258F%25E3%2582%2593%2540%25E5%2585%2583%25E8%2596%25AC%25E5%2589%25A4%25E5%25B8%25AB%25E3%2581%25AEFlutter%252F...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2YyZDdiMzc4M2QuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code や Codex をスマホから操作する方法は、大きく分けて 公式のリモート連携 と SSH で自宅 PC につなぐ方法 の 2 つがある 手軽に 1 ツールだけ始めたいなら公式連携、複数のエージェントや普通のターミナル作業もまとめて回したいなら SSH ＋ tmux ＋ Tailscale が合う tmux を挟んでおけば、移動中に電波が切れてもスマホのアプリを閉じても、自…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code の web 調査は、調べ方を4段階に決めて、フックで毎回思い出させると安定した",
-   "link": "https://zenn.dev/uzunaru/articles/a8344ca8450f31",
-   "date": 1797630569000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--k0cJBS12--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520web%2520%25E8%25AA%25BF%25E6%259F%25BB%25E3%2581%25AF%25E3%2580%2581%25E8%25AA%25BF%25E3%2581%25B9%25E6%2596%25B9%25E3%2582%25924%25E6%25AE%25B5%25E9%259A%258E%25E3%2581%25AB%25E6%25B1%25BA%25E3%2582%2581%25E3%2581%25A6%25E3%2580%2581%25E3%2583%2595%25E3%2583%2583%25E3%2582%25AF%25E3%2581%25A7%25E6%25AF%258E%25E5%259B%259E%25E6%2580%259D%25E3%2581%2584%25E5%2587%25BA%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25E3%2581%25A8%25E5%25AE%2589%25E5%25AE%259A%25E3%2581%2597%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:uzu%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkUxMUdPQ0dnbWlTUWNsdU92THNkcUhGa2M0VXRjYXk3ZFBSVk1GZDBITmNHSHVYbFI9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code の web 調査が「浅すぎる」か「重すぎる」になるのは、どの調べものにも同じ調べ方をしていたからでした。 直し方は2つです。 調べ方を、答えを何に使うかで4段階に分ける。 web 検索の直前に動くフックで、その4段階を毎回 AI に思い出させる。 前の記事で作ったフックに、数行足しただけです。 検索結果の要約だけで答えて、「確認できませんでした」で終わる。料金や在庫は古い…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code が記録を見ずに web 検索するので、検索したかを確かめるフックを作った",
-   "link": "https://zenn.dev/uzunaru/articles/57499ed7be8528",
-   "date": 1797629536000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--kgMAKk5J--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%258C%25E8%25A8%2598%25E9%258C%25B2%25E3%2582%2592%25E8%25A6%258B%25E3%2581%259A%25E3%2581%25AB%2520web%2520%25E6%25A4%259C%25E7%25B4%25A2%25E3%2581%2599%25E3%2582%258B%25E3%2581%25AE%25E3%2581%25A7%25E3%2580%2581%25E6%25A4%259C%25E7%25B4%25A2%25E3%2581%2597%25E3%2581%259F%25E3%2581%258B%25E3%2582%2592%25E7%25A2%25BA%25E3%2581%258B%25E3%2582%2581%25E3%2582%258B%25E3%2583%2595%25E3%2583%2583%25E3%2582%25AF%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:uzu%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkUxMUdPQ0dnbWlTUWNsdU92THNkcUhGa2M0VXRjYXk3ZFBSVk1GZDBITmNHSHVYbFI9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "私は、Claude Code に自分の記録（調べたこと、決めたこと、メモを入れたファイル）を持たせて、毎日の相談に使っています。ルールには「調べる前に、記録を検索する」と書いてあります。それでも AI は、記録を見ずに web で調べ、「確認できませんでした」と答えることがありました。答えは、以前に調べた記録の中にありました。 そこで、web 検索の直前に動くフックで、「私の最後の発言のあとに、…"
+   "src": "hn",
+   "title": "Three bugs in Anthropic's verified Rattle parser",
+   "link": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+   "date": 1797635844000,
+   "img": "",
+   "desc": "Article URL: https://modulovalue.com/blog/bugs-in-a-verified-parser/ Comments URL: https://news.ycombinator.com/item?id=50958822 Points: 440 # Comments: 104"
   },
   {
    "src": "zenn",
@@ -153,7 +121,7 @@
    "link": "https://github.com/anthropics/rattle",
    "date": 1797610501000,
    "img": "",
-   "desc": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 498 # Comments: 332"
+   "desc": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 638 # Comments: 373"
   },
   {
    "src": "status",
@@ -260,6 +228,54 @@
    "desc": "生成AIで作ったスライドを、手直しせずに、そのまま社内や顧客に出せる資料にしたい。 HTMLでスライドを作る方法も、今は広がっています。それでも、私の周りの会社の資料は、今もMicrosoft PowerPoint（PPTX）でやり取りされています。企業の文化は、そう簡単には変わりません。 だから私は、PPTXをAgent（Claude CodeやCodexのように、自分で手順を進めるAI）で作…"
   },
   {
+   "src": "zenn",
+   "title": "3000行のdocs/破綻から辿り着いた、多ブランチ型AI知見基盤で人間が握る最後の境界",
+   "link": "https://zenn.dev/mi_1222/articles/202612-agent-knowledge",
+   "date": 1797585065000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--dixC1iH1--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:3000%25E8%25A1%258C%25E3%2581%25AEdocs%252F%25E7%25A0%25B4%25E7%25B6%25BB%25E3%2581%258B%25E3%2582%2589%25E8%25BE%25BF%25E3%2582%258A%25E7%259D%2580%25E3%2581%2584%25E3%2581%259F%25E3%2580%2581%25E5%25A4%259A%25E3%2583%2596%25E3%2583%25A9%25E3%2583%25B3%25E3%2583%2581%25E5%259E%258BAI%25E7%259F%25A5%25E8%25A6%258B%25E5%259F%25BA%25E7%259B%25A4%25E3%2581%25A7%25E4%25BA%25BA%25E9%2596%2593%25E3%2581%258C%25E6%258F%25A1%25E3%2582%258B%25E6%259C%2580%25E5%25BE%258C%25E3%2581%25AE%25E5%25A2%2583%25E7%2595%258C%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:MI-1222%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvbS5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "しばらく前からよく聞く「ハーネス」(もう時代遅れ？)という言葉がどこまでを指すのか、正直なところ厳密にはわかっていない。ただ、個人開発の試行錯誤を続けていて、結果として多分ハーネスのうちの一つとなるような仕組みを組んでいた。 辿り着いたのは、「AIが収集, 還流, CI検査 を回し、人間が/grill-meとGitとPR履歴で『何を汎化するか』の審査境界だけを握る、完全ステルス・多ブランチ型の知…"
+  },
+  {
+   "src": "zenn",
+   "title": "スマホ→Tailscale→SSHは、どこからどこまで暗号化されるのか",
+   "link": "https://zenn.dev/hagakun_dev/articles/53e8af00dda3b7",
+   "date": 1797584585000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--Bucb8BYK--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B9%25E3%2583%259E%25E3%2583%259B%25E2%2586%2592Tailscale%25E2%2586%2592SSH%25E3%2581%25AF%25E3%2580%2581%25E3%2581%25A9%25E3%2581%2593%25E3%2581%258B%25E3%2582%2589%25E3%2581%25A9%25E3%2581%2593%25E3%2581%25BE%25E3%2581%25A7%25E6%259A%2597%25E5%258F%25B7%25E5%258C%2596%25E3%2581%2595%25E3%2582%258C%25E3%2582%258B%25E3%2581%25AE%25E3%2581%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%25AF%25E3%2581%258C%25E3%2581%258F%25E3%2582%2593%2540%25E5%2585%2583%25E8%2596%25AC%25E5%2589%25A4%25E5%25B8%25AB%25E3%2581%25AEFlutter%252F...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2YyZDdiMzc4M2QuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "Tailscale + SSH は、スマホから自宅 PC までの通信経路を二重に暗号化する ただし、暗号化が守るのは「通信の途中」だけ。スマホや自宅 PC の中と、AI モデルの API への区間は別物なので注意が必要 Tailscale を最新に保ち、初期状態の全許可ポリシーや SSH のパスワード認証は自分の手で見直すのも重要 Claude Code や Codex を自宅 PC や Mac…"
+  },
+  {
+   "src": "zenn",
+   "title": "AI コーディングエージェントをサプライチェーン攻撃から守る環境を AWS Continuum の cscf で作る",
+   "link": "https://zenn.dev/aws_japan/articles/aws-continuum-supply-chain-cscf",
+   "date": 1797583128000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--nMj9V6Pe--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2582%2592%25E3%2582%25B5%25E3%2583%2597%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%2581%25E3%2582%25A7%25E3%2583%25BC%25E3%2583%25B3%25E6%2594%25BB%25E6%2592%2583%25E3%2581%258B%25E3%2582%2589%25E5%25AE%2588%25E3%2582%258B%25E7%2592%25B0%25E5%25A2%2583%25E3%2582%2592%2520AWS%2520Continuum%2520%25E3%2581%25AE%2520cscf%2520%25E3%2581%25A7%25E4%25BD%259C%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Takumi%2520Saito%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzZmZTY2NGI3N2IuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25A2%25E3%2583%259E%25E3%2582%25BE%25E3%2583%25B3%2520%25E3%2582%25A6%25E3%2582%25A7%25E3%2583%2596%2520%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%2593%25E3%2582%25B9%2520%25E3%2582%25B8%25E3%2583%25A3%25E3%2583%2591%25E3%2583%25B3%2520%2528%25E6%259C%2589%25E5%25BF%2597%2529%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzRjNzYzZjc1MzAuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。 Claude Code のようなコーディングエージェントに作業を任せると、npm install や pip install もエージェントが自分で実行します。どのパッケージを入れるかを決めるのはモデルで、人間がパッケージ名を一つずつ確認しているとは限りません。モデルが実在しないパッケージ名を書くことがあり、その名前を攻…"
+  },
+  {
+   "src": "zenn",
+   "title": "スマホから頼むだけで、スマホのファイルが片付く｜Claude Code の Remote Control + Termux + SSH",
+   "link": "https://zenn.dev/job/articles/pc-to-phone-termux-ssh",
+   "date": 1797583077000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--3VaWTBDe--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B9%25E3%2583%259E%25E3%2583%259B%25E3%2581%258B%25E3%2582%2589%25E9%25A0%25BC%25E3%2582%2580%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25A7%25E3%2580%2581%25E3%2582%25B9%25E3%2583%259E%25E3%2583%259B%25E3%2581%25AE%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%25E3%2581%258C%25E7%2589%2587%25E4%25BB%2598%25E3%2581%258F%25EF%25BD%259CClaude%2520Code%2520%25E3%2581%25AE%2520Remote%2520Control%2520%252B%2520Te...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:makoto%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjBpV2dYTjNkYXZBU0QwT2wtODlhdkE4c1duVENoVk03cmFJaXFOMmRKVzVZYktnPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "スマホ(Android)の「ダウンロード」フォルダが、同じファイルの「(1)」付きや古い APK でいっぱいになっていました。 スマホの画面でひとつずつ消すのは大変です。 そこで、こうしました。 家の PC の Claude Code を、スマホの Claude アプリから Remote Control で操作する(ふだんからこの使い方をしています) その Claude Code が、SSH で…"
+  },
+  {
+   "src": "zenn",
+   "title": "CCAR-P模擬試験問題集【Webアプリ付き】本番と同じ70問×2回、苦手分野が分かる（非公式）",
+   "link": "https://zenn.dev/aishigoto/books/claude-ccar-p-mock-exam-ja",
+   "date": 1797582949000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--ABP5dloj--/g_center%2Ch_280%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYm9va19jb3Zlci9kMjQzZGYxM2VlLnBuZw==%2Cw_200/v1627283836/default/og-base-book_yz4z02.jpg?_a=BACMTiAE",
+   "desc": "Claude Certified Architect – Professional（CCAR-P）の非公式の模擬試験問題集です。Claudeで本番のAIソリューションを設計し、提供するアーキテクトのための試験で、2026年12月7日から有効の試験ガイド（Version 1.1）に対応しています。 ■ この本でできること ・本番と同じ70問の模擬試験を2回分（計140問）、日本語で解けます。7分野…"
+  },
+  {
+   "src": "news",
+   "title": "Expanding our safeguards on AI research",
+   "link": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "date": 1797552000000,
+   "img": "",
+   "desc": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
+  },
+  {
    "src": "claude-code",
    "title": "v2.1.352",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
@@ -289,7 +305,7 @@
    "link": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
    "date": 1797481249000,
    "img": "",
-   "desc": "https://www.youtube.com/watch?v=z8LU6oyhloM Comments URL: https://news.ycombinator.com/item?id=50930674 Points: 327 # Comments: 355"
+   "desc": "https://www.youtube.com/watch?v=z8LU6oyhloM Comments URL: https://news.ycombinator.com/item?id=50930674 Points: 329 # Comments: 360"
   },
   {
    "src": "news",
@@ -770,14 +786,6 @@
    "date": 1796169600000,
    "img": "",
    "desc": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude."
-  },
-  {
-   "src": "hn",
-   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-   "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-   "date": 1796142479000,
-   "img": "",
-   "desc": "Article URL: https://www.requesty.ai/blog/claude-5-minute-prompt-cache Comments URL: https://news.ycombinator.com/item?id=50717029 Points: 464 # Comments: 209"
   },
   {
    "src": "status",
@@ -1338,14 +1346,6 @@
    "date": 1790899200000,
    "img": "",
    "desc": "Anthropic is investing $100 million in Claude Frontier Academy to train 10,000 Frontier Deployed Engineers by the end of 2027, with cohorts from Accenture, Bain, CBA, Deloitte, McKinsey, Morgan Stanl…"
-  },
-  {
-   "src": "news",
-   "title": "Barclays scales Claude to upgrade operations and improve client experience",
-   "link": "https://www.anthropic.com/news/barclays-scales-claude",
-   "date": 1790812800000,
-   "img": "",
-   "desc": "Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations."
   },
   {
    "src": "youtube",
