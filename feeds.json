@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797958007204,
+ "updatedAt": 1797976705242,
  "sources": {
   "news": {
    "ok": true,
@@ -45,11 +45,43 @@
  "items": [
   {
    "src": "qiita",
-   "title": "【AWS】検証！Amazon Bedrock Model invocation loggingを使ってClaude Codeの利用状況を可視化する",
-   "link": "https://qiita.com/ymd65536/items/5b1d6045cf10b59d5677",
-   "date": 1797957798000,
+   "title": "AI脆弱性スキャナOpenHackを、CI/CDではなくローカルのセルフレビューに活かす",
+   "link": "https://qiita.com/shinchi-p/items/3a42a9da8dd62ab23f27",
+   "date": 1797976127000,
    "img": "",
-   "desc": "記事のポイント Amazon BedrockのModel invocation loggingを利用して、Claude Codeからのモデル呼び出しを記録する モデル呼び出しログからAWSの認証主体、モデル、トークンの利用量を取得する Amazon S3に出力されたログ..."
+   "desc": "ULSパブリス 進地 です。 AI脆弱性スキャナ「OpenHack」を、コミットやPRの前に手元で動かすセルフレビューに使い始めました。自作ツールで試すと、AIと一緒に書いたコードの問題が見つかり、その日のうちに直せました。 当初は、GitHub Actionsに組み込むつ..."
+  },
+  {
+   "src": "qiita",
+   "title": "【AIエージェント時代を生きる】iii（スリーアイ）とは何か：ワーカー・デプロイ・AIエージェントの観点で読み解く",
+   "link": "https://qiita.com/yym_06/items/8119b5b5b44f617adf8d",
+   "date": 1797975332000,
+   "img": "",
+   "desc": "はじめに 昨今のAI時代において、社内でもAIエージェントを構築する動きが進んでいます。 そんな中で、気になるサービスを見つけました。「iii」です。 iii（スリーアイ）は、関数・エージェント・API・インフラを1つのシステムとしてつなぐエンジンです。 GitHubスタ..."
+  },
+  {
+   "src": "qiita",
+   "title": "CCDV-F対策：モデル選定を自分で測る — 品質・レイテンシ・コストのベンチマーク",
+   "link": "https://qiita.com/maskot1977/items/043a634065b8bc714609",
+   "date": 1797972175000,
+   "img": "",
+   "desc": "この記事は Claude Certified Developer – Foundations (CCDV-F) 受験・攻略 - Qiita Advent Calendar 2026 の記事です。 対象ドメイン：モデルの選択と最適化（12%） — 試験ガイド v1.1（20..."
+  },
+  {
+   "src": "qiita",
+   "title": "CCDV-F対策：プロンプトインジェクション演習を実践する — 攻撃と防御をテストする",
+   "link": "https://qiita.com/maskot1977/items/81c9ae8ac596815439c8",
+   "date": 1797971910000,
+   "img": "",
+   "desc": "この記事は Claude Certified Developer – Foundations (CCDV-F) 受験・攻略 - Qiita Advent Calendar 2026 の12月22日の記事です。後半「実践・深掘り編」の1本として、12月10日のセキュリティ記..."
+  },
+  {
+   "src": "claude-code",
+   "title": "v2.1.356",
+   "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+   "date": 1797965118000,
+   "img": "",
+   "desc": "What's changed - Bug fixes and reliability improvements"
   },
   {
    "src": "zenn",
@@ -58,14 +90,6 @@
    "date": 1797957593000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--PnKF84Db--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AB%2520Blender%2520%25E3%2581%25A7%25204K%2520%25E3%2581%25AE%25E7%259F%25AD%25E7%25B7%25A8%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%259F%25E3%2580%2582%25E5%25B1%258B%25E4%25B8%258A%25E3%2581%258C%25E3%2582%25B9%25E3%2582%25AF%25E3%2583%25AA%25E3%2583%25BC%25E3%2583%25B3%25E3%2581%25AB%25E3%2581%25AA%25E3%2582%258B%25E4%25BB%2595%25E6%258E%259B%25E3%2581%2591%25E3%2581%25A8%25E3%2580%2581%25E3%2581%258B%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E8%25B2%25BB%25E7%2594%25A8%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:render.janction.jp%2Cx_90%2Cy_121/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "公式: グラフィックカードのチップの上に街がある、という 30 秒の短編です。街が目を覚ますと、屋上の灯りが画素になって 1 枚の絵を描きはじめます。描き上がった絵に写っているのは、その街が入っているカードです。 3DCG は 648 コマで、すべて 3840x2160 です。形も材質も光もカメラも音も、Claude Code（Opus 5.6）が Python で書きました。約 5,900 行…"
-  },
-  {
-   "src": "qiita",
-   "title": "Claude Duetの週$500で7アプリ同時開発。進捗より先に認知負荷が限界だった",
-   "link": "https://qiita.com/sukarabe/items/f0aeb0a5d7dd8d353957",
-   "date": 1797957155000,
-   "img": "",
-   "desc": "毎週 $500 のクレジット こんにちは、すからべです。 Claude Duet は、Anthropic が出している、Claudeが勝手に動いてくれるエージェントです。 12月10日にリサーチプレビューが終わり、Pro / Max / Ultra / Team のプラン..."
   },
   {
    "src": "zenn",
@@ -98,22 +122,6 @@
    "date": 1797952875000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--PQHyLt3O--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Opus%25205.6%2520%25E3%2581%25A8%2520Sonnet%25205.6%2520%25E3%2581%25AF%25E5%2589%258D%25E3%2581%25AE%25E3%2583%25A2%25E3%2583%2587%25E3%2583%25AB%25E3%2581%258B%25E3%2582%2589%25E4%25BD%2595%25E3%2581%258C%25E5%25A4%2589%25E3%2582%258F%25E3%2581%25A3%25E3%2581%259F%25EF%25BC%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:takuh%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUxtNXd1MFZDMlpZSlp1TVJEQ1AtYkxabmNzRnlkU3RZQ2FGNU4wUTNwVWhGUT1zOTYtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "2026年12月21日、Anthropic が Claude Opus 5.6 と Claude Sonnet 5.6 を同時に公開しました。前の Opus 5.5 は9月22日、Sonnet 5.5 は9月28日の公開なので、約3か月での更新です。 「数字が 0.1 増えただけなら、急いで試さなくてもよいのでは」と感じるかもしれません。ところが中身を見ると、性能はかなり伸びていて、単価は変わっ…"
-  },
-  {
-   "src": "qiita",
-   "title": "Claude Opus 5.6 と Sonnet 5.6 は前のモデルから何が変わった？",
-   "link": "https://qiita.com/Takuya__/items/0b36ad5e3b246694141d",
-   "date": 1797952769000,
-   "img": "",
-   "desc": "はじめに 2026年12月21日、Anthropic が Claude Opus 5.6 と Claude Sonnet 5.6 を同時に公開しました。前の Opus 5.5 は9月22日、Sonnet 5.5 は9月28日の公開なので、約3か月での更新です。 「数字が..."
-  },
-  {
-   "src": "qiita",
-   "title": "エックスサーバーのファイルマネージャーが1GB以上のファイルをアップロードできない？Opus 5.6",
-   "link": "https://qiita.com/yangon/items/da6a7f799fe035529752",
-   "date": 1797952716000,
-   "img": "",
-   "desc": "1.5GB の動画をアップロード → 55% でタブを閉じる → 開き直して同じファイルを選ぶ → 続きから再開（約 0.4 秒間隔の画面を並べた早回し） エックスサーバーのファイルマネージャーでは、1GB 以上のファイルをアップロードできません。画面にこう書いてあります..."
   },
   {
    "src": "zenn",
@@ -298,6 +306,14 @@
    "date": 1797898179000,
    "img": "",
    "desc": "Article URL: https://simonwillison.net/2026/Dec/21/claude-5-6/ Comments URL: https://news.ycombinator.com/item?id=50999634 Points: 404 # Comments: 66"
+  },
+  {
+   "src": "research",
+   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+   "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+   "date": 1797897600000,
+   "img": "",
+   "desc": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are usin…"
   },
   {
    "src": "claude-code",
@@ -690,14 +706,6 @@
    "date": 1797278128000,
    "img": "",
    "desc": "What's changed - Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps - Added a prompt to allow an action that auto mode…"
-  },
-  {
-   "src": "claude-code",
-   "title": "v2.1.346",
-   "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-   "date": 1797018896000,
-   "img": "",
-   "desc": "What's changed - Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project - Added a warning to claude plugin uninstall and…"
   },
   {
    "src": "youtube",
@@ -1274,14 +1282,6 @@
    "date": 1792627200000,
    "img": "",
    "desc": "We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub …"
-  },
-  {
-   "src": "research",
-   "title": "LLMs are making formal software verification feasible at a much larger scale",
-   "link": "https://www.anthropic.com/research/formal-verification",
-   "date": 1792627200000,
-   "img": "",
-   "desc": "Formal verification can prove that code is free of certain bugs, but historically it has only been feasible for small codebases. With AI models, however, this is beginning to change. Here, we used Cl…"
   },
   {
    "src": "news",
