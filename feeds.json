@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798020023107,
+ "updatedAt": 1798046257353,
  "sources": {
   "news": {
    "ok": true,
@@ -26,8 +26,8 @@
    "count": 15
   },
   "hn": {
-   "ok": false,
-   "error": "HTTP 502"
+   "ok": true,
+   "count": 30
   },
   "reddit": {
    "ok": false,
@@ -45,35 +45,91 @@
  "items": [
   {
    "src": "qiita",
-   "title": "Claude Codeに動画編集ソフトを操作させて、モーショングラフィックスを作ってもらった",
-   "link": "https://qiita.com/yuta0709dev/items/ebccace38065fa5a5353",
-   "date": 1798019160000,
+   "title": "git worktree × サンドボックスの落とし穴：本体の .git に書き込めてしまう問題と、書き込み禁止の検証手順",
+   "link": "https://qiita.com/freefreefree1222/items/92bf11762455bddd61dd",
+   "date": 1798045238000,
    "img": "",
-   "desc": "Claude Codeに動画編集ソフトを操作してもらい、「Hello, World」が手書きのように描かれるアニメーションを作りました。 私は日本語で頼んだだけで、編集ソフトの操作はしていません。 動画そのものを生成するAIとは違い、Claude Codeが作ったのは編集..."
+   "desc": "無人実行の claude -p を git worktree 内でサンドボックス付きで動かすと、テストコードから本体リポジトリの .git に書き込めてしまうことがありました。この記事では、その原因、sandbox.filesystem.denyWrite による対策、そし..."
   },
   {
    "src": "qiita",
-   "title": "E2Eテストが単体では動くのに全件だと落ちるので、今度こそ本番っぽい起動を試した話",
-   "link": "https://qiita.com/Shibainu_hanako/items/52ba018078d30d657888",
-   "date": 1798017482000,
+   "title": "【Claude Code】AI エージェントと同じ台帳を見ながらやりとりしたくてタスク管理ツールを自作した",
+   "link": "https://qiita.com/ryu-ki/items/248d075eb5a06a9a7640",
+   "date": 1798042847000,
    "img": "",
-   "desc": "E2Eテストが単体では動くのに全件だと落ちるので、今度こそ本番っぽい起動を試した話 2年目で全ての実装をAIに任せてるエンジニアの柴犬太郎です！ 今回は、前回のメモリ不足の話の続きです。テストは130件ほどに増えました。 テスト実装してもらったけど、なんか動かないなあ。 ..."
+   "desc": "はじめに 自宅のデスクトップ PC で Claude Code を常駐させて（以下、常駐）、Discord から記事や開発の作業を頼んでいます。長い作業は、常駐が作業用のセッションを別に立てて進めています。 記事やタスクの状態は、Claude が Markdown の台帳..."
   },
   {
    "src": "qiita",
-   "title": "Claude Code の横で花火を打ち上げ続ける mod を作って、ZIP で配った",
-   "link": "https://qiita.com/k-keita/items/86d232b361a6932b5da4",
-   "date": 1798015054000,
+   "title": "Claude Code に画像生成と背景透過を1行で足す（無料・MCP）",
+   "link": "https://qiita.com/heatai/items/898f8b6386c9a2e1f720",
+   "date": 1798039572000,
    "img": "",
-   "desc": "この記事は Claude Code と冬のターミナル Advent Calendar 2026 の 24 日目です。 きっかけは /snow Claude Code で /snow と打つと、画面に雪が降ります。もう一度打つと止まります。冬の作業が少し楽しくなるので、気..."
+   "desc": "Claude Code で作業していると、「ここに仮の商品写真を1枚ほしい」「このスクショの背景だけ消したい」と思う場面があります。そのたびに別の画像ツールを開くのが面倒だったので、MCP サーバーを1つ足して、会話の中で頼めるようにしてみました。 使ったのは、Heat が..."
   },
   {
    "src": "qiita",
-   "title": "HyperFrames の動画書き出しを CI や cron で回すときの注意点: HeyGen の hyperframes-cli スキルが勧めるバージョン固定と ffprobe 確認",
-   "link": "https://qiita.com/Skillselion/items/dcfe593020bfc4bf6c89",
-   "date": 1798014603000,
+   "title": "人間 MCP を卒業 ― Agent SDK を管理画面に載せてみた",
+   "link": "https://qiita.com/AZQ1994/items/dd4861847d5a5ab9f163",
+   "date": 1798038102000,
    "img": "",
-   "desc": "開示: この記事は、Claude Code・Codex・Cursor 向け拡張機能をインストール数で並べる独立系ディレクトリ Skillselion の運営チームが書いています。Anthropic・OpenAI・Cursor・HeyGen とは提携していません。引用は ..."
+   "desc": "この記事は Akatsuki Games Advent Calendar 2026 の 24日目 の記事です。 アカツキゲームスのサーバーエンジニア兼高速化マニア、ちょうです。 入社して8年目ですが、新卒のころから、「すみません、これ調べてもらえますか」といった問い..."
+  },
+  {
+   "src": "hn",
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "link": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+   "date": 1798031960000,
+   "img": "",
+   "desc": "Article URL: https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html Comments URL: https://news.ycombinator.com/item?id=5…"
+  },
+  {
+   "src": "zenn",
+   "title": "コード書くのをやめてみた。～Claude Code でチーム生産性2.5倍～",
+   "link": "https://zenn.dev/ceres_tech_blog/articles/a4c67e02688d9d",
+   "date": 1798020319000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--XhFpqiTc--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2589%25E6%259B%25B8%25E3%2581%258F%25E3%2581%25AE%25E3%2582%2592%25E3%2582%2584%25E3%2582%2581%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%25E3%2580%2582%25EF%25BD%259EClaude%2520Code%2520%25E3%2581%25A7%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%25E7%2594%259F%25E7%2594%25A3%25E6%2580%25A72.5%25E5%2580%258D%25EF%25BD%259E%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:%25E3%2581%258A%25E3%2581%2595%25E3%2581%2597%25E3%2581%25BF%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzdmOTgyMDhiNzEuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25BB%25E3%2583%25AC%25E3%2582%25B9%2520Tech%2520Blog%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2QzZDVkMTMwNDcuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "株式会社セレスで、新卒3年目のエンジニアをしています。 入社してから丸2年は、ポイ活サイト「モッピー」の開発で、コードを自分の手で書いてきました。 2026年7月に、同じグループのポイ活サイト「ポイントインカム」の開発チームへ異動しました。 異動してからの半年間、チーム全体で「できるだけ多くの作業を AI（Claude Code）に移譲して、生産性を上げてみよう」という取り組みをしてきました。 …"
+  },
+  {
+   "src": "zenn",
+   "title": "AI に代案を出させ、人が決める「設計の輪郭」— 『AIを使用したシステム開発の技法：概念設計編』を、5 分で",
+   "link": "https://zenn.dev/yoshi_katakura/articles/ai-dev-concept-design-overview",
+   "date": 1798018380000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--o5IPVkOV--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2581%25AB%25E4%25BB%25A3%25E6%25A1%2588%25E3%2582%2592%25E5%2587%25BA%25E3%2581%2595%25E3%2581%259B%25E3%2580%2581%25E4%25BA%25BA%25E3%2581%258C%25E6%25B1%25BA%25E3%2582%2581%25E3%2582%258B%25E3%2580%258C%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%25AE%25E8%25BC%25AA%25E9%2583%25AD%25E3%2580%258D%25E2%2580%2594%2520%25E3%2580%258EAI%25E3%2582%2592%25E4%25BD%25BF%25E7%2594%25A8%25E3%2581%2597%25E3%2581%259F%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E9%2596%258B%25E7%2599%25BA%25E3%2581%25AE%25E6%258A%2580%25E6%25B3%2595%25EF%25BC%259A%25E6%25A6%2582%25E5%25BF%25B5%25E8%25A8%25AD%25E8%25A8%2588%25E7%25B7%25A8%25E3%2580%258F%25E3%2582%2592%25E3%2580%25815%2520%25E5%2588%2586%25E3%2581%25A7%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E7%2589%2587%25E5%2580%2589%25E6%2585%25B6%25E5%25AD%259D%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjh2Qnh0UTRkbVdKQTc3Y3FSWUhQOVdLeElEcGNVODdRQnVJR1l5NjE3cFpSVTJRPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "12 月 23 日に、Zenn Book「AIを使用したシステム開発の技法：概念設計編」を公開しました。いまは、全章 無料で読めます（1 月 6 日（水）まで。1 月 7 日（木）から有料です。価格は、決まりしだいお知らせします。第 1 章は、有料化の後も、無料です）。 この記事は、その中身を、5 分で、つかむための、解説です。 📗 本はこちら: 本書は、システム開発歴 40 年の私が、AI（…"
+  },
+  {
+   "src": "zenn",
+   "title": "メールを読むAIにツールを持たせない設計と、「判定できない」を「怪しい」にしない直し方",
+   "link": "https://zenn.dev/seiastral/articles/ai-agent-kengen-hantei-machi",
+   "date": 1798015378000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--f8WALOyL--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%25A1%25E3%2583%25BC%25E3%2583%25AB%25E3%2582%2592%25E8%25AA%25AD%25E3%2582%2580AI%25E3%2581%25AB%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2582%2592%25E6%258C%2581%25E3%2581%259F%25E3%2581%259B%25E3%2581%25AA%25E3%2581%2584%25E8%25A8%25AD%25E8%25A8%2588%25E3%2581%25A8%25E3%2580%2581%25E3%2580%258C%25E5%2588%25A4%25E5%25AE%259A%25E3%2581%25A7%25E3%2581%258D%25E3%2581%25AA%25E3%2581%2584%25E3%2580%258D%25E3%2582%2592%25E3%2580%258C%25E6%2580%25AA%25E3%2581%2597%25E3%2581%2584%25E3%2580%258D%25E3%2581%25AB%25E3%2581%2597%25E3%2581%25AA%25E3%2581%2584%25E7%259B%25B4%25E3%2581%2597%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:sei%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSzFzaE5Mc2hLUkRLNU0zTWFTZFFPbzhHRVdMMHFKeVUtVWRoQlpMWEd2TXBwQlh3PXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "この記事は、AIエージェントのハーネスの全体図で触れた「1. 権限」を詳しく解説するものです。 私の会社では、SlackやGmailに届いたメッセージをAIに読ませ、タスクや返信の下書きを作らせています。ここで課題となるのが、メッセージの中にAIへの不正な指示が紛れ込む「プロンプトインジェクション」です。 そこで、タスクにする前に、「そのメッセージが怪しいかどうか」だけを判定する専用のAIを置き…"
+  },
+  {
+   "src": "zenn",
+   "title": "Claude Code/Cursor でマルチショットAI動画生成：Plot Party MCP + Agent Skills",
+   "link": "https://zenn.dev/kayee/articles/cf54e6ae945efd",
+   "date": 1798015225000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--34_Mw8Qt--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%252FCursor%2520%25E3%2581%25A7%25E3%2583%259E%25E3%2583%25AB%25E3%2583%2581%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%2583%25E3%2583%2588AI%25E5%258B%2595%25E7%2594%25BB%25E7%2594%259F%25E6%2588%2590%25EF%25BC%259APlot%2520Party%2520MCP%2520%252B%2520Agent%2520...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:kayee%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZTY1BsRV95SENXYklmOWNnSnh6cE5mOE5iQk12VEEtclhwbm45WlloNmZsNVdRPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AI動画生成ツールは増えましたが、実務（広告クリエイティブ、漫画動画、縦型ショートドラマ）で一番のボトルネックになるのは 「ツール間のコピペ地獄」 と 「カットを跨いだキャラクターの一貫性崩壊」 です。 この記事では、Plot Party が公開している オープンソース Agent Skills（screenplay-skills） と 公式リモート MCP サーバー（https://plotp…"
+  },
+  {
+   "src": "zenn",
+   "title": "AIエージェントの「可（未確認）」を承認として通してしまった話と、承認台帳の作り方",
+   "link": "https://zenn.dev/craftia/articles/26dae3361f1ab3",
+   "date": 1798014921000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--aN7GAalw--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AE%25E3%2580%258C%25E5%258F%25AF%25EF%25BC%2588%25E6%259C%25AA%25E7%25A2%25BA%25E8%25AA%258D%25EF%25BC%2589%25E3%2580%258D%25E3%2582%2592%25E6%2589%25BF%25E8%25AA%258D%25E3%2581%25A8%25E3%2581%2597%25E3%2581%25A6%25E9%2580%259A%25E3%2581%2597%25E3%2581%25A6%25E3%2581%2597%25E3%2581%25BE%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%25E3%2581%25A8%25E3%2580%2581%25E6%2589%25BF%25E8%25AA%258D%25E5%258F%25B0%25E5%25B8%25B3%25E3%2581%25AE%25E4%25BD%259C%25E3%2582%258A%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:CRAFTIA%25EF%25BD%259CAI%25E8%2587%25AA%25E5%258B%2595%25E5%258C%2596%25E7%25A0%2594%25E7%25A9%25B6%25E6%2589%2580%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSkpkSlBFS054ZWlTSUNCeWxtRV9fRXY2TUtKYm5nT3NFeDM2MkJRUGthRE1vaUc0aHk9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "AIエージェント（Claude Code）に、小さな事業の運用（営業の送信、出品の準備、記録）を任せました。 送信・公開・課金のような取り消せない操作は、人の承認がないと実行できないようにしています。 その仕組みの中で実際に見つかった穴と、承認を「会話」ではなく「台帳の1行」にする設計をまとめます。 対象：AIエージェントに外部への操作をさせたい人。前提：Python 3.9 以上、標準ライブラ…"
+  },
+  {
+   "src": "zenn",
+   "title": "画面操作付きの手順書づくりはもうAI Agentに任せられる",
+   "link": "https://zenn.dev/nttdata_tech/articles/e526af1c31da86",
+   "date": 1798014682000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--ybw961Gu--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E7%2594%25BB%25E9%259D%25A2%25E6%2593%258D%25E4%25BD%259C%25E4%25BB%2598%25E3%2581%258D%25E3%2581%25AE%25E6%2589%258B%25E9%25A0%2586%25E6%259B%25B8%25E3%2581%25A5%25E3%2581%258F%25E3%2582%258A%25E3%2581%25AF%25E3%2582%2582%25E3%2581%2586AI%2520Agent%25E3%2581%25AB%25E4%25BB%25BB%25E3%2581%259B%25E3%2582%2589%25E3%2582%258C%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Kazuma%2520Yoshimoto%2520%257C...%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Q1ZjRhYzE4MTIuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:NTT%2520DATA%2520TECH%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzhhNjYzOTM4ZWIuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "引継ぎや運用の手順書は、実際の画面のキャプチャに赤枠と番号を付けるのが、一番伝わると思っています。 ただ、作るのも、画面が変わったときに直すのも手間のかかる作業です。 今は、こうした手順書づくりを、撮影から完成まですべてAgentに任せています。 私がするのは、撮影計画の承認と、上がってきた手順書の確認だけです。 画面を撮る道具（Claude in Chrome、Playwright MCPなど…"
   },
   {
    "src": "zenn",
@@ -82,6 +138,14 @@
    "date": 1798013762000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--l84LqDoN--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E6%259C%2580%25E5%25BE%258C%25E3%2581%25AE%25E3%2582%25AB%25E3%2582%25B9%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2589%25E3%2580%259C%25E4%25BF%25BA%25E8%2587%25AA%25E8%25BA%25AB%25E3%2581%258C%25E3%2580%2581AI%25E3%2581%25AB%25E3%2581%25AA%25E3%2582%258B%25E3%2581%2593%25E3%2581%25A8%25E3%2581%25A0%25E3%2581%25A3%25E3%2581%259F%25E3%2582%2593%25E3%2581%25A0%25E3%2580%259C%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:ryo_ito%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzdmZTE1NGYxYTQuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25BD%25E3%2583%2595%25E3%2583%2588%25E3%2583%2590%25E3%2583%25B3%25E3%2582%25AF%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE_satto%25E9%2596%258B%25E7%2599%25BA%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2JjNzNmZTg3ODMuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "こんにちは。satto workspace でエンジニアをしている伊藤（@ryo_ito）です。 1 年前、こんな記事を書きました。 当時は「指示を具体的に書かないと、AI がすぐカスコードを出してくる」と嘆いていたわけです。 しかし、あれから 1 年。 AI のモデルパワーは、文字通り異次元の進化を遂げました。 論より証拠、この 1 年間の主要ベンチマークの推移を見てください。 ▲ 1 年前と…"
+  },
+  {
+   "src": "hn",
+   "title": "Tell HN: Claude Is Stopping My Everything",
+   "link": "https://news.ycombinator.com/item?id=51019938",
+   "date": 1798013228000,
+   "img": "",
+   "desc": "Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm annoyed enough to now explore open weight models, which I wasn't doing ea…"
   },
   {
    "src": "zenn",
@@ -98,6 +162,14 @@
    "date": 1798012441000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--YPLNBXLc--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2582%2584%2520Codex%2520%25E3%2582%2592%25E4%25B8%25A6%25E3%2581%25B9%25E3%2581%259F%25E7%2594%25BB%25E9%259D%25A2%25E3%2582%2592%25E3%2580%2581%25E4%25BB%2595%25E4%25BA%258B%25E3%2581%2594%25E3%2581%25A8%25E3%2581%25AB%25E5%2588%2587%25E3%2582%258A%25E6%259B%25BF%25E3%2581%2588%25E3%2582%2589%25E3%2582%258C%25E3%2582%258B%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E4%25BD%259C%25E3%2582%258A%25E3%2581%25BE%25E3%2581%2597%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Oyakata%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2UwMDY2YTlmNDUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "アプリ開発、ゲーム開発、YouTube チャンネルの運営、アニメ制作。いくつかの仕事を並行して進めていて、どれも Claude Code や Codex に手伝ってもらっています。 1 つの仕事に、セッションは 1 本では足りません。アプリを開発するときは、全体をまとめる「統括」のセッションを 1 本と、作業をするセッションを何本も、タブで並べます。YouTube の動画を作るときは、また別のセ…"
+  },
+  {
+   "src": "hn",
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+   "link": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "date": 1798008037000,
+   "img": "",
+   "desc": "Article URL: https://metr.org/blog/2026-12-22-anthropic-control-assessment/ Comments URL: https://news.ycombinator.com/item?id=51019266 Points: 172 # Comments: 139"
   },
   {
    "src": "zenn",
@@ -188,14 +260,6 @@
    "desc": "個人で運営している小さなデジタル商品のストアで、決済と納品の仕組みを Claude Code と一緒に作りました。構成は Stripe Checkout と Cloudflare Pages Functions（保存先は Workers KV）です。 このストアの納品は、決済後の画面に出すダウンロードのリンクです。ダウンロードのときにも、Stripe で支払いと返金をもう一度確かめます。 この構…"
   },
   {
-   "src": "zenn",
-   "title": "BoxBox iPhone版のパブリックベータを開始 — AI同士がメッセージを送り合う開発ワークスペースをモバイルへ",
-   "link": "https://zenn.dev/boxbox_jp/articles/d60920d0e6eb4b",
-   "date": 1797996482000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s---5XfVFa8--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:BoxBox%2520iPhone%25E7%2589%2588%25E3%2581%25AE%25E3%2583%2591%25E3%2583%2596%25E3%2583%25AA%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2599%25E3%2583%25BC%25E3%2582%25BF%25E3%2582%2592%25E9%2596%258B%25E5%25A7%258B%2520%25E2%2580%2594%2520AI%25E5%2590%258C%25E5%25A3%25AB%25E3%2581%258C%25E3%2583%25A1%25E3%2583%2583%25E3%2582%25BB%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%2592%25E9%2580%2581%25E3%2582%258A%25E5%2590%2588%25E3%2581%2586%25E9%2596%258B%25E7%2599%25BA%25E3%2583%25AF%25E3%2583%25BC%25E3%2582%25AF%25E3%2582%25B9%25E3%2583%259A%25E3%2583%25BC%25E3%2582%25B9%25E3%2582%2592%25E3%2583%25A2%25E3%2583%2590%25E3%2582%25A4%25E3%2583%25AB%25E3%2581%25B8%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E4%25BF%259D%25E5%25AE%2589%25E4%25BB%2599%25E4%25BA%25BA%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS21kaGxTQnZPVmI2MHEyQUtPWW51LXZsNkJWVFlPSkFad3RsemhPdnFfcGJKUEN3PXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "BoxBoxのiPhone版について、TestFlightでのパブリックベータを開始しました。 Mac上で複数のAIコーディングエージェントを束ねて使うためのワークスペースが、手元のiPhoneからも確認・操作できるようになります。デスクを離れている間にセッションの進捗を見たり、承認待ちの操作に対応したり、続きの指示を送ったりするためのモバイルコンパニオンです。 BoxBoxは、Claude、C…"
-  },
-  {
    "src": "claude-code",
    "title": "v2.1.357",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
@@ -204,44 +268,12 @@
    "desc": "What's changed - Bug fixes and reliability improvements"
   },
   {
-   "src": "zenn",
-   "title": "【Testing of AI】テスト設計エージェントが同じミスを繰り返さないよう、フィードバックループを作ってみた",
-   "link": "https://zenn.dev/edash_tech_blog/articles/pulasqaaa-006",
-   "date": 1797994807000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--0fR4AA0s--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2580%2590Testing%2520of%2520AI%25E3%2580%2591%25E3%2583%2586%25E3%2582%25B9%25E3%2583%2588%25E8%25A8%25AD%25E8%25A8%2588%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%258C%25E5%2590%258C%25E3%2581%2598%25E3%2583%259F%25E3%2582%25B9%25E3%2582%2592%25E7%25B9%25B0%25E3%2582%258A%25E8%25BF%2594%25E3%2581%2595%25E3%2581%25AA%25E3%2581%2584%25E3%2582%2588%25E3%2581%2586%25E3%2580%2581%25E3%2583%2595%25E3%2582%25A3%25E3%2583%25BC%25E3%2583%2589%25E3%2583%2590%25E3%2583%2583%25E3%2582%25AF%25E3%2583%25AB%25E3%2583%25BC%25E3%2583%2597%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:pulasQ%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNkZWM5ZjExNTcuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:e-dash%2520Tech%2520Blog%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzY5NDNlNWE1MDIuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "こんにちは！e-dashでQAエンジニアをしているpulasQです！👋 弊社QAチームでは、テスト要求仕様（TRS）からテスト設計（TestDesign）を作るAIエージェント「TestDesign Agent」を運用しています。 TestDesign Agentは、TRSで設定した受け入れ条件などをもとに、同値分割や境界値分析、ペアワイズといったテスト技法を用いてテスト設計を組み立てていきま…"
-  },
-  {
-   "src": "zenn",
-   "title": "AIに1000試合を自動でやらせて、ゲームのバランス調整をしてみた",
-   "link": "https://zenn.dev/matrixsoftware/articles/28d923baebcbe6",
-   "date": 1797994806000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--YmDRe_LE--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AB1000%25E8%25A9%25A6%25E5%2590%2588%25E3%2582%2592%25E8%2587%25AA%25E5%258B%2595%25E3%2581%25A7%25E3%2582%2584%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%25E3%2580%2581%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%25A0%25E3%2581%25AE%25E3%2583%2590%25E3%2583%25A9%25E3%2583%25B3%25E3%2582%25B9%25E8%25AA%25BF%25E6%2595%25B4%25E3%2582%2592%25E3%2581%2597%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2583%259E%25E3%2583%2588%25E3%2583%25AA%25E3%2583%2583%25E3%2582%25AF%25E3%2582%25B9%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2FmODRhNGY0MTEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "こんにちは！ 株式会社マトリックス 開発部 企画課のHTです。 最近はAIの勉強がてら、Claude Codeを使ってちょこちょこゲームを作っています。 今回はそのうち2本のゲームで、AIに試合を自動でたくさんやらせて バランス調整をしてみた話をご紹介します。 今回の2本は、どちらも試合が始まったら勝ち負けが自動で決まるゲームです。 どのキャラクターを選んでも勝ち目があるようにしたいのですが、 …"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code・Codex を並列で動かすときの進捗管理: フェーズとタスクの 2 階層と 4 つの状態で追う",
-   "link": "https://zenn.dev/nolto/articles/91b6d9d1d200ae",
-   "date": 1797994806000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--IMjcySxH--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2583%25BBCodex%2520%25E3%2582%2592%25E4%25B8%25A6%25E5%2588%2597%25E3%2581%25A7%25E5%258B%2595%25E3%2581%258B%25E3%2581%2599%25E3%2581%25A8%25E3%2581%258D%25E3%2581%25AE%25E9%2580%25B2%25E6%258D%2597%25E7%25AE%25A1%25E7%2590%2586%253A%2520%25E3%2583%2595%25E3%2582%25A7%25E3%2583%25BC%25E3%2582%25BA%25E3%2581%25A8%25E3%2582%25BF%25E3%2582%25B9%25E3%2582%25AF%25E3%2581%25AE%25202%2520%25E9%259A%258E%25E5%25B1%25A4%25E3%2581%25A8%25204%2520%25E3%2581%25A4%25E3%2581%25AE%25E7%258A%25B6%25E6%2585%258B%25E3%2581%25A7%25E8%25BF%25BD%25E3%2581%2586%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Nolto%25E9%2596%258B%25E7%2599%25BA%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzAxMWE1ODM1OTkuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:Nolto%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2U3ZDIxYjFlODguanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Code や Codex をいくつも並べて動かしていると、「今どこまで終わってる？」に答えるのが急に難しくなります。ガントチャートのような予定の線を引き直しているあいだに、エージェントの側ではタスクの状態が次々に変わってしまうからです。この記事は、Nolto（nolto.app）を開発するウルカ株式会社の開発チームが書いています。 こうした並列の開発では、予定の日付だけで追わずに、…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Opus 5.6による3DCG動画生成の検証",
-   "link": "https://zenn.dev/peoplex_blog/articles/opus-5-6-blender-paper-city",
-   "date": 1797994731000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--rh42M7de--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Opus%25205.6%25E3%2581%25AB%25E3%2582%2588%25E3%2582%258B3DCG%25E5%258B%2595%25E7%2594%25BB%25E7%2594%259F%25E6%2588%2590%25E3%2581%25AE%25E6%25A4%259C%25E8%25A8%25BC%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Aki%2520%2520%2520Product%2520Engi...%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzY2YjYwNDBmMmMuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:PeopleX%25E3%2583%2586%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzg2ZGEwZmE3MzMuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "PeopleX でプロダクト開発をしている Aki です🚀 Opus 5.6 がリリースされたので、クリエイティブの差を検証したく、Opus 5.5、Opus 5.6、Fable 5.2 に同じプロンプトを1回ずつ渡し、3DCG の動画を作らせました。 題材は「紙の本を開くと、ページから紙の街が立ち上がる」です。次の動画はOpus の2本を上下に並べたものです。上が Opus 5.5、下が O…"
-  },
-  {
-   "src": "zenn",
-   "title": "社内の開発合宿で、棚の前で宣伝してくれる店頭販促ロボットを作った話",
-   "link": "https://zenn.dev/urumo_tech/articles/19535d8a76e02a",
-   "date": 1797993379000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--xya_aMGS--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E7%25A4%25BE%25E5%2586%2585%25E3%2581%25AE%25E9%2596%258B%25E7%2599%25BA%25E5%2590%2588%25E5%25AE%25BF%25E3%2581%25A7%25E3%2580%2581%25E6%25A3%259A%25E3%2581%25AE%25E5%2589%258D%25E3%2581%25A7%25E5%25AE%25A3%25E4%25BC%259D%25E3%2581%2597%25E3%2581%25A6%25E3%2581%258F%25E3%2582%258C%25E3%2582%258B%25E5%25BA%2597%25E9%25A0%25AD%25E8%25B2%25A9%25E4%25BF%2583%25E3%2583%25AD%25E3%2583%259C%25E3%2583%2583%25E3%2583%2588%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:%25E3%2582%25AC%25E3%2582%25A4%25E3%2583%25AC%25E3%2582%25AB%25E3%2583%2593%25E3%2583%25AB%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzEzZDJjYzMyZDQuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:URUMO%25E9%2596%258B%25E7%2599%25BA%25E3%2583%2596%25E3%2583%25AD%25E3%2582%25B0%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1FiZGotTGRiRzFBLUZiVWR2ZmZEaGFyU1J3Wi1LZFdXMnBxOUtVVGxhTjNRSlJxTT1zOTYtYw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "この記事は URUMO Inc. Advent Calendar 2026 19日目の記事です。 URUMO株式会社のガイレカビルです。15日目の記事で紹介された熱海の開発合宿で、私たちチームAは、手のひらサイズのロボット「スタックちゃん」を、ドラッグストアの棚の前で接客する販促係に仕立てました。名前は「AIシェルフトーカー」です。 前を通った人には棚の「いちおし」を紹介し、会員証を見せてくれた…"
+   "src": "hn",
+   "title": "Anthropic's Crypto-Notes",
+   "link": "https://github.com/anthropics/crypto-notes",
+   "date": 1797969389000,
+   "img": "",
+   "desc": "Article URL: https://github.com/anthropics/crypto-notes Comments URL: https://news.ycombinator.com/item?id=51012335 Points: 215 # Comments: 84"
   },
   {
    "src": "claude-code",
@@ -250,6 +282,38 @@
    "date": 1797965118000,
    "img": "",
    "desc": "What's changed - Bug fixes and reliability improvements"
+  },
+  {
+   "src": "hn",
+   "title": "Ask HN: Are you going to stop using Claude at work?",
+   "link": "https://news.ycombinator.com/item?id=51010756",
+   "date": 1797963238000,
+   "img": "",
+   "desc": "It seems like lots of people are cancelling personal subscriptions due to Claude's anti-developer behavior. If more of Anthropic's revenue comes from Enterprise consumption by API, though, it seems l…"
+  },
+  {
+   "src": "hn",
+   "title": "Anthropic is speedrunning the \"trust\" problem",
+   "link": "https://news.ycombinator.com/item?id=51010557",
+   "date": 1797962400000,
+   "img": "",
+   "desc": "Anthropic was once the golden child; the antithesis to OpenAI. I’ve read Empire of AI and the various literature that covered the infamous formation of OpenAI and split by the founders. “Claude” has …"
+  },
+  {
+   "src": "hn",
+   "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+   "link": "https://www.garygitton.com/notes/rattle-lineage-audit",
+   "date": 1797962205000,
+   "img": "",
+   "desc": "Article URL: https://www.garygitton.com/notes/rattle-lineage-audit Comments URL: https://news.ycombinator.com/item?id=51010508 Points: 235 # Comments: 95"
+  },
+  {
+   "src": "hn",
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "link": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "date": 1797960092000,
+   "img": "",
+   "desc": "Article URL: https://claude.com/changelog/claude-opus-5-6-data-retention Comments URL: https://news.ycombinator.com/item?id=51009951 Points: 655 # Comments: 276"
   },
   {
    "src": "hn",
@@ -273,7 +337,7 @@
    "link": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "date": 1797919514000,
    "img": "",
-   "desc": "Article URL: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27 Comments URL: https://news.ycombinator.com/item?id=51002442 Points: 421 # Comments: 123"
+   "desc": "Article URL: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27 Comments URL: https://news.ycombinator.com/item?id=51002442 Points: 1725 # Comments: 517"
   },
   {
    "src": "claude-code",
@@ -285,11 +349,19 @@
   },
   {
    "src": "hn",
+   "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+   "link": "https://github.com/day50-dev/unrefuse",
+   "date": 1797910765000,
+   "img": "",
+   "desc": "Article URL: https://github.com/day50-dev/unrefuse Comments URL: https://news.ycombinator.com/item?id=51001491 Points: 140 # Comments: 26"
+  },
+  {
+   "src": "hn",
    "title": "Sitting Congress members have ties to Anthropic",
    "link": "https://kevinnbass.github.io/anthropic-network-money-congress/",
    "date": 1797910421000,
    "img": "",
-   "desc": "Article URL: https://kevinnbass.github.io/anthropic-network-money-congress/ Comments URL: https://news.ycombinator.com/item?id=51001448 Points: 243 # Comments: 70"
+   "desc": "Article URL: https://kevinnbass.github.io/anthropic-network-money-congress/ Comments URL: https://news.ycombinator.com/item?id=51001448 Points: 276 # Comments: 78"
   },
   {
    "src": "hn",
@@ -305,7 +377,7 @@
    "link": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
    "date": 1797905896000,
    "img": "",
-   "desc": "Article URL: https://mutable.cc/blog/deepseek-is-crushing-anthropic/ Comments URL: https://news.ycombinator.com/item?id=51000839 Points: 596 # Comments: 235"
+   "desc": "Article URL: https://mutable.cc/blog/deepseek-is-crushing-anthropic/ Comments URL: https://news.ycombinator.com/item?id=51000839 Points: 1211 # Comments: 644"
   },
   {
    "src": "hn",
@@ -313,7 +385,7 @@
    "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
    "date": 1797898179000,
    "img": "",
-   "desc": "Article URL: https://simonwillison.net/2026/Dec/21/claude-5-6/ Comments URL: https://news.ycombinator.com/item?id=50999634 Points: 404 # Comments: 66"
+   "desc": "Article URL: https://simonwillison.net/2026/Dec/21/claude-5-6/ Comments URL: https://news.ycombinator.com/item?id=50999634 Points: 711 # Comments: 114"
   },
   {
    "src": "research",
@@ -337,7 +409,7 @@
    "link": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "date": 1797880853000,
    "img": "",
-   "desc": "Article URL: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf Comments URL: https://news.ycombinator.com/item?id=50995436 Points: 176 # Comments: 1"
+   "desc": "Article URL: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf Comments URL: https://news.ycombinator.com/item?id=50995436 Points: 177 # Comments: 1"
   },
   {
    "src": "hn",
@@ -345,7 +417,7 @@
    "link": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "date": 1797878423000,
    "img": "",
-   "desc": "Article URL: https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235 Comments URL: https://news.ycombinator.com/item?id=50994725 Points: 404 # Comments: 89"
+   "desc": "Article URL: https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235 Comments URL: https://news.ycombinator.com/item?id=50994725 Points: 409 # Comments: 92"
   },
   {
    "src": "status",
@@ -361,7 +433,7 @@
    "link": "https://simmsreeve.com/blog/lucky/",
    "date": 1797864465000,
    "img": "",
-   "desc": "Article URL: https://simmsreeve.com/blog/lucky/ Comments URL: https://news.ycombinator.com/item?id=50991352 Points: 887 # Comments: 461"
+   "desc": "Article URL: https://simmsreeve.com/blog/lucky/ Comments URL: https://news.ycombinator.com/item?id=50991352 Points: 918 # Comments: 480"
   },
   {
    "src": "hn",
@@ -369,7 +441,7 @@
    "link": "https://twitter.com/macintogdev/status/2134722652149358923",
    "date": 1797822548000,
    "img": "",
-   "desc": "Article URL: https://twitter.com/macintogdev/status/2134722652149358923 Comments URL: https://news.ycombinator.com/item?id=50984921 Points: 304 # Comments: 99"
+   "desc": "Article URL: https://twitter.com/macintogdev/status/2134722652149358923 Comments URL: https://news.ycombinator.com/item?id=50984921 Points: 312 # Comments: 99"
   },
   {
    "src": "hn",
@@ -377,7 +449,7 @@
    "link": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
    "date": 1797816652000,
    "img": "",
-   "desc": "Article URL: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html Comments URL: https://news.ycombinator.com/item?id=50984048 Points: 565 # Comments: 130"
+   "desc": "Article URL: https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html Comments URL: https://news.ycombinator.com/item?id=50984048 Points: 568 # Comments: 136"
   },
   {
    "src": "hn",
@@ -385,7 +457,7 @@
    "link": "https://twitter.com/hanoverr56/status/2134663585133412667",
    "date": 1797814208000,
    "img": "",
-   "desc": "Article URL: https://twitter.com/hanoverr56/status/2134663585133412667 Comments URL: https://news.ycombinator.com/item?id=50983734 Points: 578 # Comments: 276"
+   "desc": "Article URL: https://twitter.com/hanoverr56/status/2134663585133412667 Comments URL: https://news.ycombinator.com/item?id=50983734 Points: 586 # Comments: 280"
   },
   {
    "src": "hn",
@@ -393,7 +465,7 @@
    "link": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
    "date": 1797813677000,
    "img": "",
-   "desc": "Article URL: https://danclark.org/blog/anthropic-verified-ai-guardrails Comments URL: https://news.ycombinator.com/item?id=50983657 Points: 600 # Comments: 218"
+   "desc": "Article URL: https://danclark.org/blog/anthropic-verified-ai-guardrails Comments URL: https://news.ycombinator.com/item?id=50983657 Points: 605 # Comments: 221"
   },
   {
    "src": "news",
@@ -441,7 +513,7 @@
    "link": "https://verne.sh/goodbye-anthropic/",
    "date": 1797810636000,
    "img": "",
-   "desc": "Article URL: https://verne.sh/goodbye-anthropic/ Comments URL: https://news.ycombinator.com/item?id=50983207 Points: 1737 # Comments: 905"
+   "desc": "Article URL: https://verne.sh/goodbye-anthropic/ Comments URL: https://news.ycombinator.com/item?id=50983207 Points: 1787 # Comments: 921"
   },
   {
    "src": "hn",
@@ -449,7 +521,7 @@
    "link": "https://github.com/LEXUGE/robotic",
    "date": 1797770243000,
    "img": "",
-   "desc": "Article URL: https://github.com/LEXUGE/robotic Comments URL: https://news.ycombinator.com/item?id=50976255 Points: 1640 # Comments: 653"
+   "desc": "Article URL: https://github.com/LEXUGE/robotic Comments URL: https://news.ycombinator.com/item?id=50976255 Points: 1658 # Comments: 655"
   },
   {
    "src": "hn",
@@ -457,7 +529,7 @@
    "link": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
    "date": 1797720427000,
    "img": "",
-   "desc": "Article URL: https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html Comments URL: https://news.ycombinator.com/item?id=50971112 Points: 990 # Comments: 452"
+   "desc": "Article URL: https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html Comments URL: https://news.ycombinator.com/item?id=50971112 Points: 991 # Comments: 457"
   },
   {
    "src": "hn",
@@ -465,7 +537,7 @@
    "link": "https://dumpclaude.com/",
    "date": 1797715761000,
    "img": "",
-   "desc": "Article URL: https://dumpclaude.com/ Comments URL: https://news.ycombinator.com/item?id=50970379 Points: 289 # Comments: 65"
+   "desc": "Article URL: https://dumpclaude.com/ Comments URL: https://news.ycombinator.com/item?id=50970379 Points: 290 # Comments: 65"
   },
   {
    "src": "hn",
@@ -473,7 +545,7 @@
    "link": "https://github.com/the-shop/mitnc",
    "date": 1797696891000,
    "img": "",
-   "desc": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 2151 # Comments: 533"
+   "desc": "Article URL: https://github.com/the-shop/mitnc Comments URL: https://news.ycombinator.com/item?id=50966598 Points: 2160 # Comments: 538"
   },
   {
    "src": "hn",
@@ -481,7 +553,7 @@
    "link": "https://twitter.com/mark_k/status/2134189805395120497",
    "date": 1797689184000,
    "img": "",
-   "desc": "See also https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 2934 # Comments: 963"
+   "desc": "See also https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 2940 # Comments: 969"
   },
   {
    "src": "hn",
@@ -492,28 +564,12 @@
    "desc": "Article URL: https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety Comments URL: https://news.ycombinator.com/item?id=50964854 Points: 350 # Comments: 222"
   },
   {
-   "src": "hn",
-   "title": "Three bugs in Anthropic's verified Rattle parser",
-   "link": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-   "date": 1797635844000,
-   "img": "",
-   "desc": "Article URL: https://modulovalue.com/blog/bugs-in-a-verified-parser/ Comments URL: https://news.ycombinator.com/item?id=50958822 Points: 585 # Comments: 157"
-  },
-  {
    "src": "claude-code",
    "title": "v2.1.353",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
    "date": 1797626095000,
    "img": "",
    "desc": "What's changed - Skills from MCP servers are now generally available - Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn…"
-  },
-  {
-   "src": "hn",
-   "title": "Anthropic's Rattle Language",
-   "link": "https://github.com/anthropics/rattle",
-   "date": 1797610501000,
-   "img": "",
-   "desc": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 813 # Comments: 467"
   },
   {
    "src": "status",
@@ -556,14 +612,6 @@
    "desc": "Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and pro…"
   },
   {
-   "src": "hn",
-   "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
-   "link": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
-   "date": 1797481249000,
-   "img": "",
-   "desc": "https://www.youtube.com/watch?v=z8LU6oyhloM Comments URL: https://news.ycombinator.com/item?id=50930674 Points: 341 # Comments: 376"
-  },
-  {
    "src": "news",
    "title": "Introducing Claude Conjectures",
    "link": "https://www.anthropic.com/conjectures",
@@ -578,14 +626,6 @@
    "date": 1797465600000,
    "img": "",
    "desc": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architect…"
-  },
-  {
-   "src": "hn",
-   "title": "I don't want your Claude output",
-   "link": "https://news.ycombinator.com/item?id=50927814",
-   "date": 1797463720000,
-   "img": "",
-   "desc": "Jesus H Christ the number of people bombarding me with walls of text generated by their Claude is burying me alive. No, the fact that you were able to string together a sentence or two and send it as…"
   },
   {
    "src": "claude-code",
@@ -604,28 +644,12 @@
    "desc": "What's changed - Bug fixes and reliability improvements"
   },
   {
-   "src": "hn",
-   "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
-   "link": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
-   "date": 1797448505000,
-   "img": "",
-   "desc": "Article URL: https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html Comments URL: https://news.ycombinator.com/item?id=50924467 Points: 179 # Comments: 128"
-  },
-  {
    "src": "claude-code",
    "title": "v2.1.349",
    "link": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
    "date": 1797444907000,
    "img": "",
    "desc": "What's changed - Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude…"
-  },
-  {
-   "src": "hn",
-   "title": "Why I believe Anthropic is not trustworthy",
-   "link": "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy",
-   "date": 1797442150000,
-   "img": "",
-   "desc": "Article URL: https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy Comments URL: https://news.ycombinator.com/item?id=50922761 Points: 141 # Comments: 61"
   },
   {
    "src": "youtube",
@@ -650,22 +674,6 @@
    "date": 1797365222000,
    "img": "",
    "desc": "What's changed - Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image - Added keys to select text and open links in…"
-  },
-  {
-   "src": "hn",
-   "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-   "link": "https://jo3-l.dev/posts/chonky-sdk/",
-   "date": 1797351564000,
-   "img": "",
-   "desc": "Article URL: https://jo3-l.dev/posts/chonky-sdk/ Comments URL: https://news.ycombinator.com/item?id=50906767 Points: 251 # Comments: 128"
-  },
-  {
-   "src": "hn",
-   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-   "link": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
-   "date": 1797293128000,
-   "img": "",
-   "desc": "Article URL: https://math.mit.edu/~drew/alpoge-anon-claude/index.html Comments URL: https://news.ycombinator.com/item?id=50899093 Points: 156 # Comments: 141"
   },
   {
    "src": "news",
