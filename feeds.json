@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797976705242,
+ "updatedAt": 1797992475484,
  "sources": {
   "news": {
    "ok": true,
@@ -45,35 +45,51 @@
  "items": [
   {
    "src": "qiita",
-   "title": "AI脆弱性スキャナOpenHackを、CI/CDではなくローカルのセルフレビューに活かす",
-   "link": "https://qiita.com/shinchi-p/items/3a42a9da8dd62ab23f27",
-   "date": 1797976127000,
+   "title": "Claude Code のサブエージェントでトークンを節約する頼み方（場所だけ書く・報告の行数を決める・モデルを使い分ける）",
+   "link": "https://qiita.com/F-Nishida/items/27b62dc26a207a4fb4cf",
+   "date": 1797992417000,
    "img": "",
-   "desc": "ULSパブリス 進地 です。 AI脆弱性スキャナ「OpenHack」を、コミットやPRの前に手元で動かすセルフレビューに使い始めました。自作ツールで試すと、AIと一緒に書いたコードの問題が見つかり、その日のうちに直せました。 当初は、GitHub Actionsに組み込むつ..."
+   "desc": "Claude Code では、Agent ツールでサブエージェント（担当）を立てて仕事を任せられます。並行で進められるので便利ですが、頼み方が雑だとトークンをかえって使います。 私は個人の仕事の管理を Claude Code の1つのセッション（以下、メイン）に任せていて、..."
   },
   {
    "src": "qiita",
-   "title": "【AIエージェント時代を生きる】iii（スリーアイ）とは何か：ワーカー・デプロイ・AIエージェントの観点で読み解く",
-   "link": "https://qiita.com/yym_06/items/8119b5b5b44f617adf8d",
-   "date": 1797975332000,
+   "title": "コーディングエージェントを安全に回すための実務メモ6本：誤爆ガード、読み取りゲート、bwrap隔離、並列worktree、検証ゲートとLean 4",
+   "link": "https://qiita.com/redreamality/items/1e5500ea58f3ef675e67",
+   "date": 1797992359000,
    "img": "",
-   "desc": "はじめに 昨今のAI時代において、社内でもAIエージェントを構築する動きが進んでいます。 そんな中で、気になるサービスを見つけました。「iii」です。 iii（スリーアイ）は、関数・エージェント・API・インフラを1つのシステムとしてつなぐエンジンです。 GitHubスタ..."
+   "desc": "コーディングエージェントや自律型エージェントを手元の開発機や常駐サーバーで回し始めると、モデル本体の賢さよりも先に**「どこまで自動で通してよいか」「壊れたときにどう止めるか」「出力が本当に進歩したかどう見分けるか」**という周辺設計でつまずきます。 2026年12月後半に..."
   },
   {
    "src": "qiita",
-   "title": "CCDV-F対策：モデル選定を自分で測る — 品質・レイテンシ・コストのベンチマーク",
-   "link": "https://qiita.com/maskot1977/items/043a634065b8bc714609",
-   "date": 1797972175000,
+   "title": "AI が書いた OS を、どうやって信じるか ― Z80 Lens と LrexOS を 10 日で作った記録",
+   "link": "https://qiita.com/rex0220/items/6ddb53f6a21c70927978",
+   "date": 1797991139000,
    "img": "",
-   "desc": "この記事は Claude Certified Developer – Foundations (CCDV-F) 受験・攻略 - Qiita Advent Calendar 2026 の記事です。 対象ドメイン：モデルの選択と最適化（12%） — 試験ガイド v1.1（20..."
+   "desc": "3行まとめ ブラウザで動く Z80 のシミュレーター「Z80 Lens」と、その上で動く小さな OS「LrexOS」を、暦で 10 日で作りました。382 個のコミットのすべてに、共著者として Claude の名前が入っています。 信じるために、疑う手段を重ねました。..."
   },
   {
    "src": "qiita",
-   "title": "CCDV-F対策：プロンプトインジェクション演習を実践する — 攻撃と防御をテストする",
-   "link": "https://qiita.com/maskot1977/items/81c9ae8ac596815439c8",
-   "date": 1797971910000,
+   "title": "Googleが提唱するOKFの公式スキルをClaude Codeに入れて、郵便番号データの文書一式を作ってみた",
+   "link": "https://qiita.com/MURAMASA2470/items/5d8d75478f6be5f63fe4",
+   "date": 1797990000000,
    "img": "",
-   "desc": "この記事は Claude Certified Developer – Foundations (CCDV-F) 受験・攻略 - Qiita Advent Calendar 2026 の12月22日の記事です。後半「実践・深掘り編」の1本として、12月10日のセキュリティ記..."
+   "desc": "はじめに Google Cloudが2026年6月に発表したOKF（Open Knowledge Format）が、11月にv0.3になりました。 v0.3では、AIエージェント用の公式スキルが2つ追加されています。 OKFの仕様を解説した記事は既にいくつかあります。 た..."
+  },
+  {
+   "src": "zenn",
+   "title": "バイブコーディングでたまる不要ファイルが、SSD を圧迫！！ ── 何がどれだけたまり、何を消せばいいか",
+   "link": "https://zenn.dev/singularity/articles/vibe-coding-ssd-cleanup",
+   "date": 1797971372000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--tZQBu47l--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%2590%25E3%2582%25A4%25E3%2583%2596%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2581%25A7%25E3%2581%259F%25E3%2581%25BE%25E3%2582%258B%25E4%25B8%258D%25E8%25A6%2581%25E3%2583%2595%25E3%2582%25A1%25E3%2582%25A4%25E3%2583%25AB%25E3%2581%258C%25E3%2580%2581SSD%2520%25E3%2582%2592%25E5%259C%25A7%25E8%25BF%25AB%25EF%25BC%2581%25EF%25BC%2581%2520%25E2%2594%2580%25E2%2594%2580%2520%25E4%25BD%2595%25E3%2581%258C%25E3%2581%25A9%25E3%2582%258C%25E3%2581%25A0%25E3%2581%2591%25E3%2581%259F%25E3%2581%25BE%25E3%2582%258A%25E3%2580%2581%25E4%25BD%2595%25E3%2582%2592%25E6%25B6%2588%25E3%2581%259B%25E3%2581%25B0%25E3%2581%2584%25E3%2581%2584%25E3%2581%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Isamu%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzZiNjM5MTg4YzEuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E3%2582%25B7%25E3%2583%25B3%25E3%2582%25AE%25E3%2583%25A5%25E3%2583%25A9%25E3%2583%25AA%25E3%2583%2586%25E3%2582%25A3%25E3%2583%25BB%25E3%2582%25BD%25E3%2582%25B5%25E3%2582%25A8%25E3%2583%2586%25E3%2582%25A3%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2g3ODg4Mk5lcU4xYUxYZWxhbjZ5TDYzUVBVdGs3MjQ0aGs0QjdBdWc9czI1MC1j%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "2TB の SSD の空きが、残り 12GB になっていました。 少し前まで 500GB くらいは空いていたはずです。大きな動画を保存した覚えも、ゲームを入れた覚えもありません。やっていたのは、毎日 AI にコードを書かせることだけです。 調べて片付けたところ、空きは 346GB まで戻りました。 消したのは、ほぼすべて「作り直せるもの」です。 この記事では、何がどれくらいたまっていたのかと、何…"
+  },
+  {
+   "src": "zenn",
+   "title": "MCPサーバーを入れる前に見てほしい、設定JSONの怖い書き方3パターン",
+   "link": "https://zenn.dev/agenttenken/articles/551e32ed76b545",
+   "date": 1797965903000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--SgbFHZvR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:MCP%25E3%2582%25B5%25E3%2583%25BC%25E3%2583%2590%25E3%2583%25BC%25E3%2582%2592%25E5%2585%25A5%25E3%2582%258C%25E3%2582%258B%25E5%2589%258D%25E3%2581%25AB%25E8%25A6%258B%25E3%2581%25A6%25E3%2581%25BB%25E3%2581%2597%25E3%2581%2584%25E3%2580%2581%25E8%25A8%25AD%25E5%25AE%259AJSON%25E3%2581%25AE%25E6%2580%2596%25E3%2581%2584%25E6%259B%25B8%25E3%2581%258D%25E6%2596%25B93%25E3%2583%2591%25E3%2582%25BF%25E3%2583%25BC%25E3%2583%25B3%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E7%2582%25B9%25E6%25A4%259C%25E6%2589%2580%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSXV4Z2FfWjZPbHE2UkpERElCTzdNVEg1d2dNNFZDbTZZVFhJSnhnNFNiXzBhN2xBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "MCPサーバーの設定JSONは、だいたい「コピペして再起動」で終わります。便利な反面、その数行が「どのコマンドを、どの範囲のファイルに対して、どのキーを持って実行するか」を決めています。 この記事では、導入前に設定JSONで見てほしい書き方を3パターンに絞って紹介します。題材は、私が点検用に作ったダミーの危険例サンプルです（キーらしき文字列はすべてダミー値です）。静的スキャナで機械的に拾うと、こ…"
   },
   {
    "src": "claude-code",
@@ -226,22 +242,6 @@
    "date": 1797935677000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--7B0f0kXs--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2580%258B%25E4%25BA%25BA%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%25A0%25E9%2596%258B%25E7%2599%25BA%25E8%2580%2585%25E3%2581%25AEUnity%25E9%2596%258B%25E7%2599%25BA%25E7%2592%25B0%25E5%25A2%25832026%2520%25E2%2580%2594%2520AI%25E3%2582%2592%25E8%2587%25AA%25E8%25B5%25B0%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25E3%2583%258F%25E3%2583%25BC%25E3%2583%258D%25E3%2582%25B9%25E3%2581%25A8%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E7%25BE%25A4%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:void2610%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzU1ZmQ2NDg5NWMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "この記事はunity1week Team-Up!! Advent Calendar 2026の22日目の記事です。 昨日の記事はシルバーサウンズさんの「長谷川白紙〜♡」と、2枠目のHyoByoさんの「明るいチーム制作の未来のために」でした！！ 今年のアドカレは2枠あり、同じ日の2枠目は幽霊文芸部員nonoko666さんの「初めてUnityで1weekに参加した感想」です。そちらもぜひ読んでみてく…"
-  },
-  {
-   "src": "zenn",
-   "title": "個人で AI の開発組織を回して壊れた 5 箇所",
-   "link": "https://zenn.dev/minami0810sts/articles/solo-ai-org-five-failures",
-   "date": 1797935010000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--pITkXrhH--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%2580%258B%25E4%25BA%25BA%25E3%2581%25A7%2520AI%2520%25E3%2581%25AE%25E9%2596%258B%25E7%2599%25BA%25E7%25B5%2584%25E7%25B9%2594%25E3%2582%2592%25E5%259B%259E%25E3%2581%2597%25E3%2581%25A6%25E5%25A3%258A%25E3%2582%258C%25E3%2581%259F%25205%2520%25E7%25AE%2587%25E6%2589%2580%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:minami0810sts%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzFiMzBiOTE3MzEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "「この PR は問題ない」。調整役のセッションがそう伝えてきたとき、PR の本文は一度も開かれていなかった。 Claude Code のセッションを、調整役 1 本と、実装役や調査役の 3 本に分けて、1 日並行で動かした。大きな作業は進んだ。同時に、分担したせいで壊れた箇所がいくつも出た。この記事では、そのうち 5 つを、起きたことと直し方の順に書く。 壊れた 5 箇所の原因は、3 つにまとま…"
-  },
-  {
-   "src": "zenn",
-   "title": "runInThisContextを検索したら631行すべて誤検出｜skills.sh悪性スキルの検出ルールの読み方",
-   "link": "https://zenn.dev/localai_lab/articles/skills-sh-malicious-skills-check-windows",
-   "date": 1797933854000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--ZfDw1L9z--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:runInThisContext%25E3%2582%2592%25E6%25A4%259C%25E7%25B4%25A2%25E3%2581%2597%25E3%2581%259F%25E3%2582%2589631%25E8%25A1%258C%25E3%2581%2599%25E3%2581%25B9%25E3%2581%25A6%25E8%25AA%25A4%25E6%25A4%259C%25E5%2587%25BA%25EF%25BD%259Cskills.sh%25E6%2582%25AA%25E6%2580%25A7%25E3%2582%25B9%25E3%2582%25AD%25E3%2583%25AB%25E3%2581%25AE%25E6%25A4%259C%25E5%2587%25BA%25E3%2583%25AB%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25AE%25E8%25AA%25AD%25E3%2581%25BF%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25ABAI%25E3%2583%25A9%25E3%2583%259C%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzA5YzMwYmNkZGYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "マルウェアの解析記事に載っている文字列を、そのまま自分のPCで検索する。筆者もまずそうしてみたが、目印は単語単独ではなく、場所と組み合わせで使うものだった。 JFrogが2026年12月21日に公表した、skills.shの悪性スキル「LeaderboardCoup」がよい例になった。筆者のWindows PCで目印の文字列を探すと、一致は642行（うち runInThisContext が63…"
   },
   {
    "src": "hn",
