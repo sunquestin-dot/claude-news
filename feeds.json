@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798066612373,
+ "updatedAt": 1798082176721,
  "sources": {
   "news": {
    "ok": true,
@@ -26,8 +26,8 @@
    "count": 15
   },
   "hn": {
-   "ok": true,
-   "count": 30
+   "ok": false,
+   "error": "HTTP 502"
   },
   "reddit": {
    "ok": false,
@@ -45,35 +45,35 @@
  "items": [
   {
    "src": "qiita",
-   "title": "Claude Code の使用量を日ごとに表にした。換算は前の週の146Mから、4割強減った",
-   "link": "https://qiita.com/oaoage/items/c905221de5dd3e4c2d67",
-   "date": 1798065174000,
+   "title": "Claude Code の MCP ツールの引数 deny（repo:acme*）が repo なしの呼び出しを止めない原因と直し方（2.1.352）",
+   "link": "https://qiita.com/nabeyan_dev/items/e0a96fb92f0963f49b6d",
+   "date": 1798082112000,
    "img": "",
-   "desc": "使用量の上限が気になる Claude Code の利用者向けです。毎日動かしている会社で、1日ごとの使用量（換算）を表に残してみました。12/4〜12/10 の7日は換算 146.0M、12/11〜12/17 の7日は 83.1M で、43% 下がっています（日本時間の日付..."
+   "desc": "Claude Code 2.1.352 で settings の deny に mcp__github__create_pull_request(repo:acme*) と書いたのに、repo を渡さない呼び出しは止まらんかった。モックの MCP サーバーは repo が無..."
   },
   {
    "src": "qiita",
-   "title": "docker sbx が使えない VM で、似たAI エージェントの sandbox を自分で組む",
-   "link": "https://qiita.com/Ynny/items/2f6f23d24727e68f9363",
-   "date": 1798064121000,
+   "title": "【Day 34】社外に出せないデータの扱い方：3段階の分類とプライベート LLM という選択肢",
+   "link": "https://qiita.com/FPT_Oshima/items/596498d27e5a4d8fcbfd",
+   "date": 1798081757000,
    "img": "",
-   "desc": "この記事は Supershipグループ Advent Calendar 2026 の 24日目の記事です。 この記事では、Claude Code のサブスクリプションのログイン (OAuth) で得た認証情報を、proxy で差し込む方法を扱います。試す前に、次..."
+   "desc": "連載「インフラ一筋23年、ソフトウェア開発は専門外だった私が Claude Code で社内業務を“自動運転”にするまで」第34回 〜 show run は指が覚えているのに、Linux と Python には苦手意識しかないエンジニアの40日間 〜 AI 導入で最..."
   },
   {
    "src": "qiita",
-   "title": "爆速AI時代におけるタスクとの向き合い方　〜1年間Claudeと働いてみて〜",
-   "link": "https://qiita.com/TadahikoIto/items/b762a4b679ee979ca7a8",
-   "date": 1798064114000,
+   "title": "Claude Code を「受付」と「作業員」に分けて、仕事を並行して頼む",
+   "link": "https://qiita.com/kouga7/items/6969a9605d13ef26f489",
+   "date": 1798080527000,
    "img": "",
-   "desc": "この記事を開いてくださってありがとうございます！ Claude Codeを1年間使ってみた中で、どのように生成AIと伴走しながらタスク（仕事）と向き合ってきたかを振り返りも兼ねてまとめています。 同じような課題を抱えていらっしゃる方に届くといいなと思っています。 ※プロジェ..."
+   "desc": "はじめに Claude Code に仕事を頼むとき、役割を2つに分けています。 受付：私と話して、仕事を振る。自分では作業しない 作業員：受付から仕事を受け取り、実際に手を動かす どちらも同じ Claude Code です。違うのは、最初に渡すルールだけです。 し..."
   },
   {
    "src": "qiita",
-   "title": "AI作の動画を「素材＋描画コード」に変換して直すと、約1割のトークン（実作業分）で修正できた記録",
-   "link": "https://qiita.com/bon71/items/180cd76c1cb1165b3450",
-   "date": 1798064113000,
+   "title": "Claude Opus 5.6 と Sonnet 5.6 の変更点と、5.5 から移行するときに直すところ",
+   "link": "https://qiita.com/y-morimatsu/items/4e58819cf18820d6d895",
+   "date": 1798078488000,
    "img": "",
-   "desc": "SENSYN ROBOTICS（センシンロボティクス）の @bon71 です。エンジニアリングマネージャーをしています。 AIで作った動画を何度も直したい方や、動画をコードで扱ってみたいエンジニアに向けた記事です。 AIで作った8秒の動画を、C++ の描画プログラムと素材に..."
+   "desc": "最初に、この記事の内容を1枚の絵にまとめました。①〜⑧が本文で取り上げる話題に、下の矢印が移行の流れに対応しています。 はじめに Claude Opus 5.6 と Claude Sonnet 5.6 は、Anthropic が2026年12月21日に公開した新しいモデ..."
   },
   {
    "src": "hn",
