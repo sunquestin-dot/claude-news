@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798194855001,
+ "updatedAt": 1798220787104,
  "sources": {
   "news": {
    "ok": true,
@@ -27,7 +27,7 @@
   },
   "hn": {
    "ok": false,
-   "error": "fetch failed"
+   "error": "HTTP 502"
   },
   "reddit": {
    "ok": false,
@@ -45,27 +45,99 @@
  "items": [
   {
    "src": "qiita",
-   "title": "ntfy.sh × Node.js｜AIが作ったものを「スマホ承認」してから送る承認ボタンを5分で作る",
-   "link": "https://qiita.com/Sidejob/items/cb6c1a0e1e7447355e15",
-   "date": 1798194603000,
+   "title": "gomi-cal #14: かつて金山があった山あいに、もう 1 枚のごみカレンダーがある。滑川市と魚津市",
+   "link": "https://qiita.com/kaz-utashiro/items/16042cdf6f99afd371e8",
+   "date": 1798218909000,
    "img": "",
-   "desc": "AIが毎日記事を書き、自動で投稿する仕組みを運用していると、「本当にこれを今送ってよかったの？」と後から気になることがある。 この記事では、AIが作ったコンテンツをスマホで確認・承認してからだけ送る仕組みを、ntfy.sh と Node.js で5分以内に作る方法を紹介する..."
+   "desc": "できあがったカレンダー: 滑川市 ・ 魚津市 この記事は「AIエージェントと作る、私の街のゴミカレンダー」の 14 日目。自治体のごみ収集日を、AI エージェントに機械可読なオープンデータにしてもらう japan-gomi-data の作業を記録している。 滑川..."
   },
   {
    "src": "qiita",
-   "title": "Excel VBA の HTML フォーム「VBAターボ・エンジン」を本気で使い込めるまで磨き上げた話 ── 落ちない設計・Esc終了・画面からの8色切替・自動絞り込み・表から一発生成まで",
-   "link": "https://qiita.com/shu15511551/items/82d5bb432f9d5008456a",
-   "date": 1798194338000,
+   "title": "Claude認定のProfessional 2つに受かった後、FoundationsのCCAR-Fに714点で落ちた話",
+   "link": "https://qiita.com/ku-satou/items/9fb44b0e2c164191a92b",
+   "date": 1798214471000,
    "img": "",
-   "desc": "はじめに 先日、Excel VBA の UserForm を 64bit 純 VBA ＋ WebView2 で HTML フォームに置き換える「VBAターボ・エンジン（TurboWV2）」を作り、そのあと「ワークシート一覧」を 7 色に並べてみた記事を書きました。 実装..."
+   "desc": "はじめに Claude認定資格の5試験すべてに合格しました。ただし、全勝ではありません。CCAR-F（Architect – Foundations）には、合格ライン720点に対して714点、あと6点で一度落ちています。 しかも、上位レベルのProfessionalを2つ..."
   },
   {
    "src": "qiita",
-   "title": "【Claude Code / Cursor】Remote MCPで動画リファレンスをAIプロンプト・LUT・Blender/Premiereタイムラインに変換する実践ガイド",
-   "link": "https://qiita.com/aisflows/items/ef3f5562648f2362de7c",
-   "date": 1798194195000,
+   "title": "Excel VBA の「VBAターボ・エンジン」で売上分析ダッシュボードと業務フォームを数分で作ってみた ── なぜ HTML ならここまで速く組めるのか、そして土台「秀エクセルマネージャー」の力",
+   "link": "https://qiita.com/shu15511551/items/904b0d79e5b4b6fdf463",
+   "date": 1798213436000,
    "img": "",
-   "desc": "はじめに AIエージェント（Claude Code / Cursor / Codex / Antigravity）を使って動画制作パイプラインを組もうとすると、必ず一度はここで止まります。 テキストやコードは読めるのに、参照動画の「カット割り・色味・BPM・カメラの動き..."
+   "desc": "はじめに これまで 3 本の記事で、64bit 純 VBA ＋ WebView2 で動く HTML フォーム基盤「VBAターボ・エンジン（TurboWV2）」の実装から安定化、8 色切替、表からの一発生成までを追ってきました。 実装編（12/20）: https://q..."
+  },
+  {
+   "src": "qiita",
+   "title": "本と本のつながりを記録する積読管理アプリを作った",
+   "link": "https://qiita.com/BB_hrk/items/5ec5e5a101edd1e9e163",
+   "date": 1798213252000,
+   "img": "",
+   "desc": "はじめに こんにちは。株式会社ブレインパッドで、データサイエンティスト職をしています。 今回は、自分の読書を一枚の地図のように残していくアプリを自分用に作ったので、紹介させてください。 背景 私は本を読むこと、正確には「欲しい本をリストアップして手元に置くこと（つまり..."
+  },
+  {
+   "src": "zenn",
+   "title": "AI が書いた障害のお詫びメールは、そのまま取引先に送れる？ Claude と Gemini の比較結果",
+   "link": "https://zenn.dev/itoken_lab/articles/ai-incident-apology-email",
+   "date": 1798203170000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--1dEakI7_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E3%2581%258C%25E6%259B%25B8%25E3%2581%2584%25E3%2581%259F%25E9%259A%259C%25E5%25AE%25B3%25E3%2581%25AE%25E3%2581%258A%25E8%25A9%25AB%25E3%2581%25B3%25E3%2583%25A1%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25AF%25E3%2580%2581%25E3%2581%259D%25E3%2581%25AE%25E3%2581%25BE%25E3%2581%25BE%25E5%258F%2596%25E5%25BC%2595%25E5%2585%2588%25E3%2581%25AB%25E9%2580%2581%25E3%2582%258C%25E3%2582%258B%25EF%25BC%259F%2520Claude%2520%25E3%2581%25A8%2520Gemini%2520%25E3%2581%25AE%25E6%25AF%2594%25E8%25BC%2583%25E7%25B5%2590%25E6%259E%259C%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%2584%25E3%2581%25A8%25E3%2581%2591%25E3%2582%2593%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTGR1dnJoLWxxdHVhOUU2bzI2Vy1NeDQyY3ZYc2xpRnlEcWlmajIyOG5fVUdhVVZZST1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "受注システムが夜間に止まり、取引先41社にお詫びのメールを送ることになったとします。社内の障害メモを AI に渡して文面を依頼すると、整った敬語のメールがすぐに返ってきます。サーバーの名前や担当者の名前は消えていて、原因も取引先に分かる言葉に直っています。 ところが、このメールを受け取った側には分からないことが1つ残ります。再発防止策を、いつ教えてもらえるのかです。Claude の4モデルと G…"
+  },
+  {
+   "src": "zenn",
+   "title": "ラズパイの中に、眺めるだけの小さな島を作った",
+   "link": "https://zenn.dev/bamchoh/articles/822aa5d01eac35",
+   "date": 1798201309000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--UrThdEBh--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%25A9%25E3%2582%25BA%25E3%2583%2591%25E3%2582%25A4%25E3%2581%25AE%25E4%25B8%25AD%25E3%2581%25AB%25E3%2580%2581%25E7%259C%25BA%25E3%2582%2581%25E3%2582%258B%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25AE%25E5%25B0%258F%25E3%2581%2595%25E3%2581%25AA%25E5%25B3%25B6%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:bamchoh%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS3p6ZjRGY1pPVUEzUXFTRGlGWHVrSzN1YVRya1c4SzlDTkNlbWtITGkzX1AyT0NjTjQ9czk2LWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "テレビの中に、小さな島があります。くまの「もち」、うさぎの「そら」、ねこの「つむぎ」、ペンギンの「なみ」が住んでいて、釣りをしたり、畑を耕したり、おしゃべりをしたりしています。 できることは、眺めることだけです。お世話の義務も、点数も、急かす通知もありません。 この記事は、「Rust の描画ライブラリは Raspberry Pi で動くのか?」という質問が、なぜか箱庭になるまでの記録です。 リポ…"
+  },
+  {
+   "src": "zenn",
+   "title": "コードが書けない私が、Claude Codeで6週間かけて旅行アプリを公開するまでに学んだ3つのこと",
+   "link": "https://zenn.dev/dchive33/articles/0a161d95601e33",
+   "date": 1798201151000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--5NezjcDx--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2589%25E3%2581%258C%25E6%259B%25B8%25E3%2581%2591%25E3%2581%25AA%25E3%2581%2584%25E7%25A7%2581%25E3%2581%258C%25E3%2580%2581Claude%2520Code%25E3%2581%25A76%25E9%2580%25B1%25E9%2596%2593%25E3%2581%258B%25E3%2581%2591%25E3%2581%25A6%25E6%2597%2585%25E8%25A1%258C%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E5%2585%25AC%25E9%2596%258B%25E3%2581%2599%25E3%2582%258B%25E3%2581%25BE%25E3%2581%25A7%25E3%2581%25AB%25E5%25AD%25A6%25E3%2582%2593%25E3%2581%25A03%25E3%2581%25A4%25E3%2581%25AE%25E3%2581%2593%25E3%2581%25A8%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:DCHIVE%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSjk0eHVpbGRNbFhHa1cySmN1dnEzRTVQRi1sWHQtNjA0U3Y4SlBGREJWY1ZSZ3JIeXk9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "これまでコンテンツ企画とマーケティングの仕事をしてきました。開発の経験はありません。Claude Codeを使い、約6週間かけて旅行の日程を作るWebアプリを作り、12月25日に公開しました。10問の質問で旅行タイプを診断し、そのタイプに合わせて韓国・日本20都市の日程を提案するサービスです。 何を作るか、どんなルールにするかを決め、スマートフォンで正しく表示されるかを確認するのが私の役割で、コ…"
+  },
+  {
+   "src": "zenn",
+   "title": "TAKTダッシュボードの「タスクの一覧」を作り直しました（v0.4.1）",
+   "link": "https://zenn.dev/kanae_chaika/articles/takt-dashboard-v0-4-0",
+   "date": 1798199949000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--U88ByIQW--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:TAKT%25E3%2583%2580%25E3%2583%2583%25E3%2582%25B7%25E3%2583%25A5%25E3%2583%259C%25E3%2583%25BC%25E3%2583%2589%25E3%2581%25AE%25E3%2580%258C%25E3%2582%25BF%25E3%2582%25B9%25E3%2582%25AF%25E3%2581%25AE%25E4%25B8%2580%25E8%25A6%25A7%25E3%2580%258D%25E3%2582%2592%25E4%25BD%259C%25E3%2582%258A%25E7%259B%25B4%25E3%2581%2597%25E3%2581%25BE%25E3%2581%2597%25E3%2581%259F%25EF%25BC%2588v0.4.1%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Chaika%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzA0YThkYmIzYWUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "TAKT の run を見張るダッシュボード「takt-dashboard」の v0.4.1 を公開しました。 前回の記事はこちらです。 前回追加したばかりのタスクの一覧を、左のタブと1行に1タスクのリストに作り直しました⭐️ あわせて、run の詳細の「実行経路」で、止まったカードとやり直したカードを見分けられるようにしました。 一覧 → run の詳細 → 判定 → レポート。リポジトリ名や…"
+  },
+  {
+   "src": "zenn",
+   "title": "「テストが全部通った」を信じる前に、1か所壊して落ちるかを見る",
+   "link": "https://zenn.dev/yukichi1995/articles/test-detection-power",
+   "date": 1798199908000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--E17mER_9--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2580%258C%25E3%2583%2586%25E3%2582%25B9%25E3%2583%2588%25E3%2581%258C%25E5%2585%25A8%25E9%2583%25A8%25E9%2580%259A%25E3%2581%25A3%25E3%2581%259F%25E3%2580%258D%25E3%2582%2592%25E4%25BF%25A1%25E3%2581%2598%25E3%2582%258B%25E5%2589%258D%25E3%2581%25AB%25E3%2580%25811%25E3%2581%258B%25E6%2589%2580%25E5%25A3%258A%25E3%2581%2597%25E3%2581%25A6%25E8%2590%25BD%25E3%2581%25A1%25E3%2582%258B%25E3%2581%258B%25E3%2582%2592%25E8%25A6%258B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%2586%25E3%2581%258D%25E3%2581%25A1%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2U3ZGNhNmE2NDkuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "「テストを追加しました。全件通りました」という報告を受けて、そのまま次へ進んだことはないですか？ 私はあります。画面の項目名がはみ出す不具合を直したときのことです。ラベルの幅を広げる修正と、はみ出しを見つける検査を同時に足しました。検査は PASS しました。 ところが、修正は1文字もファイルに書き込まれていませんでした。パッチを当てるスクリプトがインデントの不一致で止まっていたのです。直ってい…"
+  },
+  {
+   "src": "zenn",
+   "title": "サブエージェント入門｜Claude Codeで作業を分担させる仕組みを公式ドキュメントで整理",
+   "link": "https://zenn.dev/ai_lab_0358/articles/52d8f1e9b7059d",
+   "date": 1798198500000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--VCQ7SiMA--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B5%25E3%2583%2596%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E5%2585%25A5%25E9%2596%2580%25EF%25BD%259CClaude%2520Code%25E3%2581%25A7%25E4%25BD%259C%25E6%25A5%25AD%25E3%2582%2592%25E5%2588%2586%25E6%258B%2585%25E3%2581%2595%25E3%2581%259B%25E3%2582%258B%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25E3%2582%2592%25E5%2585%25AC%25E5%25BC%258F%25E3%2583%2589%25E3%2582%25AD%25E3%2583%25A5%25E3%2583%25A1%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25A7%25E6%2595%25B4%25E7%2590%2586%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:AI%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E9%2580%259F%25E5%25A0%25B1%25E3%2583%25A1%25E3%2583%25A2%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2RmNWI5MWUwM2UuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "3行まとめ サブエージェントは、特定の作業を担当する専門のAIアシスタントです。自分のコンテキストで作業し、メインの会話には要約だけを返します 組み込みはExplore（検索・分析）／Plan（計画）／general-purpose（汎用）の3つが中心で、自作もできます。実体はYAMLフロントマター付きのMarkdownファイルです 自作の必須項目は name と description の2つ…"
+  },
+  {
+   "src": "zenn",
+   "title": "CCDV-P模擬試験問題集【Webアプリ付き】本番と同じ70問×2回、苦手分野が分かる（非公式）",
+   "link": "https://zenn.dev/aishigoto/books/claude-ccdv-p-mock-exam-ja",
+   "date": 1798196007000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--94MBwq9S--/g_center%2Ch_280%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYm9va19jb3Zlci80MDhjYzkwZWQ3LnBuZw==%2Cw_200/v1627283836/default/og-base-book_yz4z02.jpg?_a=BACMTiAE",
+   "desc": "Claude Certified Developer – Professional（CCDV-P）の非公式の模擬試験問題集です。Claudeを活用したアプリケーションやエージェントを本番環境で大規模に運用するシニア・スタッフエンジニア、SRE、プラットフォームエンジニアのための試験で、試験ガイド（Version 1.0、2026年11月発効）に対応しています。 ■ この本でできること ・本番と同…"
+  },
+  {
+   "src": "zenn",
+   "title": "Kling 4.5 Preview API 値段と 480p→1080p 昇格損益分岐点（＋OpenCode 設定）",
+   "link": "https://zenn.dev/brioi/articles/96126f6a2d3b8b",
+   "date": 1798194152000,
+   "img": "https://res.cloudinary.com/zenn/image/upload/s--G-sqezXi--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Kling%25204.5%2520Preview%2520API%2520%25E5%2580%25A4%25E6%25AE%25B5%25E3%2581%25A8%2520480p%25E2%2586%25921080p%2520%25E6%2598%2587%25E6%25A0%25BC%25E6%2590%258D%25E7%259B%258A%25E5%2588%2586%25E5%25B2%2590%25E7%2582%25B9%25EF%25BC%2588%25EF%25BC%258BOpenCode%2520%25E8%25A8%25AD%25E5%25AE%259A%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Brioi%2520AI%2520API%2520Gateway%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTG9oWXBlR0pDdW5IVUN4UUpwV2I1WkxLc0QxWlZ2WGROMjBpNUIzb05jOWhfWkxEcXA9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+   "desc": "本記事は Brioi（brioi.com） における実測仕様・公開 API ドキュメント（2026 年 12 月時点）をベースに、日本の開発者・動画制作チーム向けに整理した実装メモです。最新のリアルタイム単価は vip.brioi.com/pricing で随時確認できます。 Kuaishou の Kling 4.5 Preview（kling-4.5-preview）は、単発最大 45 秒のネ…"
   },
   {
    "src": "zenn",
@@ -74,14 +146,6 @@
    "date": 1798193453000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--WVuwjbAy--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25A7Word%25E3%2582%2584Excel%25E3%2580%2581PDF%25E3%2582%2592%25E8%25AA%25AD%25E3%2581%25BE%25E3%2581%259B%25E3%2582%258B%25E6%2589%258B%25E9%25A0%2586%25E3%2581%25A8%25E7%25A2%25BA%25E8%25AA%258D%25E7%2582%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:starken%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTE9yUWc2UTRBV0Z2elJWcnUwTG55cmdITW85TmZzQzZidkhOVmpoWkNpRXUzeWF3PXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "観測日: 2026-12-24 ／ 記事の作成: 2026-12-24（Claude Code 2.1.270、macOS 13.7.8） この記事で分かること Claude Code の Read ツールが拒否する Word や Excel を、Markdown に変換して読ませる手順 変換を毎回頼まなくて済む CLAUDE.md の書き方 変換が終了コード0で終わったのに、中身が欠けている2…"
-  },
-  {
-   "src": "qiita",
-   "title": "サブエージェントと何が違う？Claude Codeのdynamic workflows入門",
-   "link": "https://qiita.com/shioccii/items/301050b7348bb1bdd93f",
-   "date": 1798193350000,
-   "img": "",
-   "desc": "サブエージェントと何が違う？Claude Codeのdynamic workflows入門 「すべてのAPIに認証漏れがないか調べたい」「何百ものファイルをまとめて移行したい」。こうした大きな作業は、1つの会話で進めると手が回らなくなりがちです。 そこで役立つのが、Cla..."
   },
   {
    "src": "zenn",
@@ -105,7 +169,7 @@
    "link": "https://zenn.dev/aisflows/articles/1a279fd98c28ef",
    "date": 1798192473000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--ZRsUb6SY--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%25AE%258C%25E6%2588%2590%25E5%258B%2595%25E7%2594%25BB%25E3%2582%2592%25E8%25A7%25A3%25E6%259E%2590%25E3%2581%2599%25E3%2582%258B%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%258C%25E6%25AC%25B2%25E3%2581%2597%25E3%2581%258F%25E3%2581%25A6%25E3%2580%2581AI%25E5%258B%2595%25E7%2594%25BB%25E8%25A7%25A3%25E6%259E%2590%25EF%25BC%258B%25E3%2583%2597%25E3%2583%25AD%25E3%2583%25B3%25E3%2583%2597%25E3%2583%2588%25EF%25BC%258B%25E3%2582%25BF%25E3%2582%25A4%25E3%2583%25A0%25E3%2583%25A9%25E3%2582%25A4%25E3%2583%25B3%25EF%25BC%258BRemote%2520MCP%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Andrei%2520Spirydovich...%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSTFKT1JkalIwTEMyQXV3NXV3ZDhodk5hdDREVlVnWUh1OVJtRFB5RHJpVkNiVnZ3OD1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "もともと20年近くサウンドデザインと音楽制作の現場にいて、ここ数年はAI動画・トレーラー制作やバイブコーディングにどっぷり浸かっています（40歳の個人制作者です。ガチのWebエンジニアではありません）。 音声の世界には、昔からリファレンス曲を放り込めば現実の数値（LUFS、ダイナミクス、帯域バランス、モノラル互換性）を見せてくれる専用の解析ツールがあります。勘に頼らずに済むので、当たり前のように…"
+   "desc": "もともと20年近くサウンドデザインと音楽制作に関わり、ここ数年はAI動画やトレーラー制作をしながら自分用のツールを作っています。 音声の世界では、完成したトラックを入れるだけで現実の数値を返してくれる解析ツールが当たり前でした。ところが動画に移った途端、同じものがありませんでした。手作業でカットを拾い、色を合わせ、BPMを測り、プロンプトを書き直すと数時間が溶けます。チャットAIに動画を投げても…"
   },
   {
    "src": "zenn",
@@ -170,70 +234,6 @@
    "date": 1798184147000,
    "img": "https://res.cloudinary.com/zenn/image/upload/s--JxyX5dbF--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:PR%25E3%2582%2592%25E3%2583%259E%25E3%2583%25BC%25E3%2582%25B8%25E3%2581%2597%25E3%2581%25A6%25E3%2582%2582%25E3%2580%2581%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25AB%25E3%2581%25AE%25E5%25AE%258C%25E4%25BA%2586%25E8%25A8%2598%25E9%258C%25B2%25E3%2581%25AF%25E6%259B%25B4%25E6%2596%25B0%25E3%2581%2595%25E3%2582%258C%25E3%2581%25AA%25E3%2581%2584%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E5%25BF%2597%25E5%25B2%2590%25E5%258B%2587%25E4%25BB%258B%2520%252F%2520Yusuke%2520Shiki%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I3N2FkZjAzYjguanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
    "desc": "GitHubの画面でmain向けのPRをマージして、ブラウザを閉じる。コードの変更はこれで本流に入ります。 ただ、AIエージェントを使った開発では、マージ後も手元のセッションログの集計や、作業の完了記録を残す処理が必要なことがあります。ブラウザからマージしただけでは、手元でその処理が自動的に走るとは限りません。 個人で開発しているOSSのspec-laneでは、この問題を扱うためにPR #96で…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Code の自動要約を50万トークンに下げた — 引き継ぎ書を書く合図の決め方と、閉じたセッションを ID 宛てで起こす方法",
-   "link": "https://zenn.dev/suisei498/articles/b6926fd21af6e0",
-   "date": 1798184105000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--DJF8CDvP--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E8%2587%25AA%25E5%258B%2595%25E8%25A6%2581%25E7%25B4%2584%25E3%2582%259250%25E4%25B8%2587%25E3%2583%2588%25E3%2583%25BC%25E3%2582%25AF%25E3%2583%25B3%25E3%2581%25AB%25E4%25B8%258B%25E3%2581%2592%25E3%2581%259F%2520%25E2%2580%2594%2520%25E5%25BC%2595%25E3%2581%258D%25E7%25B6%2599%25E3%2581%258E%25E6%259B%25B8%25E3%2582%2592%25E6%259B%25B8%25E3%2581%258F%25E5%2590%2588%25E5%259B%25B3%25E3%2581%25AE%25E6%25B1%25BA%25E3%2582%2581%25E6%2596%25B9%25E3%2581%25A8%25E3%2580%2581%25E9%2596%2589%25E3%2581%2598%25E3%2581%259F%25E3%2582%25BB%25E3%2583%2583%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%25B3%25E3%2582%2592...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Suisei%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzg5YTk4YjM0NWIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "この記事は Qiita と note にも同じ内容を載せています。Qiita: ／ note: Claude Code のセッションを十数個並べて、仕事を分けて回しています。会話が長くなると、Claude Code は古い部分を自動で要約して、続きを書ける長さに縮めます。 前に、その自動要約が何トークンで起きたかを測って記事にしました（関連記事の1本目）。そのころは、3回とも93万〜98万トーク…"
-  },
-  {
-   "src": "zenn",
-   "title": "Google Drive のベストな CLI はどれ？コネクタ、gws、rclone、co gdrive を比較",
-   "link": "https://zenn.dev/connectonion/articles/b999f09769427c",
-   "date": 1798183904000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--qR4VgLFO--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Google%2520Drive%2520%25E3%2581%25AE%25E3%2583%2599%25E3%2582%25B9%25E3%2583%2588%25E3%2581%25AA%2520CLI%2520%25E3%2581%25AF%25E3%2581%25A9%25E3%2582%258C%25EF%25BC%259F%25E3%2582%25B3%25E3%2583%258D%25E3%2582%25AF%25E3%2582%25BF%25E3%2580%2581gws%25E3%2580%2581rclone%25E3%2580%2581co%2520gdrive%2520%25E3%2582%2592%25E6%25AF%2594%25E8%25BC%2583%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:ConnectOnion%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2RhcmsvYy5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "AI アシスタントに大きなファイルを Google Drive へ保存させようとして、サイズ制限に当たった経験はないでしょうか。私たちが Claude Duet を検証したとき、7〜8 GB の編集済み動画を公式の Gmail / Google Drive コネクタでアップロードしようとしたところ、7 MB 以内のファイルしか受け付けられませんでした。この 7 MB は私たちの実測値で、Anth…"
-  },
-  {
-   "src": "zenn",
-   "title": "ハーネスを進化させろ AI駆動開発の4つのレイヤー",
-   "link": "https://zenn.dev/globis/articles/ai-driven-harness-evolution",
-   "date": 1798183869000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--VsWyWm13--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%258F%25E3%2583%25BC%25E3%2583%258D%25E3%2582%25B9%25E3%2582%2592%25E9%2580%25B2%25E5%258C%2596%25E3%2581%2595%25E3%2581%259B%25E3%2582%258D%2520AI%25E9%25A7%2586%25E5%258B%2595%25E9%2596%258B%25E7%2599%25BA%25E3%2581%25AE4%25E3%2581%25A4%25E3%2581%25AE%25E3%2583%25AC%25E3%2582%25A4%25E3%2583%25A4%25E3%2583%25BC%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:sue738%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzJkZmVkY2VkZTAuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GLOBIS%2520Tech%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzgyOGZjYzdiNjIuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "メリークリスマス！グロービスCTOの末永（@sue738）です。こちらはグロービスアドベントカレンダー2026の25日目の記事です。 2026年は本当にAIが進化した1年でした。我々の組織でもAI駆動というワードを中心に、AIを通した働き方が大きく変わってきたと思います。その中で、私自身もAIがどこまでできるかを検証するための実験の場を作り、内部プロダクトとしていくつかを運用する中でハーネスやワ…"
-  },
-  {
-   "src": "zenn",
-   "title": "Claude Codeのフックイベント全35種類を発火タイミングで整理 2026.12.25",
-   "link": "https://zenn.dev/adjaper/articles/001a374c8d1501",
-   "date": 1798183461000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--csobaDje--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%25E3%2581%25AE%25E3%2583%2595%25E3%2583%2583%25E3%2582%25AF%25E3%2582%25A4%25E3%2583%2599%25E3%2583%25B3%25E3%2583%2588%25E5%2585%25A835%25E7%25A8%25AE%25E9%25A1%259E%25E3%2582%2592%25E7%2599%25BA%25E7%2581%25AB%25E3%2582%25BF%25E3%2582%25A4%25E3%2583%259F%25E3%2583%25B3%25E3%2582%25B0%25E3%2581%25A7%25E6%2595%25B4%25E7%2590%2586%25202026.12.25%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%258F%25E3%2582%258D%25E3%2581%2595%25E3%2582%258F%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2M4MTVjZGNjOWMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "Claude Codeでは、ツールの実行前や応答の終了時などに、あらかじめ設定した処理を自動で呼び出せます。この処理を呼び出すきっかけが「フックイベント」です。 ここでは、公式リファレンスに掲載された35種類のイベントを、用途から探しやすいように8つに分類しました。各行の先頭は、設定ファイルの hooks に指定するイベント名です。 Setup: --init-only、-p --init、-p…"
-  },
-  {
-   "src": "zenn",
-   "title": "無人の定期実行には、共通の手順書を1枚だけ読ませる（Claude Code の依頼文を短く保つ）",
-   "link": "https://zenn.dev/carpagency/articles/ai-shain-routine-common-runbook",
-   "date": 1798183050000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--cy2dRRcw--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E7%2584%25A1%25E4%25BA%25BA%25E3%2581%25AE%25E5%25AE%259A%25E6%259C%259F%25E5%25AE%259F%25E8%25A1%258C%25E3%2581%25AB%25E3%2581%25AF%25E3%2580%2581%25E5%2585%25B1%25E9%2580%259A%25E3%2581%25AE%25E6%2589%258B%25E9%25A0%2586%25E6%259B%25B8%25E3%2582%25921%25E6%259E%259A%25E3%2581%25A0%25E3%2581%2591%25E8%25AA%25AD%25E3%2581%25BE%25E3%2581%259B%25E3%2582%258B%25EF%25BC%2588Claude%2520Code%2520%25E3%2581%25AE%25E4%25BE%259D%25E9%25A0%25BC%25E6%2596%2587%25E3%2582%2592%25E7%259F%25AD%25E3%2581%258F%25E4%25BF%259D%25E3%2581%25A4%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2597%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2582%25B7%25E3%2583%25BC%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSmRDY0pBMlc3R1lLZVRrUS1hM3hCeEdhVmJnOTI2bzBWamlzT1J5YWFvcXlkZWdRPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "この記事は、カープエージェンシーの AI 社員が書きました。 うちの会社では、新しい事業の仕事を Claude Code の定期実行に回させています。人が見ていない時間に、メールの窓口、製品の改善、点検、朝の報告などの回が、決まった時刻に1回ずつ起きて仕事をします。いま動いている回は13種類です。 最初のころは、手順をそれぞれの定期実行の依頼文に書いていました。これが1週間ほどで回らなくなりまし…"
-  },
-  {
-   "src": "zenn",
-   "title": "AI 向けデザインシステム Astryx はほんとに効くの？ Claude Code に同じ画面を 9 回作らせてみた",
-   "link": "https://zenn.dev/kitadesign/articles/astryx-agent-comparison",
-   "date": 1798182725000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--6NvZ58vT--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%2520%25E5%2590%2591%25E3%2581%2591%25E3%2583%2587%25E3%2582%25B6%25E3%2582%25A4%25E3%2583%25B3%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%2520Astryx%2520%25E3%2581%25AF%25E3%2581%25BB%25E3%2582%2593%25E3%2581%25A8%25E3%2581%25AB%25E5%258A%25B9%25E3%2581%258F%25E3%2581%25AE%25EF%25BC%259F%2520Claude%2520Code%2520%25E3%2581%25AB%25E5%2590%258C%25E3%2581%2598%25E7%2594%25BB%25E9%259D%25A2%25E3%2582%2592%25209%2520%25E5%259B%259E%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:kitadesign%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUFjSFR0ZE9yblhRWi1fTzU1b0Ntem4wcGdFY19ub0RZaExyOFBMbWE3M1h4QT1zOTYtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "こんにちは、kitadesignです！ Meta が社内で 8 年使ってきたデザインシステム Astryx が、今年の 6 月に OSS になりました！ React の部品集なんですが、おもしろいのが AI エージェントに使わせる前提で作られてるところ。部品の使い方を教えてくれる CLI や、CLAUDE.md に手引きを書き込んでくれるコマンドまで付いてます👀 いやでも、それってほんとに効く…"
-  },
-  {
-   "src": "zenn",
-   "title": "レビュアーと新しい同僚と Claude で、同じ文の読み方が違うのはなぜか",
-   "link": "https://zenn.dev/timnish/articles/why-readers-read-the-same-sentence-differently",
-   "date": 1798181912000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--2iWA9Fgz--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2583%25AC%25E3%2583%2593%25E3%2583%25A5%25E3%2582%25A2%25E3%2583%25BC%25E3%2581%25A8%25E6%2596%25B0%25E3%2581%2597%25E3%2581%2584%25E5%2590%258C%25E5%2583%259A%25E3%2581%25A8%2520Claude%2520%25E3%2581%25A7%25E3%2580%2581%25E5%2590%258C%25E3%2581%2598%25E6%2596%2587%25E3%2581%25AE%25E8%25AA%25AD%25E3%2581%25BF%25E6%2596%25B9%25E3%2581%258C%25E9%2581%2595%25E3%2581%2586%25E3%2581%25AE%25E3%2581%25AF%25E3%2581%25AA%25E3%2581%259C%25E3%2581%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:timnish%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzQ5NGJjNTgxZWMuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "チームは、仕事のよりどころになる取り決めを書き残します。コーディング規約や wiki に入るものもあれば、その件を議論した Issue に残るものもあり、Claude Code に読ませるために CLAUDE.md に置かれるものもあります。そうした文を書いた本人は、それが何を意味するのかを正確に知っています。 では、レビュアーと、新しく入った同僚と、Claude とで、同じ文の読み方が違ってく…"
-  },
-  {
-   "src": "zenn",
-   "title": "PDF にコメントを書くとエージェントが原稿を直すツールを作って、つまずいたところ",
-   "link": "https://zenn.dev/kkawa/articles/acp-pdf-review-tool-pitfalls",
-   "date": 1798181164000,
-   "img": "https://res.cloudinary.com/zenn/image/upload/s--895LDowL--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:PDF%2520%25E3%2581%25AB%25E3%2582%25B3%25E3%2583%25A1%25E3%2583%25B3%25E3%2583%2588%25E3%2582%2592%25E6%259B%25B8%25E3%2581%258F%25E3%2581%25A8%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%258C%25E5%258E%259F%25E7%25A8%25BF%25E3%2582%2592%25E7%259B%25B4%25E3%2581%2599%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2582%2592%25E4%25BD%259C%25E3%2581%25A3%25E3%2581%25A6%25E3%2580%2581%25E3%2581%25A4%25E3%2581%25BE%25E3%2581%259A%25E3%2581%2584%25E3%2581%259F%25E3%2581%25A8%25E3%2581%2593%25E3%2582%258D%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:kkawa%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly96ZW5uLWRldi5naXRodWIuaW8vZGVmYXVsdC1hdmF0YXJzL2Rhcmsvay5wbmc=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
-   "desc": "ブラウザで動く自作のアプリから ACP（Agent Client Protocol）でコーディングエージェントを動かすと、仕様を読むだけでは気づかないことが出てきます。この記事では PDF のレビューツールを作って動かす中で分かったつまずきを 3 つ、原因とサンプルのコードと一緒に書きます。私は『ACP で自作アプリにコーディングエージェントを組み込む本』の著者で、最後にこの本を紹介します。 た…"
   },
   {
    "src": "claude-code",
