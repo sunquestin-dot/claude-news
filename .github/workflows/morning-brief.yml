@@ -1,0 +1,67 @@
+# 毎朝 日本時間 6:20 ごろ（UTC 21:20）にニュースブリーフを生成して briefs/ へ保存する
+name: 毎朝のニュースブリーフを生成
+
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "使用する Gemini モデル（空欄ならデフォルト: gemini-3.5-flash-lite）"
+        required: false
+        default: ""
+      use_grounding:
+        description: "Google 検索グラウンディング設定 (false / auto / true)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "auto"
+          - "true"
+      target_date:
+        description: "対象日 YYYY-MM-DD（空欄なら日本時間の今日）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-brief
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 をセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ブリーフを生成・検証
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PERSONAL_CONTEXT: ${{ secrets.PERSONAL_CONTEXT }}
+          GEMINI_MODEL: ${{ github.event.inputs.model || '' }}
+          GEMINI_USE_GROUNDING: ${{ github.event.inputs.use_grounding || 'false' }}
+          TARGET_DATE: ${{ github.event.inputs.target_date || '' }}
+        run: node scripts/generate-brief.mjs
+
+      - name: 変更をコミット・プッシュ
+        run: |
+          if git diff --quiet -- briefs/ && [ -z "$(git ls-files --others --exclude-standard briefs/)" ]; then
+            echo "briefs/ に変更はありませんでした"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add briefs/
+          DATE_JST=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          git commit -m "朝のニュースを更新 (${DATE_JST})"
+          git push

@@ -3,457 +3,1218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Claude便り</title>
-<meta name="description" content="Claude・Anthropic の公式発表、Claude Code のリリース、障害情報、話題の記事をまとめて読めるアプリ">
-<meta name="theme-color" content="#1f1d1a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<title>朝のニュース</title>
+<meta name="description" content="毎朝届く日本語のニュースブリーフと音声読み上げ対応ウェブアプリ">
+<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Opti:wght@500;700&display=swap">
 <style>
-/* 片手操作の縦一列。上に見出し、下にタブ */
 :root {
-  --bg: #f5f1e8;
-  --surface: #fffdf8;
-  --ink: #262420;
-  --muted: #6b665c;
-  --line: #e0d9ca;
-  --accent: #b8562f;      /* 操作できるもの */
-  --official: #2f6b5a;    /* 公式 */
-  --alert: #b23a3a;       /* 障害 */
-  --new: #b8562f;
-  --chip: #ebe5d7;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  color-scheme: light;
+  color-scheme: light dark;
+
+  --bg-light: #f4f7fb;
+  --bg-dark: #0f1722;
+  --surface-light: #ffffff;
+  --surface-dark: #162232;
+  --surface-tint-light: #eaf1fa;
+  --surface-tint-dark: #1b2c42;
+  --ink-light: #142236;
+  --ink-dark: #e8eef7;
+  --muted-light: #4a5d75;
+  --muted-dark: #9cb0c9;
+  --line-light: #d6e1ee;
+  --line-dark: #273950;
+  --accent-light: #1d4f8c;
+  --accent-dark: #7cb6f5;
+  --accent-ink-light: #ffffff;
+  --accent-ink-dark: #0b1624;
+  --accent-soft-light: #e2ecf8;
+  --accent-soft-dark: #203652;
+  --stop-light: #9e2f2f;
+  --stop-dark: #f28b82;
+  --followup-bg-light: #fdf1e4;
+  --followup-bg-dark: #3a2a1a;
+  --followup-ink-light: #8d480a;
+  --followup-ink-dark: #f6bd7d;
+  --nexia-bg-light: #e0f2ef;
+  --nexia-bg-dark: #163632;
+  --nexia-ink-light: #115e54;
+  --nexia-ink-dark: #7cd8cb;
+  --unread-bg-light: #1d4f8c;
+  --unread-bg-dark: #7cb6f5;
+  --unread-ink-light: #ffffff;
+  --unread-ink-dark: #0b1624;
+  --shadow-light: 0 1px 2px rgba(20, 34, 54, 0.05), 0 4px 14px rgba(20, 34, 54, 0.04);
+  --shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.22);
+
+  /* Fallback tokens for browsers without light-dark() */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-tint: var(--surface-tint-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --accent: var(--accent-light);
+  --accent-ink: var(--accent-ink-light);
+  --accent-soft: var(--accent-soft-light);
+  --stop: var(--stop-light);
+  --followup-bg: var(--followup-bg-light);
+  --followup-ink: var(--followup-ink-light);
+  --nexia-bg: var(--nexia-bg-light);
+  --nexia-ink: var(--nexia-ink-light);
+  --unread-bg: var(--unread-bg-light);
+  --unread-ink: var(--unread-ink-light);
+  --shadow: var(--shadow-light);
+
+  --font-serif: "Kaisei Opti", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --target-size: 36px;
+  --topbar-height: 3.5rem;
 }
+
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1f1d1a; --surface: #292622; --ink: #ece7dc; --muted: #a39d90;
-    --line: #3a362f; --accent: #e08a62; --official: #7cc2a9; --alert: #ec8b84; --new: #e08a62; --chip: #34302a;
-    color-scheme: dark;
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-tint: var(--surface-tint-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --line: var(--line-dark);
+    --accent: var(--accent-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --stop: var(--stop-dark);
+    --followup-bg: var(--followup-bg-dark);
+    --followup-ink: var(--followup-ink-dark);
+    --nexia-bg: var(--nexia-bg-dark);
+    --nexia-ink: var(--nexia-ink-dark);
+    --unread-bg: var(--unread-bg-dark);
+    --unread-ink: var(--unread-ink-dark);
+    --shadow: var(--shadow-dark);
   }
 }
-:root[data-theme="dark"] {
-  --bg: #1f1d1a; --surface: #292622; --ink: #ece7dc; --muted: #a39d90;
-  --line: #3a362f; --accent: #e08a62; --official: #7cc2a9; --alert: #ec8b84; --new: #e08a62; --chip: #34302a;
-  color-scheme: dark;
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-tint: light-dark(var(--surface-tint-light), var(--surface-tint-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --stop: light-dark(var(--stop-light), var(--stop-dark));
+    --followup-bg: light-dark(var(--followup-bg-light), var(--followup-bg-dark));
+    --followup-ink: light-dark(var(--followup-ink-light), var(--followup-ink-dark));
+    --nexia-bg: light-dark(var(--nexia-bg-light), var(--nexia-bg-dark));
+    --nexia-ink: light-dark(var(--nexia-ink-light), var(--nexia-ink-dark));
+    --unread-bg: light-dark(var(--unread-bg-light), var(--unread-bg-dark));
+    --unread-ink: light-dark(var(--unread-ink-light), var(--unread-ink-dark));
+  }
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { margin: 0; }
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  margin: 0;
+  scroll-padding-top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px) + 0.75rem);
+  background: var(--bg);
+}
+
 body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  text-align: start;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
 }
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 10; background: var(--bg);
+
+a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
 }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:where(a, button):focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: max(0.5rem, env(safe-area-inset-top, 0px));
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 
 .wrap {
-  max-width: 680px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 640px;
+  margin-inline: auto;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
-header.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+/* 上部固定バー */
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
-header.top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 12px; }
-.brand { flex: 1; min-width: 0; }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
-.brand .sub { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted); }
-.refresh {
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
-  padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--accent); font-weight: 500;
-}
-.refresh svg { width: 16px; height: 16px; }
-.refresh.busy svg { animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
-.status { font-size: 12px; color: var(--muted); padding-block: 10px 0; display: flex; gap: 4px 8px; flex-wrap: wrap; }
-.status .err { color: var(--alert); }
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-block-size: var(--topbar-height);
+  padding-block: 0.45rem;
+}
 
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chip {
-  flex: none; border: 0; background: var(--chip); border-radius: 999px;
-  padding: 5px 14px; font-size: 13px; cursor: pointer; white-space: nowrap;
+.brand-link {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: var(--target-size);
+  padding-inline: 0.25rem;
+  white-space: nowrap;
 }
-.chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 500; }
 
-.list { list-style: none; margin: 0; padding: 0; }
-.item a {
-  display: grid; grid-template-columns: 1fr auto; gap: 12px;
-  padding-block: 12px; border-bottom: 1px solid var(--line);
+.brand-mark {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
 }
-.item .body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.item .title { font-size: 15px; font-weight: 500; line-height: 1.5; }
-.item .sum {
-  font-size: 13px; color: var(--muted); line-height: 1.6;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.item.read .title { color: var(--muted); font-weight: 400; }
-.thumb { width: 88px; aspect-ratio: 16 / 9; border-radius: 6px; object-fit: cover; background: var(--chip); align-self: start; }
-.meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; margin-top: 2px; }
-.new { color: var(--new); font-weight: 700; letter-spacing: .06em; font-size: 11px; }
-.src { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
-.src.k-official { border-color: var(--official); color: var(--official); }
-.src.k-alert { border-color: var(--alert); color: var(--alert); }
-.src.k-release { border-color: var(--accent); color: var(--accent); }
 
-.empty { color: var(--muted); padding-block: 40px; text-align: center; }
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
 
-/* まとめ */
-.digest { padding-block: 16px 8px; }
-.digest .when { font-size: 12px; color: var(--muted); font-family: var(--font-mono); letter-spacing: .04em; }
-.digest h2 { font-size: 19px; line-height: 1.45; margin: 4px 0 14px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
-.tile {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
-  padding: 10px 12px; text-align: left; cursor: pointer;
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
-.tile b { display: block; font-family: var(--font-mono); font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.tile span { font-size: 12px; color: var(--muted); }
-.tile.k-official b { color: var(--official); }
-.tile.k-alert b { color: var(--alert); }
-.tile.k-release b { color: var(--accent); }
-.section-h { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .08em; margin: 22px 0 4px; }
 
-/* リンク集 */
-section.links h2 { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .08em; margin: 20px 0 8px; }
-.linkgrid { display: grid; gap: 8px; }
-.link {
-  display: flex; align-items: center; gap: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+.nav-btn.icon-step {
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.25rem 0.55rem;
 }
-.link .ic {
-  flex: none; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
-  background: var(--chip); color: var(--accent); font-weight: 700; font-size: 13px;
-}
-.link .tx { min-width: 0; flex: 1; }
-.link .tx b { display: block; font-weight: 500; font-size: 14.5px; }
-.link .tx span { display: block; font-size: 12px; color: var(--muted); }
-.link .arrow { color: var(--muted); }
 
-nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-  background: var(--surface); border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
 }
-nav.tabs .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
-nav.tabs button {
-  border: 0; background: none; padding: 10px 0 12px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: var(--muted);
-}
-nav.tabs button svg { width: 22px; height: 22px; }
-nav.tabs button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .refresh.busy svg { animation: none; } }
+.nav-btn[aria-current="page"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* メイン領域 */
+main {
+  padding-top: 1.35rem;
+}
+
+.edition-head {
+  margin-bottom: 1.25rem;
+}
+
+.edition-date {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+
+.edition-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 1.35rem + 1.4vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem;
+  text-wrap: balance;
+}
+
+.edition-scope {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* 読み上げバー */
+.speech-box {
+  margin: 1.25rem 0 1.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.speech-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-block-size: 3.1rem;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 100ms ease, opacity 140ms ease, background-color 140ms ease;
+}
+
+.speech-btn:hover:not(:disabled) {
+  opacity: 0.93;
+}
+
+.speech-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.speech-btn.is-speaking {
+  background: var(--stop);
+  color: #ffffff;
+}
+
+.speech-btn:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.speech-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.speech-status:empty {
+  display: none;
+}
+
+/* 今日の注目 */
+.picks-box {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: var(--surface-tint);
+  border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--line));
+}
+
+.picks-heading {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 0 0 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.picks-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.picks-list li {
+  font-weight: 700;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* 分野セクション */
+.news-section {
+  margin-bottom: 2.1rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-wrap: balance;
+}
+
+.section-count {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.badge-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-nexia {
+  background: var(--nexia-bg);
+  color: var(--nexia-ink);
+}
+
+.badge-followup {
+  background: var(--followup-bg);
+  color: var(--followup-ink);
+}
+
+.item-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 0.45rem;
+  text-wrap: balance;
+}
+
+.item-summary {
+  margin: 0 0 0.7rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0.45rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.source-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.source-ext {
+  font-size: 0.75em;
+  opacity: 0.78;
+}
+
+.edition-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* バックナンバー一覧 */
+.list-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 1.25rem + 1vw, 1.8rem);
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  text-wrap: balance;
+}
+
+.list-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.archive-card {
+  display: block;
+  padding: 1rem 1.1rem;
+  border-radius: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+
+.archive-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.archive-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.archive-date {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.badge-unread {
+  background: var(--unread-bg);
+  color: var(--unread-ink);
+  flex: none;
+}
+
+.archive-pick {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.archive-card.is-read .archive-pick {
+  color: var(--muted);
+}
+
+/* 空・読み込み・エラー状態 */
+.state-panel {
+  margin: 2.5rem 0;
+  padding: 2rem 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+}
+
+.state-panel p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.state-panel .retry-btn {
+  margin-top: 1rem;
+  min-block-size: var(--target-size);
+  padding: 0.45rem 1.1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  header.topbar,
+  .speech-box,
+  .picks-box,
+  .news-card,
+  .archive-card,
+  .state-panel,
+  .nav-btn,
+  .source-link {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .speech-btn,
+  .badge {
+    border: 1px solid ButtonText;
+  }
+}
 </style>
 </head>
 <body>
+<a class="skip-link visually-hidden" href="#main-content">本文へ移動</a>
 
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <h1>Claude便り</h1>
-      <div class="sub">CLAUDE NEWS DIGEST</div>
-    </div>
-    <button class="refresh" id="refresh" type="button" aria-label="記事を読み込み直す">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-      更新
-    </button>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-link" id="brand-home" href="#">
+      <span class="brand-mark" aria-hidden="true"></span>
+      朝のニュース
+    </a>
+    <nav class="nav-controls" aria-label="日付と一覧の切り替え">
+      <button type="button" class="nav-btn icon-step" id="btn-prev" aria-label="前の日へ" disabled>‹</button>
+      <button type="button" class="nav-btn icon-step" id="btn-next" aria-label="次の日へ" disabled>›</button>
+      <button type="button" class="nav-btn" id="btn-list">一覧</button>
+    </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap" id="view-digest">
-    <div class="digest" id="digest"></div>
-  </div>
-
-  <div class="wrap" id="view-feed" hidden>
-    <div class="status" id="status">読み込み中…</div>
-    <div class="chips" id="chips" role="group" aria-label="種類で絞り込む"></div>
-    <ul class="list" id="list"></ul>
-  </div>
-
-  <div class="wrap" id="view-links" hidden>
-    <section class="links">
-      <h2>公式</h2>
-      <div class="linkgrid">
-        <a class="link" href="https://www.anthropic.com/news" target="_blank" rel="noopener">
-          <span class="ic">N</span><span class="tx"><b>Anthropic News</b><span>公式の発表（英語）</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">
-          <span class="ic">E</span><span class="tx"><b>Engineering ブログ</b><span>開発の裏側や使い方の解説（英語）</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://docs.claude.com/en/release-notes/overview" target="_blank" rel="noopener">
-          <span class="ic">R</span><span class="tx"><b>リリースノート</b><span>Claude アプリと API の変更履歴</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://status.claude.com/" target="_blank" rel="noopener">
-          <span class="ic">!</span><span class="tx"><b>稼働状況</b><span>障害・メンテナンス情報</span></span><span class="arrow">›</span></a>
-      </div>
-
-      <h2>Claude Code</h2>
-      <div class="linkgrid">
-        <a class="link" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
-          <span class="ic">CL</span><span class="tx"><b>CHANGELOG</b><span>版ごとの変更点</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://code.claude.com/docs/ja/overview" target="_blank" rel="noopener">
-          <span class="ic">D</span><span class="tx"><b>ドキュメント</b><span>日本語版</span></span><span class="arrow">›</span></a>
-      </div>
-
-      <h2>コミュニティ</h2>
-      <div class="linkgrid">
-        <a class="link" href="https://www.reddit.com/r/ClaudeAI/top/?t=week" target="_blank" rel="noopener">
-          <span class="ic">r/</span><span class="tx"><b>Reddit r/ClaudeAI</b><span>今週の人気投稿（英語）</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://hn.algolia.com/?q=claude&amp;sort=byDate" target="_blank" rel="noopener">
-          <span class="ic">Y</span><span class="tx"><b>Hacker News</b><span>「Claude」の新しい投稿（英語）</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://x.com/search?q=Claude%20Code&amp;f=live" target="_blank" rel="noopener">
-          <span class="ic">X</span><span class="tx"><b>X で「Claude Code」</b><span>新しい順</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://zenn.dev/topics/claudecode" target="_blank" rel="noopener">
-          <span class="ic">Z</span><span class="tx"><b>Zenn</b><span>Claude Code の記事</span></span><span class="arrow">›</span></a>
-        <a class="link" href="https://qiita.com/tags/claudecode" target="_blank" rel="noopener">
-          <span class="ic">Q</span><span class="tx"><b>Qiita</b><span>Claude Code の記事</span></span><span class="arrow">›</span></a>
-      </div>
-    </section>
+<main id="main-content" class="wrap" tabindex="-1">
+  <div id="app">
+    <div class="state-panel"><p>読み込んでいます…</p></div>
   </div>
 </main>
 
-<nav class="tabs" aria-label="画面の切り替え">
-  <div class="wrap" role="tablist">
-    <button type="button" role="tab" id="tab-digest" aria-controls="view-digest">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
-      まとめ
-    </button>
-    <button type="button" role="tab" id="tab-feed" aria-controls="view-feed">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
-      新着
-    </button>
-    <button type="button" role="tab" id="tab-links" aria-controls="view-links">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
-      リンク集
-    </button>
-  </div>
-</nav>
-
 <script>
-// 情報源。記事は GitHub の自動実行が claude/feeds.json に集めたものを読む
-const SOURCES = {
-  "news":        { name: "Anthropic News", kind: "公式" },
-  "engineering": { name: "Engineering", kind: "公式" },
-  "research":    { name: "Research", kind: "公式" },
-  "claude-code": { name: "Claude Code", kind: "リリース" },
-  "status":      { name: "稼働状況", kind: "障害" },
-  "youtube":     { name: "YouTube", kind: "動画" },
-  "hn":          { name: "Hacker News", kind: "話題" },
-  "reddit":      { name: "r/ClaudeAI", kind: "話題" },
-  "zenn":        { name: "Zenn", kind: "日本語" },
-  "qiita":       { name: "Qiita", kind: "日本語" }
-};
-const KINDS = ["すべて", "公式", "リリース", "障害", "話題", "動画", "日本語"];
-const KIND_CLASS = { "公式": "k-official", "障害": "k-alert", "リリース": "k-release" };
-// 公開ページの作り直しを待たずに読めるよう、GitHub に保存されたファイルを直接読む。だめなら同じ場所のファイル
-const RELAY_URLS = ["https://raw.githubusercontent.com/sunquestin-dot/claude-news/main/feeds.json", "feeds.json"];
-const MAX_SHOWN = 200;
+(() => {
+  "use strict";
 
-const KEY_CACHE = "claude.feedCache.v1";
-const KEY_SEEN = "claude.lastSeenAt.v1";
-const KEY_READ = "claude.readLinks.v1";
-const KEY_TAB = "claude.tab.v1";
-const KEY_KIND = "claude.kind.v1";
+  const KEY_READ_DATES = "morning-news.readDates.v1";
+  const PREFERRED_VOICES = ["Kyoko", "O-ren", "Google 日本語", "Google", "Nanami", "Haruka", "Ayumi", "Ichiro"];
 
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-};
+  const $app = document.getElementById("app");
+  const $btnPrev = document.getElementById("btn-prev");
+  const $btnNext = document.getElementById("btn-next");
+  const $btnList = document.getElementById("btn-list");
+  const $brandHome = document.getElementById("brand-home");
 
-let data = { items: [], digest: null, sources: {} };
-let activeKind = store.get(KEY_KIND, "すべて");
-let seenAt = store.get(KEY_SEEN, 0);
-const read = new Set(store.get(KEY_READ, []));
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
 
-async function fetchRelay() {
-  let lastErr;
-  for (const url of RELAY_URLS) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const d = await res.json();
-      if (d.items?.length) return d;
-    } catch (e) { lastErr = e; }
+  const store = {
+    getReadSet() {
+      try {
+        const raw = localStorage.getItem(KEY_READ_DATES);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    },
+    markRead(date) {
+      if (!date) return;
+      const set = this.getReadSet();
+      if (set.has(date)) return;
+      set.add(date);
+      try {
+        localStorage.setItem(KEY_READ_DATES, JSON.stringify([...set].slice(-400)));
+      } catch {
+        // storage unavailable
+      }
+    }
+  };
+
+  let indexList = []; // 新しい順: [{ date, label, pick }]
+  let currentDate = null;
+  let currentView = "brief"; // "brief" | "list"
+  let briefCache = new Map();
+
+  // ---- Web Speech API 読み上げ管理 ----
+  const speechSupported =
+    typeof window !== "undefined" &&
+    "speechSynthesis" in window &&
+    typeof window.SpeechSynthesisUtterance === "function";
+
+  let speechState = {
+    active: false,
+    sentences: [],
+    index: 0,
+    keepAliveTimer: null,
+    btnEl: null,
+    statusEl: null
+  };
+
+  function pickJapaneseVoice() {
+    if (!speechSupported) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
+    if (!jaVoices.length) return null;
+    for (const pref of PREFERRED_VOICES) {
+      const found = jaVoices.find((v) => v.name && v.name.includes(pref));
+      if (found) return found;
+    }
+    return jaVoices[0];
   }
-  throw lastErr || new Error("読み込めませんでした");
-}
 
-function timeAgo(t) {
-  const m = Math.round((Date.now() - t) / 60000);
-  if (m < 1) return "たった今";
-  if (m < 60) return m + "分前";
-  const h = Math.round(m / 60);
-  if (h < 24) return h + "時間前";
-  const d = new Date(t);
-  const md = (d.getMonth() + 1) + "/" + d.getDate();
-  return d.getFullYear() === new Date().getFullYear() ? md : d.getFullYear() + "/" + md;
-}
-
-function markRead(link, li) {
-  read.add(link); store.set(KEY_READ, [...read].slice(-800));
-  if (li) { li.classList.add("read"); li.querySelector(".new")?.remove(); }
-}
-
-function itemRow(it) {
-  const s = SOURCES[it.src];
-  const li = el("li", "item" + (read.has(it.link) ? " read" : ""));
-  const a = el("a"); a.href = it.link; a.target = "_blank"; a.rel = "noopener";
-  const body = el("div", "body");
-  body.append(el("div", "title", it.title));
-  if (it.desc) body.append(el("div", "sum", it.desc));
-  const meta = el("div", "meta");
-  if (seenAt && it.date > seenAt && !read.has(it.link)) meta.append(el("span", "new", "NEW"));
-  const t = el("time", null, timeAgo(it.date)); t.dateTime = new Date(it.date).toISOString();
-  meta.append(t, el("span", "src " + (KIND_CLASS[s.kind] || ""), s.name));
-  body.append(meta);
-  a.append(body);
-  if (it.img) {
-    const img = el("img", "thumb"); img.src = it.img; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
-    a.append(img);
+  function updateSpeechUi() {
+    const { btnEl, statusEl, active, index, sentences } = speechState;
+    if (!btnEl || !statusEl) return;
+    if (!speechSupported) {
+      btnEl.disabled = true;
+      btnEl.textContent = "▶ 読み上げる";
+      btnEl.classList.remove("is-speaking");
+      btnEl.setAttribute("aria-pressed", "false");
+      statusEl.textContent = "このブラウザでは音声読み上げに対応していません";
+      return;
+    }
+    if (active) {
+      btnEl.textContent = "■ 止める";
+      btnEl.classList.add("is-speaking");
+      btnEl.setAttribute("aria-pressed", "true");
+      statusEl.textContent = `読み上げ中 ${Math.min(index + 1, sentences.length)} / ${sentences.length}`;
+    } else {
+      btnEl.textContent = "▶ 読み上げる";
+      btnEl.classList.remove("is-speaking");
+      btnEl.setAttribute("aria-pressed", "false");
+      statusEl.textContent = "";
+    }
   }
-  a.addEventListener("click", () => markRead(it.link, li));
-  li.append(a);
-  return li;
-}
 
-function renderChips() {
-  if (!KINDS.includes(activeKind)) activeKind = "すべて";
-  $("chips").replaceChildren(...KINDS.map((k) => {
-    const b = el("button", "chip", k); b.type = "button";
-    b.setAttribute("aria-pressed", String(k === activeKind));
-    b.addEventListener("click", () => {
-      activeKind = k; store.set(KEY_KIND, k); renderChips(); renderList(); window.scrollTo(0, 0);
+  function stopSpeech(statusMessage = "") {
+    if (speechState.keepAliveTimer) {
+      clearInterval(speechState.keepAliveTimer);
+      speechState.keepAliveTimer = null;
+    }
+    speechState.active = false;
+    speechState.sentences = [];
+    speechState.index = 0;
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    updateSpeechUi();
+    if (statusMessage && speechState.statusEl) {
+      speechState.statusEl.textContent = statusMessage;
+    }
+  }
+
+  function splitSentences(script) {
+    if (typeof script !== "string") return [];
+    return script
+      .split("。")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => s + "。");
+  }
+
+  function speakCurrentSentence() {
+    if (!speechState.active) return;
+    if (speechState.index >= speechState.sentences.length) {
+      stopSpeech("読み上げが終わりました");
+      return;
+    }
+
+    updateSpeechUi();
+    const text = speechState.sentences[speechState.index];
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = "ja-JP";
+    const voice = pickJapaneseVoice();
+    if (voice) utt.voice = voice;
+
+    utt.onend = () => {
+      if (!speechState.active) return;
+      speechState.index += 1;
+      speakCurrentSentence();
+    };
+
+    utt.onerror = (ev) => {
+      if (!speechState.active) return;
+      if (ev?.error === "interrupted" || ev?.error === "canceled") return;
+      stopSpeech("読み上げを続けられませんでした");
+    };
+
+    window.speechSynthesis.speak(utt);
+  }
+
+  function startSpeech(scriptText) {
+    if (!speechSupported) return;
+    const sentences = splitSentences(scriptText);
+    if (!sentences.length) {
+      if (speechState.statusEl) speechState.statusEl.textContent = "読み上げる原稿がありません";
+      return;
+    }
+
+    stopSpeech();
+    speechState.active = true;
+    speechState.sentences = sentences;
+    speechState.index = 0;
+
+    // 長時間再生で止まるブラウザ対策：5秒ごとに paused なら resume()
+    speechState.keepAliveTimer = setInterval(() => {
+      if (!speechState.active) return;
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      } catch {
+        // ignore
+      }
+    }, 5000);
+
+    speakCurrentSentence();
+  }
+
+  if (speechSupported && typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      pickJapaneseVoice();
     });
-    return b;
-  }));
-}
-
-function renderList() {
-  const shown = data.items
-    .filter((it) => activeKind === "すべて" || SOURCES[it.src].kind === activeKind)
-    .slice(0, MAX_SHOWN);
-  if (!shown.length) {
-    $("list").replaceChildren(el("li", "empty", "表示できる記事がありません。右上の「更新」を押してください。"));
-    return;
   }
-  $("list").replaceChildren(...shown.map(itemRow));
-}
 
-// まとめ：直近1週間の件数と、種類ごとの新しい記事
-function renderDigest() {
-  const week = Date.now() - 7 * 864e5;
-  const recent = data.items.filter((it) => it.date > week);
-  const parts = [];
-  const d = new Date();
-  parts.push(el("div", "when", "直近1週間 · " + (d.getMonth() + 1) + "/" + d.getDate() + " 時点"));
-  parts.push(el("h2", null, recent.length ? "この1週間の Claude（" + recent.length + "件）" : "この1週間の Claude"));
+  window.addEventListener("pagehide", () => stopSpeech());
 
-  const tiles = el("div", "tiles");
-  for (const k of KINDS.slice(1)) {
-    const n = recent.filter((it) => SOURCES[it.src].kind === k).length;
-    if (!n) continue;
-    const b = el("button", "tile " + (KIND_CLASS[k] || "")); b.type = "button";
-    b.append(el("b", null, String(n)), el("span", null, k));
-    b.addEventListener("click", () => { activeKind = k; store.set(KEY_KIND, k); renderChips(); renderList(); showTab("feed"); });
-    tiles.append(b);
+  // ---- データ取得 ----
+  async function fetchJson(path) {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
   }
-  if (tiles.childElementCount) parts.push(tiles);
 
-  const groups = [
-    ["公式の発表", (it) => SOURCES[it.src].kind === "公式", 8],
-    ["Claude Code のリリース", (it) => it.src === "claude-code", 5],
-    ["障害情報", (it) => it.src === "status", 5],
-    ["話題（Hacker News・Reddit）", (it) => SOURCES[it.src].kind === "話題", 6],
-    ["日本語の記事", (it) => SOURCES[it.src].kind === "日本語", 6]
-  ];
-  for (const [label, fn, max] of groups) {
-    const rows = recent.filter(fn).slice(0, max);
-    if (!rows.length) continue;
-    parts.push(el("div", "section-h", label));
-    const ul = el("ul", "list"); ul.append(...rows.map(itemRow));
-    parts.push(ul);
+  async function loadIndex() {
+    const data = await fetchJson("briefs/index.json");
+    if (!Array.isArray(data)) throw new Error("index format");
+    indexList = data.filter((it) => it && typeof it.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(it.date));
+    indexList.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   }
-  if (!recent.length) parts.push(el("div", "empty", "この1週間の記事はまだありません。"));
-  $("digest").replaceChildren(...parts);
-}
 
-function setStatus(text, failedNames) {
-  const s = $("status");
-  s.replaceChildren(el("span", null, text));
-  if (failedNames.length) s.append(el("span", "err", "読み込めなかった：" + failedNames.join("、")));
-}
-
-function apply(d) {
-  data = { ...d, items: (d.items || []).filter((it) => SOURCES[it.src]) };
-  renderChips(); renderList(); renderDigest();
-}
-
-async function load() {
-  const btn = $("refresh");
-  btn.classList.add("busy"); btn.disabled = true;
-  try {
-    const d = await fetchRelay();
-    const prevSeen = store.get(KEY_SEEN, 0);
-    seenAt = prevSeen;
-    apply(d);
-    store.set(KEY_CACHE, { at: Date.now(), data: d });
-    const now = Date.now();
-    store.set(KEY_SEEN, Math.max(prevSeen, ...data.items.map((it) => Math.min(it.date, now))));
-    const newCount = prevSeen ? data.items.filter((it) => it.date > prevSeen).length : 0;
-    const failed = Object.entries(d.sources || {}).filter(([id, s]) => !s.ok && SOURCES[id]).map(([id]) => SOURCES[id].name);
-    setStatus("収集 " + timeAgo(d.updatedAt) + (newCount ? " · 新着" + newCount + "件" : ""), failed);
-  } catch {
-    setStatus("読み込めませんでした。前回の内容を表示しています", []);
+  async function loadBrief(date) {
+    if (briefCache.has(date)) return briefCache.get(date);
+    const data = await fetchJson(`briefs/${date}.json`);
+    briefCache.set(date, data);
+    return data;
   }
-  btn.classList.remove("busy"); btn.disabled = false;
-}
 
-const TABS = ["digest", "feed", "links"];
-function showTab(name) {
-  if (!TABS.includes(name)) name = "digest";
-  for (const t of TABS) {
-    $("view-" + t).hidden = t !== name;
-    $("tab-" + t).setAttribute("aria-selected", String(t === name));
+  // ---- ナビゲーション更新 ----
+  function updateNavControls() {
+    if (currentView === "list" || !indexList.length || !currentDate) {
+      $btnPrev.disabled = true;
+      $btnNext.disabled = true;
+    } else {
+      const idx = indexList.findIndex((it) => it.date === currentDate);
+      // indexList は新しい順（0が最新）。前の日 = 1つ古い(idx + 1)、次の日 = 1つ新しい(idx - 1)
+      $btnPrev.disabled = idx === -1 || idx >= indexList.length - 1;
+      $btnNext.disabled = idx <= 0;
+    }
+    if (currentView === "list") {
+      $btnList.setAttribute("aria-current", "page");
+    } else {
+      $btnList.removeAttribute("aria-current");
+    }
   }
-  $("refresh").hidden = name === "links";
-  store.set(KEY_TAB, name);
-  window.scrollTo(0, 0);
-}
 
-$("refresh").addEventListener("click", load);
-for (const t of TABS) $("tab-" + t).addEventListener("click", () => showTab(t));
-document.addEventListener("visibilitychange", () => {
-  const c = store.get(KEY_CACHE, null);
-  if (document.visibilityState === "visible" && (!c || Date.now() - c.at > 10 * 60000)) load();
-});
+  function renderState(message, { showRetry = false } = {}) {
+    const panel = el("div", "state-panel");
+    panel.append(el("p", null, message));
+    if (showRetry) {
+      const btn = el("button", "retry-btn", "もう一度読み込む");
+      btn.type = "button";
+      btn.addEventListener("click", () => initApp());
+      panel.append(btn);
+    }
+    $app.replaceChildren(panel);
+  }
 
-const cached = store.get(KEY_CACHE, null);
-if (cached?.data?.items?.length) { apply(cached.data); setStatus("前回の内容", []); }
-else { renderChips(); renderDigest(); }
-showTab(store.get(KEY_TAB, "digest"));
-load();
+  // ---- 一覧画面 ----
+  function renderListView() {
+    stopSpeech();
+    currentView = "list";
+    document.title = "一覧 | 朝のニュース";
+    updateNavControls();
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
+    if (!indexList.length) {
+      renderState("まだニュースがありません（毎朝 6:20〜7:00 ごろに届きます）");
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    frag.append(el("h1", "list-heading", "バックナンバー"));
+    frag.append(el("p", "list-sub", `全 ${indexList.length} 日分（新しい順）`));
+
+    const readSet = store.getReadSet();
+    const ul = el("ul", "archive-list");
+    ul.setAttribute("role", "list");
+
+    for (const item of indexList) {
+      const li = el("li");
+      const isRead = readSet.has(item.date);
+      const a = el("a", "archive-card" + (isRead ? " is-read" : ""));
+      a.href = `#${item.date}`;
+
+      const head = el("div", "archive-card-head");
+      head.append(el("span", "archive-date", item.label || item.date));
+      if (!isRead) {
+        head.append(el("span", "badge badge-unread", "未読"));
+      }
+      a.append(head);
+
+      if (item.pick) {
+        a.append(el("p", "archive-pick", item.pick));
+      }
+
+      li.append(a);
+      ul.append(li);
+    }
+
+    frag.append(ul);
+    $app.replaceChildren(frag);
+    window.scrollTo(0, 0);
+  }
+
+  // ---- 1日分の表示 ----
+  function renderBriefView(brief) {
+    stopSpeech();
+    currentView = "brief";
+    currentDate = brief.date;
+    store.markRead(brief.date);
+    document.title = `${brief.label || brief.date} | 朝のニュース`;
+    updateNavControls();
+
+    const frag = document.createDocumentFragment();
+
+    // 見出し部
+    const head = el("header", "edition-head");
+    head.append(el("p", "edition-date", brief.label || brief.date));
+    head.append(el("h1", "edition-title", "朝のニュース"));
+    if (brief.scope) {
+      head.append(el("p", "edition-scope", brief.scope));
+    }
+    frag.append(head);
+
+    // 読み上げボックス
+    const speechBox = el("div", "speech-box");
+    const speechBtn = el("button", "speech-btn", "▶ 読み上げる");
+    speechBtn.type = "button";
+    speechBtn.setAttribute("aria-pressed", "false");
+    const speechStatus = el("p", "speech-status", "");
+    speechStatus.setAttribute("aria-live", "polite");
+
+    speechState.btnEl = speechBtn;
+    speechState.statusEl = speechStatus;
+    updateSpeechUi();
+
+    if (speechSupported) {
+      speechBtn.addEventListener("click", () => {
+        if (speechState.active) {
+          stopSpeech("読み上げを止めました");
+        } else {
+          startSpeech(brief.script || "");
+        }
+      });
+    }
+
+    speechBox.append(speechBtn, speechStatus);
+    frag.append(speechBox);
+
+    // 今日の注目
+    if (Array.isArray(brief.picks) && brief.picks.length) {
+      const picksBox = el("section", "picks-box");
+      picksBox.append(el("h2", "picks-heading", "今日の注目"));
+      const ul = el("ul", "picks-list");
+      for (const p of brief.picks) {
+        ul.append(el("li", null, p));
+      }
+      picksBox.append(ul);
+      frag.append(picksBox);
+    }
+
+    // 分野ごとのセクション
+    for (const sec of Array.isArray(brief.sections) ? brief.sections : []) {
+      if (!sec?.items?.length) continue;
+      const sectionEl = el("section", "news-section");
+      const h2 = el("h2", "section-heading");
+      h2.append(document.createTextNode(sec.name));
+      h2.append(el("span", "section-count", `${sec.items.length}件`));
+      sectionEl.append(h2);
+
+      const ul = el("ul", "item-list");
+      ul.setAttribute("role", "list");
+
+      for (const item of sec.items) {
+        const li = el("li", "news-card");
+
+        if (item.followup || item.tag) {
+          const badges = el("div", "badges");
+          if (item.followup) {
+            badges.append(el("span", "badge badge-followup", "続報"));
+          }
+          if (item.tag) {
+            const cls = item.tag === "NTTネクシア" ? "badge badge-nexia" : "badge badge-tag";
+            badges.append(el("span", cls, item.tag));
+          }
+          li.append(badges);
+        }
+
+        li.append(el("h3", "item-title", item.title || ""));
+        if (item.summary) {
+          li.append(el("p", "item-summary", item.summary));
+        }
+
+        if (Array.isArray(item.sources) && item.sources.length) {
+          const srcWrap = el("div", "sources");
+          for (const src of item.sources) {
+            if (!src?.url || !src.url.startsWith("https://")) continue;
+            const a = el("a", "source-link");
+            a.href = src.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.append(document.createTextNode(src.label || "出典"));
+            const arrow = el("span", "source-ext", "↗");
+            arrow.setAttribute("aria-hidden", "true");
+            a.append(arrow);
+            srcWrap.append(a);
+          }
+          if (srcWrap.childElementCount) li.append(srcWrap);
+        }
+
+        ul.append(li);
+      }
+
+      sectionEl.append(ul);
+      frag.append(sectionEl);
+    }
+
+    // フッター
+    if (brief.footer) {
+      const footer = el("footer", "edition-footer", brief.footer);
+      frag.append(footer);
+    }
+
+    $app.replaceChildren(frag);
+    window.scrollTo(0, 0);
+  }
+
+  // ---- ルーティング ----
+  async function handleRoute() {
+    stopSpeech();
+    const hash = location.hash.replace(/^#/, "").trim();
+
+    if (hash === "list") {
+      renderListView();
+      return;
+    }
+
+    if (!indexList.length) {
+      currentView = "brief";
+      currentDate = null;
+      document.title = "朝のニュース";
+      updateNavControls();
+      renderState("まだニュースがありません（毎朝 6:20〜7:00 ごろに届きます）");
+      return;
+    }
+
+    const targetDate =
+      /^\d{4}-\d{2}-\d{2}$/.test(hash) && indexList.some((it) => it.date === hash)
+        ? hash
+        : indexList[0].date;
+
+    currentView = "brief";
+    currentDate = targetDate;
+    updateNavControls();
+    renderState("読み込んでいます…");
+    try {
+      const brief = await loadBrief(targetDate);
+      renderBriefView(brief);
+    } catch {
+      renderState("読み込めませんでした", { showRetry: true });
+    }
+  }
+
+  $btnPrev.addEventListener("click", () => {
+    const idx = indexList.findIndex((it) => it.date === currentDate);
+    if (idx !== -1 && idx + 1 < indexList.length) {
+      location.hash = `#${indexList[idx + 1].date}`;
+    }
+  });
+
+  $btnNext.addEventListener("click", () => {
+    const idx = indexList.findIndex((it) => it.date === currentDate);
+    if (idx > 0) {
+      location.hash = `#${indexList[idx - 1].date}`;
+    }
+  });
+
+  $btnList.addEventListener("click", () => {
+    if (currentView === "list" && indexList.length) {
+      location.hash = `#${currentDate || indexList[0].date}`;
+    } else {
+      location.hash = "#list";
+    }
+  });
+
+  $brandHome.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (indexList.length) {
+      location.hash = `#${indexList[0].date}`;
+    } else {
+      location.hash = "";
+      handleRoute();
+    }
+  });
+
+  window.addEventListener("hashchange", handleRoute);
+
+  async function initApp() {
+    renderState("読み込んでいます…");
+    try {
+      await loadIndex();
+      await handleRoute();
+    } catch {
+      updateNavControls();
+      renderState("読み込めませんでした", { showRetry: true });
+    }
+  }
+
+  initApp();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
 </script>
 </body>
 </html>
