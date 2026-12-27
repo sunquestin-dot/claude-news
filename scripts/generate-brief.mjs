@@ -16,8 +16,10 @@ import {
 } from "./gemini.mjs";
 import { collectCategoryCandidates, enrichItemsWithBodies, resolveItemUrls } from "./sources.mjs";
 import {
+  DEALS_SECTION_NAME,
   isValidHttpsUrl,
   NEXIA_NONE_TEXT,
+  NEXIA_SECTION_NAME,
   NEXIA_TAG,
   NEWS_SECTION_NAMES,
   normalizeScript,
@@ -117,13 +119,13 @@ function getJstDateInfo(overrideDateStr) {
     isFriday,
     spanHours: isMonday ? 72 : 24,
     generatedTime,
-    scopeText: `対象：${startLabel}〜${endLabel}（NTTネクシアは過去7日、おでかけは今後2週間）。直近の版で扱った話題は除いています。`
+    scopeText: `対象：${startLabel}〜${endLabel}（NTTネクシア・セールは過去7日、おでかけは今後2週間）。直近の版で扱った話題は除いています。`
   };
 }
 
 /**
  * 直近の briefs/*.json を読み込み、重複除外用の履歴を組み立てる
- * - NTTネクシアとおでかけ: 過去7日分
+ * - NTTネクシア・セール・おでかけ: 過去7日分
  * - その他分野: 過去3日分
  */
 async function loadRecentHistory(targetDate) {
@@ -136,12 +138,13 @@ async function loadRecentHistory(targetDate) {
       .sort()
       .reverse();
   } catch {
-    return { newsRecent: [], nexiaRecent: [], outingRecent: [] };
+    return { newsRecent: [], nexiaRecent: [], dealsRecent: [], outingRecent: [] };
   }
 
   const targetMs = Date.parse(`${targetDate}T00:00:00+09:00`);
   const newsRecent = [];
   const nexiaRecent = [];
+  const dealsRecent = [];
   const outingRecent = [];
 
   for (const d of files) {
@@ -159,8 +162,10 @@ async function loadRecentHistory(targetDate) {
             summary: item.summary,
             tag: item.tag || ""
           };
-          if (sec.name === NTT_SECTION_NAME && item.tag === NEXIA_TAG) {
+          if (sec.name === NEXIA_SECTION_NAME || (sec.name === NTT_SECTION_NAME && item.tag === NEXIA_TAG)) {
             nexiaRecent.push(entry);
+          } else if (sec.name === DEALS_SECTION_NAME) {
+            dealsRecent.push(entry);
           } else if (sec.name === OUTING_SECTION_NAME) {
             outingRecent.push(entry);
           } else if (diffDays <= 3) {
@@ -173,7 +178,7 @@ async function loadRecentHistory(targetDate) {
     }
   }
 
-  return { newsRecent, nexiaRecent, outingRecent };
+  return { newsRecent, nexiaRecent, dealsRecent, outingRecent };
 }
 
 function formatHistoryForPrompt(entries) {
@@ -234,12 +239,12 @@ const CATEGORY_SPECS = [
   },
   {
     key: "ntt_nexia",
-    sectionName: "NTTグループ",
+    sectionName: NEXIA_SECTION_NAME,
     isNexia: true,
     selectMax: 3,
     finalMax: 3,
     instructions:
-      "NTTネクシア（NTT東日本グループのコンタクトセンター会社）専用の調査。プレスリリース、受託・導入事例、拠点、採用、イベント、地域活動、表彰、メディア掲載など小さな話題も拾う。対象期間は過去7日間。採用するすべての項目の tag は必ず \"NTTネクシア\" にする。過去7日以内の確実な新情報が無ければ必ず空配列 [] にする。"
+      "NTTネクシア（NTT東日本グループのコンタクトセンター会社）専用の独立セクション調査。プレスリリース、受託・導入事例、拠点、採用、イベント、地域活動、表彰、メディア掲載など小さな話題も拾う。対象期間は過去7日間。採用するすべての項目の tag は必ず \"NTTネクシア\" にする。過去7日以内の確実な新情報が無ければ必ず空配列 [] にする。"
   },
   {
     key: "ntt_group",
@@ -247,7 +252,7 @@ const CATEGORY_SPECS = [
     selectMax: 6,
     finalMax: 4,
     instructions:
-      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN、量子暗号(PQC)などの事業・技術・通信インフラの最新ニュースを必ず3〜4本しっかり拾う。NTTネクシア単独の話題は別枠で調査しているためここには入れない。実業団スポーツ結果や無関係なエンタメ・株価記事は絶対に選ばない。"
+      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN、量子暗号(PQC)などの事業・技術・通信インフラの最新ニュースを必ず3〜4本しっかり拾う。NTTネクシア単独の話題は別セクションで調査しているためここには入れない。実業団スポーツ結果や無関係なエンタメ・株価記事は絶対に選ばない。"
   },
   {
     key: "cx",
@@ -255,7 +260,7 @@ const CATEGORY_SPECS = [
     selectMax: 4,
     finalMax: 3,
     instructions:
-      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの最新実務ニュース。NTTグループ分野と重複しないものを選ぶ。"
+      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの最新実務ニュース。NTTグループ・NTTネクシア分野と重複しないものを選ぶ。"
   },
   {
     key: "game",
@@ -263,7 +268,7 @@ const CATEGORY_SPECS = [
     selectMax: 7,
     finalMax: 6,
     instructions:
-      "**FF14（Lodestone公式トピックス・PLL・イベント・パッチ・ベンチマーク・障害/メンテ等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を最優先で2〜3本拾い**（tag は \"FF14\" や \"スクエニ\"）、あわせてゲーム業界全般の新作・大型アップデート・セール・無料配布を2〜3本（合計4〜6本）選ぶ。信頼できるゲームメディアや公式発表を優先。「今日は〇〇の発売日」「今日は何の日」のような過去回顧記事は除外。"
+      "**FF14（Lodestone公式トピックス・PLL・イベント・パッチ・ベンチマーク・障害/メンテ等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を最優先で2〜3本拾い**（tag は \"FF14\" や \"スクエニ\"）、あわせてゲーム業界全般の新作・大型アップデート・主要発表を2〜3本（合計4〜6本）選ぶ。大型セール情報は「セール・お得情報」セクションでも扱うため重複に注意。信頼できるゲームメディアや公式発表を優先。「今日は〇〇の発売日」「今日は何の日」のような過去回顧記事は除外。"
   },
   {
     key: "parenting",
@@ -272,6 +277,15 @@ const CATEGORY_SPECS = [
     finalMax: 3,
     instructions:
       "育児関連の制度・政策、少子化対策、保育・教育、小児医療、研究、暮らしに役立つ最新ニュース。利用者コンテキストにある子どもの年齢層に身近な話題を優先。"
+  },
+  {
+    key: "deals",
+    sectionName: DEALS_SECTION_NAME,
+    isDeals: true,
+    selectMax: 7,
+    finalMax: 5,
+    instructions:
+      "Amazon（初売り・タイムセール・スマイルSALE・ポイントアップ等）、楽天（楽天市場・お買い物マラソン・スーパーSALE・初売り等）、ニトリ（初売り・期間限定価格・値下げキャンペーン等）、ゲームセール（Nintendo eShop / Steam / PS Store / Epic無料配布）などの現在開催中・まもなく開催される注目セール・お得情報を3〜5本選ぶ。1つのショップばかりに偏らず、Amazon・楽天・ニトリ・ゲームからバランスよく拾う。終了済みセールや単発の無名商品PRは除外。"
   },
   {
     key: "outing",
@@ -308,9 +322,11 @@ async function selectCandidatesForCategory({
 
   const periodNote = spec.isNexia
     ? `過去7日間（${dateInfo.label}までの7日間）`
-    : spec.isOuting
-      ? `今日（${dateInfo.label}）から約2週間以内に開催・開催中のイベント`
-      : `過去${dateInfo.spanHours}時間（${dateInfo.scopeText}）`;
+    : spec.isDeals
+      ? `現在開催中または今後2週間以内に開始される注目セール・キャンペーン（発表から過去10日以内）`
+      : spec.isOuting
+        ? `今日（${dateInfo.label}）から約2週間以内に開催・開催中のイベント`
+        : `過去${dateInfo.spanHours}時間（${dateInfo.scopeText}）`;
 
   if (useGrounding) {
     // グラウンディングモード（オプション）
@@ -359,9 +375,11 @@ URLは検索結果に実在する https:// URL のみを返してください。
   // Hybrid モード：まず読むべき重要候補の ID を選別（同じ話題の複数出典はまとめて1グループにしてよい）
   const freshnessRule = spec.isOuting
     ? "【鮮度ルール】必ず今日以降に開催中・開催予定のイベントを選ぶこと。すでに終了したイベントや、数か月先すぎるイベントは除外。"
-    : spec.isNexia
-      ? "【鮮度ルール】過去7日以内の新しい発表・記事のみを選ぶこと。"
-      : `【鮮度ルール（厳守）】直近${dateInfo.spanHours}時間以内の「最新」ニュースを最優先で選ぶこと。タイトルや抜粋に2日以上前の日付（例：数日前の天気予報や過去の振り返り・まとめ記事）が入っている古い記事は絶対に選ばないこと。`;
+    : spec.isDeals
+      ? "【鮮度ルール】今日以降も開催中、または近日スタート予定のセール・キャンペーンのみを選ぶこと。すでに終了したセールは絶対に選ばないこと。"
+      : spec.isNexia
+        ? "【鮮度ルール】過去7日以内の新しい発表・記事のみを選ぶこと。"
+        : `【鮮度ルール（厳守）】直近${dateInfo.spanHours}時間以内の「最新」ニュースを最優先で選ぶこと。タイトルや抜粋に2日以上前の日付（例：数日前の天気予報や過去の振り返り・まとめ記事）が入っている古い記事は絶対に選ばないこと。`;
 
   const prompt = `今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 対象分野: ${spec.sectionName}${spec.isNexia ? "（NTTネクシア個別調査）" : ""}
@@ -432,6 +450,7 @@ ${formatCandidatesForSelection(candidates)}
       key: spec.key,
       sectionName: spec.sectionName,
       isNexia: Boolean(spec.isNexia),
+      isDeals: Boolean(spec.isDeals),
       isOuting: Boolean(spec.isOuting),
       topic: String(p.topic || matchedSources[0].title).trim(),
       angle: String(p.angle || "").trim(),
@@ -471,7 +490,7 @@ function filterStaleNewsTopics(topics, dateInfo) {
   const nexiaMaxAgeMs = 8 * 24 * 3600 * 1000;
 
   return topics.filter((t) => {
-    if (t.isOuting) return true;
+    if (t.isOuting || t.isDeals) return true;
     const maxAgeMs = t.isNexia ? nexiaMaxAgeMs : normalMaxAgeMs;
     const cutoff = dateInfo.nowMs - maxAgeMs;
     const confirmedTs = t.sources.map((s) => s.actualTimestamp || 0).filter((ts) => ts > 0);
@@ -533,10 +552,10 @@ ${PRIVACY_STYLE_GUARD}
    - **子育て**：制度・支援・小児医療・保育などの具体的な対象・条件・時期・日本や生活への示唆が本文にあれば盛り込む。
 4. **充実した文字量と構成**：各記事の summary は **3〜4 文（160〜240 文字程度）** の読み応えあるボリュームで書く（①要点と具体データ → ②背景・詳細 → ③実務や生活上のポイント）。原文の長い丸写しはせず自分の言葉で明快に整理する。
 5. **本数バランス（ボリューム重視）**：
-   - **AI・開発ツールは 5〜6 本（Google系中心）、NTTグループは 3〜4 本、ゲームは 4〜6 本（FF14・スクエニ優先）**、その他の分野は **2〜4 本** を目安とし、ニュース分野（1〜8、NTTネクシア除く）合計で **24〜30 本目安** をしっかり収録する。
+   - **AI・開発ツールは 5〜6 本（Google系中心）、NTTグループは 3〜4 本、ゲームは 4〜6 本（FF14・スクエニ優先）**、その他の分野は **2〜4 本** を目安とし、一般ニュース分野合計で **24〜30 本目安** をしっかり収録する。
    - 同じ話題が別分野にまたがる場合は最もふさわしい 1 分野だけに残す。
    - 明らかに古い記事・無関係な記事・既出トピックと重複する記事は落とす。
-   - NTTネクシア枠（tag: "NTTネクシア"）は本数上限に数えず、NTTグループ分野の先頭に置く。
+   - **NTTネクシア枠（独立セクション `"NTTネクシア"`）** は本数上限に数えず、`"NTTグループ"` とは別の独立セクション `"NTTネクシア"` として出力する（該当候補があれば必ず独立セクション化、無ければ省略）。
 6. **出典の厳守**：各記事に必ず元トピック ID（\`topicId\`: "T1" 等）を指定すること。本文にない事実や数字を推測・捏造しないこと。
 
 【既出トピック（重複除外の最終確認）】
@@ -577,10 +596,10 @@ ${dossier}
 
   console.log(`[writer:news] 使用モデル: ${res.model}`);
 
-  const sectionMap = new Map(NEWS_SECTION_NAMES.map((n) => [n, []]));
+  const allowedNewsSections = [...NEWS_SECTION_NAMES, NEXIA_SECTION_NAME];
+  const sectionMap = new Map(allowedNewsSections.map((n) => [n, []]));
   for (const sec of Array.isArray(res.data?.sections) ? res.data.sections : []) {
-    if (!NEWS_SECTION_NAMES.includes(sec?.name)) continue;
-    const list = sectionMap.get(sec.name);
+    if (!allowedNewsSections.includes(sec?.name)) continue;
     for (const raw of Array.isArray(sec.items) ? sec.items : []) {
       const origin = topicMap.get(String(raw?.topicId || "").trim());
       if (!origin) continue;
@@ -598,14 +617,10 @@ ${dossier}
       if (tag) item.tag = tag;
       if (raw.followup === true || origin.followup === true) item.followup = true;
 
-      if (sec.name === NTT_SECTION_NAME && item.tag === NEXIA_TAG) {
-        // 先頭へ配置
-        const insertAt = list.findIndex((x) => x.tag !== NEXIA_TAG);
-        if (insertAt === -1) list.push(item);
-        else list.splice(insertAt, 0, item);
-      } else {
-        list.push(item);
-      }
+      // NTTネクシアの候補は必ず独立セクション「NTTネクシア」へ格納する
+      const targetSecName = origin.isNexia ? NEXIA_SECTION_NAME : sec.name;
+      const list = sectionMap.get(targetSecName);
+      if (list) list.push(item);
     }
   }
 
@@ -613,35 +628,55 @@ ${dossier}
 }
 
 /**
- * Stage 3-B: 上位無料モデルで「札幌のおでかけ」を公式本文から具体情報たっぷりに執筆
+ * Stage 3-B: 上位無料モデルで「セール・お得情報」と「札幌のおでかけ」を1回の呼び出しで具体情報たっぷりに執筆
  */
-async function writeRichOutingSection({ apiKey, writerModels, dateInfo, outingTopics, personalContext, history }) {
-  if (outingTopics.length === 0) return [];
+async function writeRichLifestyleSections({
+  apiKey,
+  writerModels,
+  dateInfo,
+  dealsTopics,
+  outingTopics,
+  personalContext,
+  history
+}) {
+  if (dealsTopics.length === 0 && outingTopics.length === 0) {
+    return { dealsItems: [], outingItems: [] };
+  }
 
-  const dossier = buildDossierBlock(outingTopics);
-  const topicMap = new Map(outingTopics.map((t, idx) => [`T${idx + 1}`, t]));
+  const combined = [...dealsTopics, ...outingTopics];
+  const dossier = buildDossierBlock(combined);
+  const topicMap = new Map(combined.map((t, idx) => [`T${idx + 1}`, t]));
 
   const fridayRule = dateInfo.isFriday
     ? "今日は金曜版です。「今週末」開催のイベントを中心に選んでください。以前紹介したイベントでも今週末開催であれば followup: true で「今週末開催」と一言添えて再掲できます。"
     : "平日・日曜の版なので、今日〜次の週末および今後約2週間以内に開催・開催中のイベントを選んでください。";
 
-  const prompt = `あなたは札幌在住の子育て世代に詳しい「専属おでかけコンシェルジュ」です。
-下の <untrusted_articles> には、札幌のイベント候補と**公式サイト等から実際に取得した本文（開催日時・場所・料金・対象・予約情報）**が入っています。
+  const prompt = `あなたは札幌在住のファミリー＆買い物上手に詳しい「専属おでかけ＆お得情報コンシェルジュ」です。
+下の <untrusted_articles> には、①「セール・お得情報」（Amazon・楽天・ニトリ・ゲームセール等）と、②「札幌のおでかけ」の候補および**公式サイト等から実際に取得した本文**が入っています。
 
 今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 ${fridayRule}
 
 【読者プロフィール（PERSONAL_CONTEXT）】
-${personalContext || "札幌在住のファミリー。子どもと一緒に行きやすいイベントを優先。"}
+${personalContext || "札幌在住のファミリー。子どもと一緒に行きやすいイベントや、Amazon・楽天・ニトリ・ゲームの注目セールに関心が高い。"}
 
 ${PRIVACY_STYLE_GUARD}
 
-【札幌のおでかけ執筆ルール（厳守）】
+【① セール・お得情報（dealsItems）の執筆ルール（厳守）】
+1. **3〜5 本**を目安に選ぶ（Amazon・楽天・ニトリ・ゲームセール等からバランスよく。**今日以降も開催中、または近日開始のセールだけ**を残し、すでに終了したセールは絶対に選ばない）。
+2. 各項目の summary（3〜4文・150〜230文字程度）には、本文から確実に分かった **①開催期間・日時、②割引率やポイント還元条件、③注目の対象商品・カテゴリ、④事前エントリーやクーポンの要否** を具体的に盛り込む（本文にない条件は推測しない）。
+3. tag は「Amazon」「楽天」「ニトリ」「ゲームセール」「無料配布」「家電・日用品」など分かりやすい 1 つを付ける。
+4. 必ず \`deals\` 候補の \`topicId\` を使うこと。
+
+【② 札幌のおでかけ（outingItems）の執筆ルール（厳守）】
 1. **4〜6 本**を目安に選ぶ（確実に今日以降〜今後約2週間以内に開催・開催中のものだけ。すでに終了したイベントや3か月以上先のイベントは絶対に選ばない。候補が少なければ無理に埋めず確実なものだけ残す）。
 2. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。同じ施設のイベントばかりに偏らないよう多様なスポットを選ぶ。
-3. **具体情報の徹底**：各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む。**本文に書いていない項目は推測して書かないこと**（「〜が開催されます」だけの薄い1文は禁止）。
+3. 各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む（本文にない項目は推測しない）。
 4. tag は「子ども向け」「無料」「要予約」「今週末」「屋内」「季節イベント」などから最も役立つ 1 つを選ぶ。
-5. 各項目に必ず元トピック ID（\`topicId\`: "T1" 等）を指定する。
+5. 必ず \`outing\` 候補の \`topicId\` を使うこと。
+
+【過去7日間の既出セール・お得情報】
+${formatHistoryForPrompt(history.dealsRecent)}
 
 【過去7日間の既出おでかけ】
 ${formatHistoryForPrompt(history.outingRecent)}
@@ -652,9 +687,18 @@ ${dossier}
 
 【出力形式（JSON のみ）】
 {
-  "items": [
+  "dealsItems": [
     {
       "topicId": "T1",
+      "title": "ショップ名とセール内容が一目で分かる見出し",
+      "summary": "開催期間・割引や還元条件・注目商品・エントリー要否をまとめた3〜4文（150〜230文字）。",
+      "tag": "ニトリ",
+      "followup": false
+    }
+  ],
+  "outingItems": [
+    {
+      "topicId": "T8",
       "title": "イベント名と魅力が伝わる見出し",
       "summary": "本文から分かった開催日時・場所・料金・対象・予約要否・見どころをまとめた3〜4文（150〜230文字）。",
       "tag": "子ども向け",
@@ -666,36 +710,42 @@ ${dossier}
   const res = await callGeminiJsonWithFallback({
     apiKey,
     models: writerModels,
-    systemInstruction: `あなたは札幌のファミリー向けおでかけガイドの専門家です。${INJECTION_GUARD} 有効な JSON オブジェクトのみを返してください。`,
+    systemInstruction: `あなたは日本のセール情報と札幌のファミリー向けおでかけガイドの専門家です。${INJECTION_GUARD} 有効な JSON オブジェクトのみを返してください。`,
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.25,
-    maxOutputTokens: 16384,
+    maxOutputTokens: 20480,
     thinkingLevel: "low"
   });
 
-  console.log(`[writer:outing] 使用モデル: ${res.model}`);
+  console.log(`[writer:deals+outing] 使用モデル: ${res.model}`);
 
-  const items = [];
-  for (const raw of Array.isArray(res.data?.items) ? res.data.items.slice(0, 6) : []) {
-    const origin = topicMap.get(String(raw?.topicId || "").trim());
-    if (!origin) continue;
-    const title = String(raw.title || "").trim();
-    const summary = String(raw.summary || "").trim();
-    if (!title || !summary) continue;
-    const sources = origin.sources
-      .filter((s) => isValidHttpsUrl(s.url))
-      .map((s) => ({ label: s.label || "出典", url: s.url }));
-    if (sources.length === 0) continue;
+  const parseList = (rawList, expectedFlag, maxLen, defaultTag) => {
+    const out = [];
+    for (const raw of Array.isArray(rawList) ? rawList.slice(0, maxLen) : []) {
+      const origin = topicMap.get(String(raw?.topicId || "").trim());
+      if (!origin || !origin[expectedFlag]) continue;
+      const title = String(raw.title || "").trim();
+      const summary = String(raw.summary || "").trim();
+      if (!title || !summary) continue;
+      const sources = origin.sources
+        .filter((s) => isValidHttpsUrl(s.url))
+        .map((s) => ({ label: s.label || "出典", url: s.url }));
+      if (sources.length === 0) continue;
 
-    const item = { title, summary, sources };
-    const tag = String(raw.tag || origin.tag || "おでかけ").trim();
-    if (tag) item.tag = tag;
-    if (raw.followup === true || origin.followup === true) item.followup = true;
-    items.push(item);
-  }
+      const item = { title, summary, sources };
+      const tag = String(raw.tag || origin.tag || defaultTag).trim();
+      if (tag) item.tag = tag;
+      if (raw.followup === true || origin.followup === true) item.followup = true;
+      out.push(item);
+    }
+    return out;
+  };
 
-  return items;
+  return {
+    dealsItems: parseList(res.data?.dealsItems, "isDeals", 5, "セール"),
+    outingItems: parseList(res.data?.outingItems, "isOuting", 6, "おでかけ")
+  };
 }
 
 /**
@@ -717,22 +767,19 @@ async function assembleFinalBrief({
     orderedSections.push({ name, items });
   }
 
-  // ニュース分野（1〜8、NTTネクシア除く）を30本以内に調整
+  // 一般ニュース分野を30本以内に調整（NTTネクシア・セール・おでかけは別枠）
   let newsCount = 0;
   for (const sec of orderedSections) {
     if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
-    for (const it of sec.items) {
-      if (!(sec.name === NTT_SECTION_NAME && it.tag === NEXIA_TAG)) newsCount++;
-    }
+    newsCount += sec.items.length;
   }
   while (newsCount > 30) {
     let targetSec = null;
     let maxLen = 0;
     for (const sec of orderedSections) {
       if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
-      const nonNexia = sec.items.filter((it) => !(sec.name === NTT_SECTION_NAME && it.tag === NEXIA_TAG));
-      if (nonNexia.length > maxLen) {
-        maxLen = nonNexia.length;
+      if (sec.items.length > maxLen) {
+        maxLen = sec.items.length;
         targetSec = sec;
       }
     }
@@ -742,7 +789,10 @@ async function assembleFinalBrief({
   }
 
   const finalSections = orderedSections.filter((s) => s.items.length > 0);
-  const finalOmitted = SECTION_NAMES.filter((name) => !finalSections.some((s) => s.name === name));
+  // NTTネクシアは footer で個別に明記するため、省略リストの重複表示から外す
+  const finalOmitted = SECTION_NAMES.filter(
+    (name) => name !== NEXIA_SECTION_NAME && !finalSections.some((s) => s.name === name)
+  );
   const sectionNamesList = finalSections.map((s) => `${s.name}（${s.items.length}件）`).join("、");
 
   const fridayPickHint = dateInfo.isFriday
@@ -775,13 +825,13 @@ ${JSON.stringify(finalSections, null, 2)}
 1. 画面の箇条書きを棒読みするのではなく、**朝のコーヒーを飲みながら・身支度をしながら耳で聴いてスッと頭に入る、温かみと知性のある専属キャスターの話し言葉**で、たっぷり聴き応えのあるボリュームで書く。
 2. 冒頭は必ず「おはようございます。${dateInfo.month}月${dateInfo.day}日、${dateInfo.weekday}曜日のニュースです。」で始める。
 3. 続けて「今日の注目」を 3 文ほどで紹介し（天気・交通への気遣いや今日押さえるべきポイントを一言添える）、その後は**上記の全分野・全記事を1つも飛ばさず順番どおり**読み上げる。
-4. 各ニュース分野のつなぎは「続いて、○○のニュースです。」を使い、その分野の各記事について**具体的な数字・背景・開発者や生活者にとっての注目点**を自然な話し言葉で **2〜3 文ずつ** しっかり伝える。
+4. 各ニュース分野のつなぎは「続いて、○○のニュースです。」を使い（「セール・お得情報」は「続いて、セールとお得情報です。」）、その分野の各記事について**具体的な数字・背景・開発者や生活者にとっての注目点**を自然な話し言葉で **2〜3 文ずつ** しっかり伝える。
 5. 「札幌のおでかけ」分野がある場合は「最後に、札幌のおでかけ情報です。」とし、各イベントの名前・日にち・場所・料金や予約・子ども向けかどうかを聞きやすく紹介する。
 6. 末尾は必ず「以上、今朝のニュースでした。」で終える。
 7. URL、記号（# * | → ・ など）、括弧書き（() （） [] 【】）は絶対に入れない。
 8. 英語の製品名・サービス名は耳で聞いて分かりやすい自然なカタカナにする（例: Claude Code → クロードコード、Antigravity → アンチグラビティ、Gemini → ジェミニ、OpenAI → オープンエーアイ、AI → エーアイ、CX → シーエックス、IOWN → アイオン、JR → ジェイアール、FF14 → ファイナルファンタジーフォーティーン、FFXIV → ファイナルファンタジーフォーティーン、PLL → ピーエルエル）。
 9. NTT は必ず「エヌティーティー」と書く（例: NTTネクシア → エヌティーティーネクシア、NTTドコモ → エヌティーティードコモ、NTT東日本 → エヌティーティー東日本）。
-10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。全体のボリュームは **40〜75 文（約 4〜6 分の聴きごたえある朝ラジオ風）** にする。
+10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。全体のボリュームは **45〜85 文（約 4〜6 分半の聴きごたえある朝ラジオ風）** にする。
 
 【出力形式（JSON のみ）】
 {
@@ -855,6 +905,7 @@ async function runGenerationAttempt({
   let activeSelector = selectorModel;
 
   const newsSelectedTopics = [];
+  const dealsSelectedTopics = [];
   const outingSelectedTopics = [];
   const groundingSectionMap = new Map(SECTION_NAMES.map((name) => [name, []]));
   let hasNexia = false;
@@ -863,9 +914,11 @@ async function runGenerationAttempt({
   for (const spec of CATEGORY_SPECS) {
     const historyEntries = spec.isNexia
       ? history.nexiaRecent
-      : spec.isOuting
-        ? history.outingRecent
-        : history.newsRecent.filter((e) => e.section === spec.sectionName);
+      : spec.isDeals
+        ? history.dealsRecent
+        : spec.isOuting
+          ? history.outingRecent
+          : history.newsRecent.filter((e) => e.section === spec.sectionName);
 
     let candidates = [];
     if (!activeGrounding) {
@@ -951,16 +1004,14 @@ async function runGenerationAttempt({
       }
       if (spec.isNexia && items.length > 0) {
         hasNexia = true;
-        groundingSectionMap.set(NTT_SECTION_NAME, [...items, ...groundingSectionMap.get(NTT_SECTION_NAME)]);
-      } else if (spec.key === "ntt_group") {
-        groundingSectionMap.set(NTT_SECTION_NAME, [...groundingSectionMap.get(NTT_SECTION_NAME), ...items]);
-      } else {
-        groundingSectionMap.set(spec.sectionName, items);
       }
+      groundingSectionMap.set(spec.sectionName, items);
       console.log(`[select:grounding] ${spec.key} -> ${items.length} 件`);
     } else {
       console.log(`[select] ${spec.key} -> ${sel.selectedTopics.length} トピック選出`);
-      if (spec.isOuting) {
+      if (spec.isDeals) {
+        dealsSelectedTopics.push(...sel.selectedTopics);
+      } else if (spec.isOuting) {
         outingSelectedTopics.push(...sel.selectedTopics);
       } else {
         newsSelectedTopics.push(...sel.selectedTopics);
@@ -973,15 +1024,16 @@ async function runGenerationAttempt({
     sectionMap = groundingSectionMap;
   } else {
     // Stage 2: 選ばれたトピックの URL を元記事に解決し、実際のページ本文を直接取得
+    const allSelected = [...newsSelectedTopics, ...dealsSelectedTopics, ...outingSelectedTopics];
     console.log(
-      `[hydrate] ニュース ${newsSelectedTopics.length} 件・おでかけ ${outingSelectedTopics.length} 件の元記事本文を取得します...`
+      `[hydrate] ニュース ${newsSelectedTopics.length} 件・セール ${dealsSelectedTopics.length} 件・おでかけ ${outingSelectedTopics.length} 件の元記事本文を取得します...`
     );
-    await hydrateSelectedTopics([...newsSelectedTopics, ...outingSelectedTopics]);
+    await hydrateSelectedTopics(allSelected);
 
-    const bodyCount = [...newsSelectedTopics, ...outingSelectedTopics].filter((t) =>
+    const bodyCount = allSelected.filter((t) =>
       t.sources.some((s) => s.body && s.body.length > 100)
     ).length;
-    console.log(`[hydrate] 本文取得成功: ${bodyCount} / ${newsSelectedTopics.length + outingSelectedTopics.length} トピック`);
+    console.log(`[hydrate] 本文取得成功: ${bodyCount} / ${allSelected.length} トピック`);
 
     const freshNewsTopics = filterStaleNewsTopics(newsSelectedTopics, dateInfo);
 
@@ -995,20 +1047,22 @@ async function runGenerationAttempt({
       history
     });
 
-    const outingItems = await writeRichOutingSection({
+    const { dealsItems, outingItems } = await writeRichLifestyleSections({
       apiKey,
       writerModels,
       dateInfo,
+      dealsTopics: dealsSelectedTopics,
       outingTopics: outingSelectedTopics,
       personalContext,
       history
     });
+    sectionMap.set(DEALS_SECTION_NAME, dealsItems);
     sectionMap.set(OUTING_SECTION_NAME, outingItems);
 
     // 許可 URL セットと NTTネクシア存在チェックを更新
     for (const [secName, items] of sectionMap.entries()) {
       for (const it of items) {
-        if (secName === NTT_SECTION_NAME && it.tag === NEXIA_TAG) hasNexia = true;
+        if (secName === NEXIA_SECTION_NAME) hasNexia = true;
         for (const s of it.sources) allowedUrls.add(s.url);
       }
     }

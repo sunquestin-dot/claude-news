@@ -6,15 +6,21 @@ export const SECTION_NAMES = [
   "国内",
   "北海道・札幌",
   "NTTグループ",
+  "NTTネクシア",
   "コールセンター・CX",
   "ゲーム",
   "子育て",
+  "セール・お得情報",
   "札幌のおでかけ"
 ];
 
-export const NEWS_SECTION_NAMES = SECTION_NAMES.slice(0, 8);
+export const NEXIA_SECTION_NAME = "NTTネクシア";
+export const DEALS_SECTION_NAME = "セール・お得情報";
 export const OUTING_SECTION_NAME = "札幌のおでかけ";
 export const NTT_SECTION_NAME = "NTTグループ";
+export const NEWS_SECTION_NAMES = SECTION_NAMES.filter(
+  (n) => n !== NEXIA_SECTION_NAME && n !== DEALS_SECTION_NAME && n !== OUTING_SECTION_NAME
+);
 export const NEXIA_TAG = "NTTネクシア";
 export const NEXIA_NONE_TEXT = "NTTネクシアの新しい情報はありませんでした";
 
@@ -136,7 +142,6 @@ export function validateBrief(brief, options = {}) {
         continue;
       }
 
-      let seenNonNexiaInNtt = false;
       for (let j = 0; j < sec.items.length; j++) {
         const item = sec.items[j];
         const path = `sections[${i}](${sec.name}).items[${j}]`;
@@ -177,19 +182,11 @@ export function validateBrief(brief, options = {}) {
           }
         }
 
-        const isNexia = sec.name === NTT_SECTION_NAME && item.tag === NEXIA_TAG;
-        if (sec.name === NTT_SECTION_NAME) {
-          if (isNexia) {
-            hasNexiaItem = true;
-            if (seenNonNexiaInNtt) {
-              errors.push(`${path}: NTTネクシアの記事は NTTグループ分野の先頭に置いてください`);
-            }
-          } else {
-            seenNonNexiaInNtt = true;
-          }
+        if (sec.name === NEXIA_SECTION_NAME) {
+          hasNexiaItem = true;
         }
 
-        if (NEWS_SECTION_NAMES.includes(sec.name) && !isNexia) {
+        if (NEWS_SECTION_NAMES.includes(sec.name)) {
           totalNewsCount++;
         }
       }
@@ -197,7 +194,7 @@ export function validateBrief(brief, options = {}) {
   }
 
   if (totalNewsCount > 32) {
-    errors.push(`ニュース分野（1〜8、NTTネクシア除く）の本数が多すぎます: ${totalNewsCount}本（上限目安30本）`);
+    errors.push(`一般ニュース分野の本数が多すぎます: ${totalNewsCount}本（上限目安30本）`);
   }
 
   if (!hasNexiaItem && typeof brief.footer === "string" && !brief.footer.includes(NEXIA_NONE_TEXT)) {

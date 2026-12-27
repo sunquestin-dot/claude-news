@@ -1026,6 +1026,59 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
       });
     }
 
+    case "deals": {
+      const dealsCutoffMs = nowMs - 10 * 24 * 3600 * 1000;
+      const saleWordRe = /セール|初売り|割引|OFF|オフ|無料配布|キャンペーン|ポイント|福袋|値下げ|期間限定価格|タイムセール|Amazon|楽天|ニトリ/i;
+      const tasks = [
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `(Amazon OR アマゾン) (セール OR 初売り OR タイムセール OR スマイルSALE OR ポイントアップ OR 福袋) -YouTube when:5d`
+          ),
+          "Google News Amazon",
+          16
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `("楽天市場" OR "楽天ブックス" OR "楽天トラベル" OR "お買い物マラソン" OR "楽天スーパーSALE" OR "楽天" 初売り) (セール OR 初売り OR キャンペーン OR ポイント OR 割引) -YouTube when:7d`
+          ),
+          "Google News 楽天",
+          16
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `ニトリ (セール OR 初売り OR 値下げ OR キャンペーン OR 期間限定価格 OR 福袋) -YouTube when:10d`
+          ),
+          "Google News ニトリ",
+          14
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `(Steam OR ニンテンドーeショップ OR "PlayStation Store" OR "Epic Games") (セール OR 無料配布 OR オフ) -YouTube when:5d`
+          ),
+          "Google News ゲームセール",
+          16
+        ),
+        fetchRssSource("https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf", "Impress Watch", 12),
+        fetchRssSource("https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf", "GAME Watch", 12),
+        fetchRssSource("https://kaden.watch.impress.co.jp/data/rss/1.0/kdw/feed.rdf", "家電 Watch", 10)
+      ];
+      const all = (await Promise.all(tasks)).flat();
+      return dedupeAndFilter(all, {
+        cutoffMs: dealsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 42,
+        filterFn: (it) => {
+          if (/YouTube|Yahoo!ファイナンス|株価/i.test(`${it.source} ${it.title}`)) return false;
+          if (/画像\d+\s*\/|を振り返る/.test(it.title)) return false;
+          if (/Watch$/.test(it.source)) {
+            return saleWordRe.test(`${it.title} ${it.snippet}`);
+          }
+          return true;
+        }
+      });
+    }
+
     case "outing": {
       const eventPubCutoffMs = nowMs - 45 * 24 * 3600 * 1000;
       const tasks = [
