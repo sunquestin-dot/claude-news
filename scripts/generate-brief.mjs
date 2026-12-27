@@ -204,10 +204,10 @@ const CATEGORY_SPECS = [
   {
     key: "ai",
     sectionName: "AI・開発ツール",
-    selectMax: 5,
-    finalMax: 4,
+    selectMax: 7,
+    finalMax: 6,
     instructions:
-      "Claude / Claude Code、Google Antigravity、AIコーディングエージェント、主要LLMの最新動向。読者は Google Antigravity と Claude Code を併用する開発者のため、この2つの公式リリース・障害・新機能・実践ノウハウを最優先で拾う。tag に製品名（Claude Code / Antigravity / Claude / Gemini 等）を入れる。"
+      "**Google系AI（Google Antigravity、Gemini、Google DeepMind、NotebookLM、Google AI Studio、Vertex AI、Google Workspace AI等）を最優先で3〜4本選び**、あわせて Claude / Claude Code や主要LLMの重要動向を1〜2本（合計5〜6本）選ぶ。Google Antigravity と Claude Code の公式リリース・新機能・障害・実践ノウハウは逃さず拾う。tag に製品名（Google Antigravity / Gemini / DeepMind / NotebookLM / Claude Code / Claude 等）を入れる。"
   },
   {
     key: "tech",
@@ -244,10 +244,10 @@ const CATEGORY_SPECS = [
   {
     key: "ntt_group",
     sectionName: "NTTグループ",
-    selectMax: 5,
+    selectMax: 6,
     finalMax: 4,
     instructions:
-      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN などの最新ニュースを3〜4本。NTTネクシア単独の話題は別枠で調査しているためここには入れない。NTTグループ本体と無関係なエンタメ記事は絶対に選ばない。"
+      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN、量子暗号(PQC)などの事業・技術・通信インフラの最新ニュースを必ず3〜4本しっかり拾う。NTTネクシア単独の話題は別枠で調査しているためここには入れない。実業団スポーツ結果や無関係なエンタメ・株価記事は絶対に選ばない。"
   },
   {
     key: "cx",
@@ -525,13 +525,13 @@ ${PRIVACY_STYLE_GUARD}
 1. **最新情報の鮮度厳守**：公開日時が最も新しいニュースを優先すること。本文を読んで「数日前の古い発表・天気予報」「過去を振り返るまとめ記事」だと判明したものは採用せず落とすこと。
 2. **薄い伝聞の禁止**：「〜と報じられています」「〜が解説されています」「〜が話題です」といった見出しの言い換えだけの要約は禁止。**本文から具体的な数字・バージョン・機能名・金額・日時・原因・対策・影響範囲をしっかり拾って書く**こと。
 3. **読者目線の深い解説（「だから何？」まで書く）**：
-   - **AI・開発ツール**：Claude Code / Google Antigravity を併用する開発者にとって、何がどう変わり、実務のワークフローやコスト・障害対応にどう効くかを具体的に書く。
+   - **AI・開発ツール**：**Google系AI（Google Antigravity / Gemini / DeepMind / NotebookLM / Vertex AI / Google AI Studio等）を中心に手厚く扱い（3〜4本）**、Claude Code / Anthropic ほか主要LLM（1〜2本）とあわせて計 **5〜6本** 収録する。開発者にとって何がどう変わり、実務のワークフローやコスト・安全性にどう効くかを具体的に書く。
    - **北海道・札幌**：雪・交通・除雪・市政ニュースは、運休本数・積雪量・エリア・生活への具体的な影響や確認先まで丁寧に書く。
-   - **NTTグループ／NTTネクシア／コールセンター・CX**：事業・技術・現場運用の視点で、何が新しいのか・現場にどう効くのかを明確に書く。
+   - **NTTグループ／NTTネクシア／コールセンター・CX**：NTTグループ本体（持株・ドコモ・東西・データ・IOWN等）の事業・技術ニュースを **3〜4本** しっかり収録し、事業・技術・現場運用の視点で何が新しいのかを明確に書く。
    - **子育て**：制度・支援・小児医療・保育などの具体的な対象・条件・時期・日本や生活への示唆が本文にあれば盛り込む。
 4. **充実した文字量と構成**：各記事の summary は **3〜4 文（160〜240 文字程度）** の読み応えあるボリュームで書く（①要点と具体データ → ②背景・詳細 → ③実務や生活上のポイント）。原文の長い丸写しはせず自分の言葉で明快に整理する。
 5. **本数バランス（ボリューム重視）**：
-   - 各分野 **3 本前後**（話題が豊富な分野は最大 4 本、コールセンター・CX と子育ては最大 3 本）、ニュース分野（1〜8、NTTネクシア除く）合計で **20〜26 本目安** をしっかり収録する。
+   - **AI・開発ツールは 5〜6 本（Google系中心）、NTTグループは 3〜4 本**、その他の分野は **2〜4 本** を目安とし、ニュース分野（1〜8、NTTネクシア除く）合計で **22〜28 本目安** をしっかり収録する。
    - 同じ話題が別分野にまたがる場合は最もふさわしい 1 分野だけに残す。
    - 明らかに古い記事・無関係な記事・既出トピックと重複する記事は落とす。
    - NTTネクシア枠（tag: "NTTネクシア"）は本数上限に数えず、NTTグループ分野の先頭に置く。
@@ -715,7 +715,7 @@ async function assembleFinalBrief({
     orderedSections.push({ name, items });
   }
 
-  // ニュース分野（1〜8、NTTネクシア除く）を26本以内に調整
+  // ニュース分野（1〜8、NTTネクシア除く）を28本以内に調整
   let newsCount = 0;
   for (const sec of orderedSections) {
     if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
@@ -723,7 +723,7 @@ async function assembleFinalBrief({
       if (!(sec.name === NTT_SECTION_NAME && it.tag === NEXIA_TAG)) newsCount++;
     }
   }
-  while (newsCount > 26) {
+  while (newsCount > 28) {
     let targetSec = null;
     let maxLen = 0;
     for (const sec of orderedSections) {

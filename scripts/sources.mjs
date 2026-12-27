@@ -660,9 +660,10 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
     case "ai": {
       const OLSHANSK = "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/";
       const tasks = [
-        fetchRssSource("https://github.com/anthropics/claude-code/releases.atom", "Claude Code GitHub", 10),
-        fetchRssSource(OLSHANSK + "feed_anthropic_news.xml", "Anthropic News", 8),
-        fetchRssSource(OLSHANSK + "feed_anthropic_engineering.xml", "Anthropic Engineering", 8),
+        // Google AI エコシステム公式＆最新報道を最厚で収集
+        fetchRssSource("https://blog.google/technology/ai/rss/", "Google AI Blog", 12),
+        fetchRssSource("https://blog.google/technology/developers/rss/", "Google Developers Blog", 10),
+        fetchRssSource("https://deepmind.google/blog/rss.xml", "Google DeepMind", 12),
         fetchHtmlLinks({
           url: "https://antigravity.google/docs/changelog/",
           sourceName: "Google Antigravity Changelog",
@@ -670,23 +671,37 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           limit: 8
         }),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic OR "Google Antigravity") ${whenParam}`),
-          "Google News",
+          buildGoogleNewsRssUrl(
+            `("Google Antigravity" OR Gemini OR NotebookLM OR "Google AI" OR "Google DeepMind" OR "Vertex AI" OR "AI Studio") ${whenParam}`
+          ),
+          "Google News (Google AI)",
+          20
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `("Google Antigravity" OR "Google Gemini" OR "Google DeepMind" OR NotebookLM OR "Google AI Studio") ${whenParam}`,
+            { hl: "en-US", gl: "US", ceid: "US:en" }
+          ),
+          "Google News (Google AI EN)",
+          16
+        ),
+        // Claude / Claude Code・その他主要LLM
+        fetchRssSource("https://github.com/anthropics/claude-code/releases.atom", "Claude Code GitHub", 10),
+        fetchRssSource(OLSHANSK + "feed_anthropic_news.xml", "Anthropic News", 8),
+        fetchRssSource(OLSHANSK + "feed_anthropic_engineering.xml", "Anthropic Engineering", 8),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic OR "AIエージェント" OR "コーディングエージェント" OR OpenAI) ${whenParam}`),
+          "Google News (AI)",
           16
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic OR "Google Antigravity") ${whenParam}`, {
+          buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic) ${whenParam}`, {
             hl: "en-US",
             gl: "US",
             ceid: "US:en"
           }),
-          "Google News (EN)",
-          12
-        ),
-        fetchRssSource(
-          buildGoogleNewsRssUrl(`("AIエージェント" OR "コーディングエージェント" OR Gemini OR OpenAI OR LLM) ${whenParam}`),
-          "Google News",
-          16
+          "Google News (AI EN)",
+          10
         ),
         fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "ITmedia AI+", 12),
         fetchRssSource("https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf", "クラウド Watch", 12),
@@ -696,10 +711,10 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
       return dedupeAndFilter(all, {
         cutoffMs: newsCutoffMs,
         allowUndated: false,
-        maxItems: 38,
+        maxItems: 48,
         filterFn: (it) => {
           if (it.source === "クラウド Watch" || it.source === "窓の杜") {
-            return /AI|Claude|Anthropic|Gemini|OpenAI|Copilot|LLM|エージェント|Antigravity|MCP|GPT/i.test(
+            return /AI|Gemini|Google|Antigravity|NotebookLM|DeepMind|Vertex|Claude|Anthropic|OpenAI|Copilot|LLM|エージェント|MCP|GPT/i.test(
               `${it.title} ${it.snippet}`
             );
           }
@@ -795,10 +810,18 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
       const weekCutoffMs = nowMs - 8 * 24 * 3600 * 1000;
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTTネクシア" OR "NTT Nexia") when:7d`),
+          buildGoogleNewsRssUrl(`("NTTネクシア" OR "エヌ・ティ・ティ・ネクシア" OR "NTT Nexia") when:7d`),
           "Google News",
           15
         ),
+        // トップページに最新の /information/info/ お知らせ一覧が出るため直接監視
+        fetchHtmlLinks({
+          url: "https://www.ntt-nexia.co.jp/",
+          sourceName: "NTTネクシア公式",
+          linkPattern: /^https:\/\/www\.ntt-nexia\.co\.jp\/information\//,
+          excludePattern: /\/information\/?$/,
+          limit: 15
+        }),
         fetchHtmlLinks({
           url: "https://www.ntt-nexia.co.jp/information/",
           sourceName: "NTTネクシア公式",
@@ -832,28 +855,52 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
     }
 
     case "ntt_group": {
-      // ｄメニューニュース（ポータル経由の無関係エンタメ記事）を除外し、NTTグループ本体の発表・報道に絞る
+      // スポーツ部・株価・dメニュー無関係記事を除外し、NTTグループ各社の事業・技術・公式発表を厚く収集
+      const nttNoiseExclude = "-バドミントン -バレー -ラグビー -野球 -サッカー -dメニュー -ｄメニュー -株価 -信用残";
+      const nttKeywordRe = /NTT|ＮＴＴ|ドコモ|docomo|IOWN|ネクシア|ahamo|irumo|eximo|d払い|dポイント|エヌ・ティ・ティ/i;
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTTドコモ" OR "ドコモビジネス" OR "NTT" 発表) -dメニュー -ｄメニュー ${whenParam}`),
+          buildGoogleNewsRssUrl(`("NTTドコモ" OR "ドコモビジネス" OR "NTT" 発表 OR "NTT" 社長) ${nttNoiseExclude} ${whenParam}`),
           "Google News NTT",
-          16
+          18
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN") -dメニュー -ｄメニュー ${whenParam}`),
+          buildGoogleNewsRssUrl(`("NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN" OR "NTTコミュニケーションズ") ${nttNoiseExclude} ${whenParam}`),
           "Google News NTT",
-          16
+          18
         ),
-        fetchRssSource("https://k-tai.watch.impress.co.jp/data/rss/1.0/ktw/feed.rdf", "ケータイ Watch", 14),
+        fetchRssSource("https://k-tai.watch.impress.co.jp/data/rss/1.0/ktw/feed.rdf", "ケータイ Watch", 16),
+        fetchRssSource("https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf", "クラウド Watch", 14),
         fetchHtmlLinks({
-          url: "https://group.ntt/jp/newsrelease/",
-          sourceName: "NTTグループ公式",
-          linkPattern: /^https:\/\/group\.ntt\/jp\/newsrelease\//,
+          url: "https://www.docomo.ne.jp/info/news_release/",
+          sourceName: "NTTドコモ公式",
+          linkPattern: /^https:\/\/www\.docomo\.ne\.jp\/info\/news_release\//,
+          excludePattern: /\/news_release\/?$/,
           limit: 12
+        }),
+        fetchHtmlLinks({
+          url: "https://www.nttdata.com/jp/ja/news/",
+          sourceName: "NTTデータ公式",
+          linkPattern: /^https:\/\/www\.nttdata\.com\/jp\/ja\/news\//,
+          excludePattern: /\/news\/?$/,
+          limit: 12
+        }),
+        fetchHtmlLinks({
+          url: "https://www.ntt-west.co.jp/news/",
+          sourceName: "NTT西日本公式",
+          linkPattern: /^https:\/\/www\.ntt-west\.co\.jp\/news\//,
+          excludePattern: /\/news\/?$/,
+          limit: 10
         }),
         fetchHtmlLinks({
           url: "https://www.ntt-east.co.jp/info/group.html",
           sourceName: "NTT東日本グループ",
+          limit: 10
+        }),
+        fetchHtmlLinks({
+          url: "https://group.ntt/jp/newsrelease/",
+          sourceName: "NTTグループ公式",
+          linkPattern: /^https:\/\/group\.ntt\/jp\/newsrelease\//,
           limit: 10
         })
       ];
@@ -862,14 +909,14 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         cutoffMs: newsCutoffMs,
         allowUndated: false,
         requireJapanese: true,
-        maxItems: 32,
+        maxItems: 36,
         filterFn: (it) => {
           const text = `${it.title} ${it.snippet}`;
-          if (/dメニュー|ｄメニュー/i.test(it.source)) {
-            return /NTT|ドコモ|docomo|IOWN|ahamo|irumo|eximo|d払い|dポイント/i.test(text);
+          if (/Yahoo!ファイナンス|株価・株式情報|信用残ランキング|バドミントン|全日本総合|ラグビー|リーグワン|を振り返る/i.test(`${it.source} ${it.title}`)) {
+            return false;
           }
-          if (it.source === "ケータイ Watch") {
-            return /NTT|ドコモ|docomo|IOWN|ahamo|irumo|eximo|d払い|dポイント/i.test(text);
+          if (/dメニュー|ｄメニュー|ケータイ Watch|クラウド Watch/i.test(it.source)) {
+            return nttKeywordRe.test(text);
           }
           return true;
         }
