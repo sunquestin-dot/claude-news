@@ -50,6 +50,7 @@ export function normalizeScript(raw) {
     .replace(/ＮＴＴ/g, "エヌティーティー")
     .replace(/\bNTT\b/gi, "エヌティーティー")
     .replace(/NTT(?=[ネクシアグループドコモ東日本西日本データ])/gi, "エヌティーティー")
+    .replace(/(?<![A-Za-z])AI(?![A-Za-z])/g, "エーアイ")
     .replace(/\s*。\s*/g, "。")
     .replace(/。{2,}/g, "。")
     .trim();

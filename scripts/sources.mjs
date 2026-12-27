@@ -480,12 +480,9 @@ export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
     });
     if (!rpcRes.ok) return url;
     const rpcText = await rpcRes.text();
-    const match = rpcText.match(/garturlres\\",\\"(https?:\/\/[^\\"]+)/);
-    if (match) {
-      const resolved = match[1].replace(/\\u003d/g, "=").replace(/\\u0026/g, "&");
-      if (resolved.startsWith("https://") && !resolved.includes("news.google.com")) {
-        return resolved;
-      }
+    const resolved = parseBatchexecuteUrl(rpcText);
+    if (resolved && resolved.startsWith("https://") && !resolved.includes("news.google.com")) {
+      return resolved;
     }
     return url;
   } catch {
@@ -493,6 +490,41 @@ export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Google News batchexecute (Fbv4je) レスポンスから元記事 URL を安全に取り出す
+ */
+export function parseBatchexecuteUrl(rpcText = "") {
+  if (typeof rpcText !== "string" || !rpcText) return "";
+
+  // 1) 行ごとの JSON パース（\u003d, \u0026, \/ などのエスケープを厳密に展開）
+  for (const line of rpcText.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("[")) continue;
+    try {
+      const outer = JSON.parse(trimmed);
+      if (!Array.isArray(outer)) continue;
+      for (const entry of outer) {
+        if (Array.isArray(entry) && entry[0] === "wrb.fr" && typeof entry[2] === "string") {
+          const inner = JSON.parse(entry[2]);
+          if (Array.isArray(inner) && inner[0] === "garturlres" && typeof inner[1] === "string") {
+            return inner[1].trim();
+          }
+        }
+      }
+    } catch {
+      // 次の行へ
+    }
+  }
+
+  // 2) フォールバック正規表現（バックスラッシュエスケープ付き URL を途中で切らない）
+  const match = rpcText.match(/garturlres\\",\\"(https?:\/\/(?:\\[^"]|[^\\"])+)/);
+  if (!match) return "";
+  return match[1]
+    .replace(/\\{1,2}u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/\\\//g, "/")
+    .trim();
 }
 
 /**
