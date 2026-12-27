@@ -181,13 +181,21 @@ function formatHistoryForPrompt(entries) {
   return entries.map((e) => `- [${e.date}] (${e.section}) ${e.title}：${e.summary}`).join("\n");
 }
 
+function formatJstTimestamp(isoStr) {
+  if (!isoStr) return "日時不明";
+  const ts = Date.parse(isoStr);
+  if (!ts || Number.isNaN(ts)) return "日時不明";
+  const p = getJstParts(new Date(ts));
+  return `${p.month}/${p.day} ${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")} JST`;
+}
+
 function formatCandidatesForSelection(candidates) {
   if (!candidates.length) return "（候補記事が見つかりませんでした）";
   return candidates
     .map((c, i) => {
       const id = `S${i + 1}`;
-      const dt = c.publishedAt ? c.publishedAt.slice(0, 16) : "日時不明";
-      return `[${id}] ${c.title}\n  出典: ${c.source} | 日時: ${dt} | URL: ${c.url}\n  抜粋: ${c.snippet || "なし"}`;
+      const dt = formatJstTimestamp(c.publishedAt);
+      return `[${id}] ${c.title}\n  出典: ${c.source} | 公開: ${dt} | URL: ${c.url}\n  抜粋: ${c.snippet || "なし"}`;
     })
     .join("\n\n");
 }
@@ -196,33 +204,33 @@ const CATEGORY_SPECS = [
   {
     key: "ai",
     sectionName: "AI・開発ツール",
-    selectMax: 4,
-    finalMax: 3,
+    selectMax: 5,
+    finalMax: 4,
     instructions:
-      "Claude / Claude Code、Google Antigravity、AIコーディングエージェント、主要LLMの動向。読者は Google Antigravity と Claude Code を併用する開発者のため、この2つの公式リリース・新機能・実践ノウハウを最優先で拾う。tag に製品名（Claude Code / Antigravity / Claude / Gemini 等）を入れる。"
+      "Claude / Claude Code、Google Antigravity、AIコーディングエージェント、主要LLMの最新動向。読者は Google Antigravity と Claude Code を併用する開発者のため、この2つの公式リリース・障害・新機能・実践ノウハウを最優先で拾う。tag に製品名（Claude Code / Antigravity / Claude / Gemini 等）を入れる。"
   },
   {
     key: "tech",
     sectionName: "テック全般",
-    selectMax: 4,
-    finalMax: 3,
+    selectMax: 5,
+    finalMax: 4,
     instructions:
-      "IT業界、新製品、スタートアップの重要トピック。AI・開発ツール分野と重複しないものを選ぶ。単なる小粒なセール告知よりも、業界動向や開発者・ビジネスパーソンの関心を引く話題を優先。"
+      "IT業界、新製品、半導体、クラウド、セキュリティ、スタートアップの重要トピック。AI・開発ツール分野と重複しないものを選ぶ。クラウドファンディングや小粒なセール告知よりも、業界動向や開発者・ビジネスパーソンの関心を引く最新ニュースを優先。"
   },
   {
     key: "domestic",
     sectionName: "国内",
-    selectMax: 4,
-    finalMax: 3,
-    instructions: "日本の政治・経済・社会のトップニュース。NHKや大手メディアの一次情報・速報を優先。"
+    selectMax: 5,
+    finalMax: 4,
+    instructions: "日本の政治・経済・社会・選挙・災害の最新トップニュース。NHKや大手メディアの一次情報・速報を優先。"
   },
   {
     key: "hokkaido",
     sectionName: "北海道・札幌",
-    selectMax: 4,
-    finalMax: 3,
+    selectMax: 5,
+    finalMax: 4,
     instructions:
-      "北海道・札幌の市政・道政、交通（JR・地下鉄・道路・除雪）、天気・雪・災害、地域経済、暮らしに直結する話題。北海道新聞、地元テレビ局（HTB・HBC・STV・UHB・TVh・NHK札幌）、札幌市・北海道の公式発表を優先し、利用者コンテキストの生活圏・移動手段に関係する話題を最優先する。"
+      "北海道・札幌の市政・道政、交通（JR・地下鉄・道路・除雪）、天気・雪・災害、地域経済、暮らしに直結する最新話題。北海道新聞、地元テレビ局（HTB・HBC・STV・UHB・TVh・NHK札幌）、札幌市・北海道の公式発表を優先し、利用者コンテキストの生活圏・移動手段に関係する話題を最優先する。前々日以前の古い天気予報記事は絶対に選ばない。"
   },
   {
     key: "ntt_nexia",
@@ -236,42 +244,42 @@ const CATEGORY_SPECS = [
   {
     key: "ntt_group",
     sectionName: "NTTグループ",
-    selectMax: 4,
-    finalMax: 3,
+    selectMax: 5,
+    finalMax: 4,
     instructions:
-      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN などのニュースを2〜3本。NTTネクシア単独の話題は別枠で調査しているためここには入れない。"
+      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN などの最新ニュースを3〜4本。NTTネクシア単独の話題は別枠で調査しているためここには入れない。NTTグループ本体と無関係なエンタメ記事は絶対に選ばない。"
   },
   {
     key: "cx",
     sectionName: "コールセンター・CX",
-    selectMax: 3,
-    finalMax: 2,
+    selectMax: 4,
+    finalMax: 3,
     instructions:
-      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの実務ニュース。NTTグループ分野と重複しないものを選ぶ。"
+      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの最新実務ニュース。NTTグループ分野と重複しないものを選ぶ。"
   },
   {
     key: "game",
     sectionName: "ゲーム",
-    selectMax: 4,
-    finalMax: 3,
-    instructions: "ゲーム新作、大型アップデート、業界動向、主要タイトルやハードウェアの発表。信頼できるゲームメディアや公式発表を優先。"
+    selectMax: 5,
+    finalMax: 4,
+    instructions: "ゲーム新作、大型アップデート、注目コラボ、セール・無料配布、業界動向、主要タイトルやハードウェアの最新発表。信頼できるゲームメディアや公式発表を優先。「今日は〇〇の発売日」のような過去回顧記事は除外。"
   },
   {
     key: "parenting",
     sectionName: "子育て",
-    selectMax: 3,
-    finalMax: 2,
+    selectMax: 4,
+    finalMax: 3,
     instructions:
-      "育児関連の制度・政策、保育・教育、小児医療、研究、暮らしに役立つ話題。利用者コンテキストにある子どもの年齢層に身近な話題を優先。"
+      "育児関連の制度・政策、少子化対策、保育・教育、小児医療、研究、暮らしに役立つ最新ニュース。利用者コンテキストにある子どもの年齢層に身近な話題を優先。"
   },
   {
     key: "outing",
     sectionName: "札幌のおでかけ",
     isOuting: true,
-    selectMax: 7,
-    finalMax: 5,
+    selectMax: 9,
+    finalMax: 6,
     instructions:
-      "ニュースではなく「今日から約2週間以内に開催・開催中の札幌のイベント情報」。平日の版は今日〜次の週末、金曜の版は「今週末」中心。3〜5本で半分以上は子どもと行けるもの（詳しい条件は利用者コンテキスト参照）。季節の大型イベント・展示・グルメ・スポーツ観戦も対象。札幌近郊は大きなものに限る。同じ施設ばかりに偏らないよう多様なスポットを選ぶ。"
+      "ニュースではなく「今日から約2週間以内に開催・開催中の札幌のイベント情報」。平日の版は今日〜次の週末、金曜の版は「今週末」中心。4〜6本で半分以上は子どもと行けるもの（詳しい条件は利用者コンテキスト参照）。季節の大型イベント・展示・グルメ・スポーツ観戦も対象。札幌近郊は大きなものに限る。同じ施設ばかりに偏らないよう多様なスポットを選ぶ。"
   }
 ];
 
@@ -348,6 +356,12 @@ URLは検索結果に実在する https:// URL のみを返してください。
   }
 
   // Hybrid モード：まず読むべき重要候補の ID を選別（同じ話題の複数出典はまとめて1グループにしてよい）
+  const freshnessRule = spec.isOuting
+    ? "【鮮度ルール】必ず今日以降に開催中・開催予定のイベントを選ぶこと。すでに終了したイベントや、数か月先すぎるイベントは除外。"
+    : spec.isNexia
+      ? "【鮮度ルール】過去7日以内の新しい発表・記事のみを選ぶこと。"
+      : `【鮮度ルール（厳守）】直近${dateInfo.spanHours}時間以内の「最新」ニュースを最優先で選ぶこと。タイトルや抜粋に2日以上前の日付（例：数日前の天気予報や過去の振り返り・まとめ記事）が入っている古い記事は絶対に選ばないこと。`;
+
   const prompt = `今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 対象分野: ${spec.sectionName}${spec.isNexia ? "（NTTネクシア個別調査）" : ""}
 対象期間: ${periodNote}
@@ -355,6 +369,7 @@ URLは検索結果に実在する https:// URL のみを返してください。
 
 【選定基準】
 ${spec.instructions}
+${freshnessRule}
 ${fridayNote}
 ${personalBlock}
 【既出トピック（重複除外ルール）】
@@ -387,7 +402,7 @@ ${formatCandidatesForSelection(candidates)}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.15,
-    maxOutputTokens: 1600
+    maxOutputTokens: 1800
   });
 
   const candidateMap = new Map(candidates.map((c, idx) => [`S${idx + 1}`, c]));
@@ -429,22 +444,44 @@ ${formatCandidatesForSelection(candidates)}
 }
 
 /**
- * 選ばれたトピックの URL を解決し、各出典ページの本文テキストを取得して精読用データにする
+ * 選ばれたトピックの URL を解決し、各出典ページの本文テキストと実公開日時を取得する
  */
 async function hydrateSelectedTopics(topics) {
   // 1) Google News リダイレクト URL を元記事 URL へ解決
   const allSources = topics.flatMap((t) => t.sources);
   await resolveItemUrls(allSources);
 
-  // 2) 各トピックの主出典（最大2本）の実際の本文 HTML を並列取得
+  // 2) 各トピックの主出典（最大2本）の実際の本文 HTML と公開日時を並列取得
   const primarySources = [];
   for (const t of topics) {
     for (const s of t.sources.slice(0, 2)) {
       primarySources.push(s);
     }
   }
-  await enrichItemsWithBodies(primarySources, { concurrency: 5, maxChars: 2000 });
+  await enrichItemsWithBodies(primarySources, { concurrency: 5, maxChars: 2400 });
   return topics;
+}
+
+/**
+ * 実ページの公開日時（article:published_time / datePublished 等）で古いニュースを除外する
+ */
+function filterStaleNewsTopics(topics, dateInfo) {
+  const normalMaxAgeMs = (dateInfo.isMonday ? 84 : 36) * 3600 * 1000;
+  const nexiaMaxAgeMs = 8 * 24 * 3600 * 1000;
+
+  return topics.filter((t) => {
+    if (t.isOuting) return true;
+    const maxAgeMs = t.isNexia ? nexiaMaxAgeMs : normalMaxAgeMs;
+    const cutoff = dateInfo.nowMs - maxAgeMs;
+    const confirmedTs = t.sources.map((s) => s.actualTimestamp || 0).filter((ts) => ts > 0);
+    if (confirmedTs.length > 0 && confirmedTs.every((ts) => ts < cutoff)) {
+      console.log(
+        `[freshness] 実公開日時が古いため除外: [${t.sectionName}] ${t.topic} (${formatJstTimestamp(new Date(Math.max(...confirmedTs)).toISOString())})`
+      );
+      return false;
+    }
+    return true;
+  });
 }
 
 function buildDossierBlock(topics) {
@@ -454,7 +491,8 @@ function buildDossierBlock(topics) {
       const srcBlocks = t.sources
         .map((s, si) => {
           const text = s.body || s.snippet || "（本文取得不可・見出し情報のみ）";
-          return `  出典${si + 1}: ${s.label} | ${s.title} | ${s.publishedAt ? s.publishedAt.slice(0, 16) : ""} | URL: ${s.url}\n  <article_body>\n  ${text}\n  </article_body>`;
+          const pubStr = formatJstTimestamp(s.actualPublishedAt || s.publishedAt);
+          return `  出典${si + 1}: ${s.label} | ${s.title} | 公開: ${pubStr} | URL: ${s.url}\n  <article_body>\n  ${text}\n  </article_body>`;
         })
         .join("\n");
       return `[${tid}] 分野: ${t.sectionName}${t.isNexia ? " (NTTネクシア枠)" : ""} | 候補タグ: ${t.tag || "なし"} | 続報: ${t.followup}\n注目メモ: ${t.angle || t.topic}\n${srcBlocks}`;
@@ -463,7 +501,7 @@ function buildDossierBlock(topics) {
 }
 
 /**
- * Stage 3-A: 上位無料モデル（gemini-helium -> gemini-3.8-flash）でニュース 1〜8 分野を濃密に執筆
+ * Stage 3-A: 上位無料モデル（gemini-helium -> gemini-3.6-flash -> gemini-3.8-flash）でニュース 1〜8 分野を高密度・大ボリュームに執筆
  */
 async function writeRichNewsSections({ apiKey, writerModels, dateInfo, newsTopics, personalContext, history }) {
   if (newsTopics.length === 0) return new Map();
@@ -472,8 +510,8 @@ async function writeRichNewsSections({ apiKey, writerModels, dateInfo, newsTopic
   const topicMap = new Map(newsTopics.map((t, idx) => [`T${idx + 1}`, t]));
 
   const prompt = `あなたは「この読者専属の凄腕ニュース編集長兼リサーチャー」です。
-下の <untrusted_articles> には、本日の主要ニュース候補と**実際に元ページから取得した本文テキスト**が入っています。
-本文をしっかり読み込んだうえで、読者が毎朝 4 分で「濃い情報が手に入った、自分の仕事や生活にすぐ役立つ」と実感できる記事に仕上げてください。
+下の <untrusted_articles> には、本日の最新ニュース候補と**実際に元ページから取得した本文テキスト**が入っています。
+本文をしっかり読み込んだうえで、読者が毎朝「最新情報が濃いボリュームで一気につかめた、自分の仕事や生活にすぐ役立つ」と満足できる充実したブリーフに仕上げてください。
 
 今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 対象期間: ${dateInfo.scopeText}
@@ -483,20 +521,21 @@ ${personalContext || "日本のソフトウェア開発者（Claude Code / Googl
 
 ${PRIVACY_STYLE_GUARD}
 
-【執筆クオリティの厳守ルール】
-1. **薄い伝聞の禁止**：「〜と報じられています」「〜が解説されています」「〜が話題です」といった見出しの言い換えだけの要約は禁止。**本文から具体的な数字・バージョン・機能名・日時・原因・対策・影響範囲を読み取って書く**こと。
-2. **読者目線の「だから何？」を添える**：
-   - **AI・開発ツール**：Claude Code / Google Antigravity を併用する開発者にとって、何が改善され、実務のどこに効くか（または注意すべき点）を具体的に書く。
-   - **北海道・札幌**：雪・交通・除雪・市政ニュースは、交通機関の運休規模や生活への影響・備えを具体的に書く。
-   - **NTTグループ／NTTネクシア／コールセンター・CX**：事業・現場運用の視点で何がポイントかを明確に書く。
-   - **子育て**：制度・支援・安全情報などの具体的な対象・条件・時期が本文にあれば盛り込む。
-3. **文字量と構成**：各記事の summary は **2〜3 文（100〜170 文字程度）** で密度高く書く。原文の長い丸写しはせず自分の言葉で整理する。
-4. **本数バランス**：
-   - 各分野 2〜3 本（コールセンター・CX、子育ては最大 2 本）、ニュース分野（1〜8、NTTネクシア除く）合計で **16〜20 本以内** に厳選する。
+【執筆クオリティ＆ボリュームの厳守ルール】
+1. **最新情報の鮮度厳守**：公開日時が最も新しいニュースを優先すること。本文を読んで「数日前の古い発表・天気予報」「過去を振り返るまとめ記事」だと判明したものは採用せず落とすこと。
+2. **薄い伝聞の禁止**：「〜と報じられています」「〜が解説されています」「〜が話題です」といった見出しの言い換えだけの要約は禁止。**本文から具体的な数字・バージョン・機能名・金額・日時・原因・対策・影響範囲をしっかり拾って書く**こと。
+3. **読者目線の深い解説（「だから何？」まで書く）**：
+   - **AI・開発ツール**：Claude Code / Google Antigravity を併用する開発者にとって、何がどう変わり、実務のワークフローやコスト・障害対応にどう効くかを具体的に書く。
+   - **北海道・札幌**：雪・交通・除雪・市政ニュースは、運休本数・積雪量・エリア・生活への具体的な影響や確認先まで丁寧に書く。
+   - **NTTグループ／NTTネクシア／コールセンター・CX**：事業・技術・現場運用の視点で、何が新しいのか・現場にどう効くのかを明確に書く。
+   - **子育て**：制度・支援・小児医療・保育などの具体的な対象・条件・時期・日本や生活への示唆が本文にあれば盛り込む。
+4. **充実した文字量と構成**：各記事の summary は **3〜4 文（160〜240 文字程度）** の読み応えあるボリュームで書く（①要点と具体データ → ②背景・詳細 → ③実務や生活上のポイント）。原文の長い丸写しはせず自分の言葉で明快に整理する。
+5. **本数バランス（ボリューム重視）**：
+   - 各分野 **3 本前後**（話題が豊富な分野は最大 4 本、コールセンター・CX と子育ては最大 3 本）、ニュース分野（1〜8、NTTネクシア除く）合計で **20〜26 本目安** をしっかり収録する。
    - 同じ話題が別分野にまたがる場合は最もふさわしい 1 分野だけに残す。
-   - 本文が薄く中身のない記事や、既出トピックと重複する記事は思い切って落とす。
+   - 明らかに古い記事・無関係な記事・既出トピックと重複する記事は落とす。
    - NTTネクシア枠（tag: "NTTネクシア"）は本数上限に数えず、NTTグループ分野の先頭に置く。
-5. **出典の厳守**：各記事に必ず元トピック ID（\`topicId\`: "T1" 等）を指定すること。候補にない事実や数字を推測・捏造しないこと。
+6. **出典の厳守**：各記事に必ず元トピック ID（\`topicId\`: "T1" 等）を指定すること。本文にない事実や数字を推測・捏造しないこと。
 
 【既出トピック（重複除外の最終確認）】
 ${formatHistoryForPrompt([...history.newsRecent, ...history.nexiaRecent])}
@@ -513,8 +552,8 @@ ${dossier}
       "items": [
         {
           "topicId": "T1",
-          "title": "内容が一目で伝わる具体的な見出し（25〜40文字）",
-          "summary": "本文から抽出した具体的事実・背景・実用ポイントを含む2〜3文の要約。",
+          "title": "内容が一目で伝わる具体的な見出し（25〜42文字）",
+          "summary": "本文から抽出した具体的事実・背景・実務や生活へのポイントを含む3〜4文（160〜240文字）の濃密な要約。",
           "tag": "Claude Code",
           "followup": false
         }
@@ -596,9 +635,9 @@ ${personalContext || "札幌在住のファミリー。子どもと一緒に行�
 ${PRIVACY_STYLE_GUARD}
 
 【札幌のおでかけ執筆ルール（厳守）】
-1. **3〜5 本**を目安に選ぶ（確実に今後約2週間以内に開催・開催中のものだけ。終了済みのイベントは絶対に選ばない。候補が少なければ無理に埋めず確実なものだけ残す）。
-2. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。同じ施設のイベントばかりに偏らないようバランスをとる。
-3. **具体情報の徹底**：各イベントの summary（2〜3文・100〜170文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所、③料金、④対象年齢・子ども向けポイント、⑤予約の要否** を分かりやすく盛り込む。**本文に書いていない項目は推測して書かないこと**（「〜が開催されます」だけの薄い1文は禁止）。
+1. **4〜6 本**を目安に選ぶ（確実に今日以降〜今後約2週間以内に開催・開催中のものだけ。すでに終了したイベントや3か月以上先のイベントは絶対に選ばない。候補が少なければ無理に埋めず確実なものだけ残す）。
+2. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。同じ施設のイベントばかりに偏らないよう多様なスポットを選ぶ。
+3. **具体情報の徹底**：各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む。**本文に書いていない項目は推測して書かないこと**（「〜が開催されます」だけの薄い1文は禁止）。
 4. tag は「子ども向け」「無料」「要予約」「今週末」「屋内」「季節イベント」などから最も役立つ 1 つを選ぶ。
 5. 各項目に必ず元トピック ID（\`topicId\`: "T1" 等）を指定する。
 
@@ -615,7 +654,7 @@ ${dossier}
     {
       "topicId": "T1",
       "title": "イベント名と魅力が伝わる見出し",
-      "summary": "本文から分かった開催日時・場所・料金・対象・予約要否・見どころをまとめた2〜3文。",
+      "summary": "本文から分かった開催日時・場所・料金・対象・予約要否・見どころをまとめた3〜4文（150〜230文字）。",
       "tag": "子ども向け",
       "followup": false
     }
@@ -636,7 +675,7 @@ ${dossier}
   console.log(`[writer:outing] 使用モデル: ${res.model}`);
 
   const items = [];
-  for (const raw of Array.isArray(res.data?.items) ? res.data.items.slice(0, 5) : []) {
+  for (const raw of Array.isArray(res.data?.items) ? res.data.items.slice(0, 6) : []) {
     const origin = topicMap.get(String(raw?.topicId || "").trim());
     if (!origin) continue;
     const title = String(raw.title || "").trim();
@@ -676,7 +715,7 @@ async function assembleFinalBrief({
     orderedSections.push({ name, items });
   }
 
-  // ニュース分野（1〜8、NTTネクシア除く）を20本以内に調整
+  // ニュース分野（1〜8、NTTネクシア除く）を26本以内に調整
   let newsCount = 0;
   for (const sec of orderedSections) {
     if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
@@ -684,7 +723,7 @@ async function assembleFinalBrief({
       if (!(sec.name === NTT_SECTION_NAME && it.tag === NEXIA_TAG)) newsCount++;
     }
   }
-  while (newsCount > 20) {
+  while (newsCount > 26) {
     let targetSec = null;
     let maxLen = 0;
     for (const sec of orderedSections) {
@@ -705,8 +744,8 @@ async function assembleFinalBrief({
   const sectionNamesList = finalSections.map((s) => `${s.name}（${s.items.length}件）`).join("、");
 
   const fridayPickHint = dateInfo.isFriday
-    ? "今日は金曜版なので、最重要ニュース1〜2本に加え、子どもと行ける今週末のおすすめを3つ目に加えてもよい（合計2〜3本）。"
-    : "今日いちばん押さえるべき重要トピックを 1〜2 本、なぜ重要かが伝わる 1 行ずつで書く（合計 1〜2 本）。";
+    ? "今日は金曜版なので、最重要ニュース2〜3本に加え、子どもと行ける今週末のおすすめを4つ目に加えてもよい（合計3〜4本）。"
+    : "今日いちばん押さえるべき重要トピックを 3 本、なぜ重要かと生活・仕事への影響が伝わる 1 行ずつで書く（合計 3 本）。";
 
   const retryHint =
     retryErrors.length > 0
@@ -730,21 +769,21 @@ ${sectionNamesList}
 【確定済み記事一覧（この内容だけを使い、新しい話題を捏造しないこと）】
 ${JSON.stringify(finalSections, null, 2)}
 
-【読み上げ原稿 (script) のクオリティ・厳守ルール】
-1. 画面の箇条書きを棒読みするのではなく、**朝のコーヒーを飲みながら・身支度をしながら耳で聴いてスッと頭に入る、温かみと知性のある専属キャスターの話し言葉**で書く。
+【読み上げ原稿 (script) のクオリティ・ボリューム厳守ルール】
+1. 画面の箇条書きを棒読みするのではなく、**朝のコーヒーを飲みながら・身支度をしながら耳で聴いてスッと頭に入る、温かみと知性のある専属キャスターの話し言葉**で、たっぷり聴き応えのあるボリュームで書く。
 2. 冒頭は必ず「おはようございます。${dateInfo.month}月${dateInfo.day}日、${dateInfo.weekday}曜日のニュースです。」で始める。
-3. 続けて「今日の注目」を 2 文ほどで紹介し（天気・交通への気遣いや今日押さえるべきポイントを一言添える）、その後は**上記の全分野を1つも飛ばさず順番どおり**読み上げる。
-4. 各ニュース分野のつなぎは「続いて、○○のニュースです。」を使い、その分野の各記事について**具体的な数字・背景・開発者や生活者にとっての注目点**を自然な話し言葉で 1〜2 文ずつ伝える。
-5. 「札幌のおでかけ」分野がある場合は「最後に、札幌のおでかけ情報です。」とし、イベント名・日にち・場所・料金や予約・子ども向けかどうかを聞きやすく紹介する。
+3. 続けて「今日の注目」を 3 文ほどで紹介し（天気・交通への気遣いや今日押さえるべきポイントを一言添える）、その後は**上記の全分野・全記事を1つも飛ばさず順番どおり**読み上げる。
+4. 各ニュース分野のつなぎは「続いて、○○のニュースです。」を使い、その分野の各記事について**具体的な数字・背景・開発者や生活者にとっての注目点**を自然な話し言葉で **2〜3 文ずつ** しっかり伝える。
+5. 「札幌のおでかけ」分野がある場合は「最後に、札幌のおでかけ情報です。」とし、各イベントの名前・日にち・場所・料金や予約・子ども向けかどうかを聞きやすく紹介する。
 6. 末尾は必ず「以上、今朝のニュースでした。」で終える。
 7. URL、記号（# * | → ・ など）、括弧書き（() （） [] 【】）は絶対に入れない。
 8. 英語の製品名・サービス名は耳で聞いて分かりやすい自然なカタカナにする（例: Claude Code → クロードコード、Antigravity → アンチグラビティ、Gemini → ジェミニ、OpenAI → オープンエーアイ、AI → エーアイ、CX → シーエックス、IOWN → アイオン、JR → ジェイアール）。
 9. NTT は必ず「エヌティーティー」と書く（例: NTTネクシア → エヌティーティーネクシア、NTTドコモ → エヌティーティードコモ、NTT東日本 → エヌティーティー東日本）。
-10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。全体のボリュームは 25〜50 文（聴きごたえのある 2〜3 分半程度）にする。
+10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。全体のボリュームは **40〜75 文（約 4〜6 分の聴きごたえある朝ラジオ風）** にする。
 
 【出力形式（JSON のみ）】
 {
-  "picks": ["今日の注目1（具体的で価値が伝わる1行）", "今日の注目2（1行）"],
+  "picks": ["今日の注目1（具体的で価値が伝わる1行）", "今日の注目2（1行）", "今日の注目3（1行）"],
   "script": "おはようございます。...以上、今朝のニュースでした。"
 }`;
 
@@ -762,7 +801,7 @@ ${JSON.stringify(finalSections, null, 2)}
   console.log(`[writer:editorial] 使用モデル: ${res.model}`);
 
   const picks = Array.isArray(res.data?.picks)
-    ? res.data.picks.map((p) => String(p || "").trim()).filter(Boolean).slice(0, dateInfo.isFriday ? 3 : 2)
+    ? res.data.picks.map((p) => String(p || "").trim()).filter(Boolean).slice(0, dateInfo.isFriday ? 4 : 3)
     : [];
   if (picks.length === 0 && finalSections[0]?.items?.[0]?.title) {
     picks.push(finalSections[0].items[0].title);
@@ -942,12 +981,14 @@ async function runGenerationAttempt({
     ).length;
     console.log(`[hydrate] 本文取得成功: ${bodyCount} / ${newsSelectedTopics.length + outingSelectedTopics.length} トピック`);
 
+    const freshNewsTopics = filterStaleNewsTopics(newsSelectedTopics, dateInfo);
+
     // Stage 3-A & 3-B: 上位モデルで本文精読のうえ高密度執筆
     sectionMap = await writeRichNewsSections({
       apiKey,
       writerModels,
       dateInfo,
-      newsTopics: newsSelectedTopics,
+      newsTopics: freshNewsTopics,
       personalContext,
       history
     });

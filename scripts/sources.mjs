@@ -172,6 +172,100 @@ async function fetchRssSource(url, fallbackSource, limit = 15) {
   }
 }
 
+const EN_MONTHS = {
+  jan: 1, january: 1,
+  feb: 2, february: 2,
+  mar: 3, march: 3,
+  apr: 4, april: 4,
+  may: 5,
+  jun: 6, june: 6,
+  jul: 7, july: 7,
+  aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9,
+  oct: 10, october: 10,
+  nov: 11, november: 11,
+  dec: 12, december: 12
+};
+
+/**
+ * 日本語・ISO・英語表記（December 24, 2026 等）の日付文字列を JST 基準の { timestamp, publishedAt } に変換する
+ */
+export function parseFlexibleDate(text = "") {
+  if (typeof text !== "string" || !text) return { timestamp: 0, publishedAt: "" };
+
+  // 1) ISO 8601 フル日時（タイムゾーン付き優先）
+  const isoFull = text.match(/(202\d-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2}))/);
+  if (isoFull) {
+    const ts = Date.parse(isoFull[1]);
+    if (ts && !Number.isNaN(ts)) {
+      return { timestamp: ts, publishedAt: new Date(ts).toISOString() };
+    }
+  }
+
+  // 2) YYYY年M月D日 / YYYY-MM-DD / YYYY/MM/DD / YYYY.MM.DD
+  const jpOrNum = text.match(/(202\d)[年./-](\d{1,2})[月./-](\d{1,2})(?:日)?(?:\s*(\d{1,2}):(\d{2}))?/);
+  if (jpOrNum) {
+    const y = Number(jpOrNum[1]);
+    const mo = Number(jpOrNum[2]);
+    const d = Number(jpOrNum[3]);
+    const hh = jpOrNum[4] ? Number(jpOrNum[4]) : 12;
+    const mm = jpOrNum[5] ? Number(jpOrNum[5]) : 0;
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+      const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}T${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:00+09:00`;
+      const ts = Date.parse(iso) || 0;
+      if (ts) return { timestamp: ts, publishedAt: new Date(ts).toISOString() };
+    }
+  }
+
+  // 3) 英語表記: December 24, 2026 / Dec 24 2026
+  const enDate = text.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2}),?\s+(202\d)\b/i);
+  if (enDate) {
+    const mo = EN_MONTHS[enDate[1].toLowerCase()];
+    const d = Number(enDate[2]);
+    const y = Number(enDate[3]);
+    if (mo && d >= 1 && d <= 31) {
+      const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}T12:00:00Z`;
+      const ts = Date.parse(iso) || 0;
+      if (ts) return { timestamp: ts, publishedAt: new Date(ts).toISOString() };
+    }
+  }
+
+  // 4) URL 内の YYYYMMDD（例: /20261227/）
+  const compact = text.match(/(?:^|[^\d])(202\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:[^\d]|$)/);
+  if (compact) {
+    const iso = `${compact[1]}-${compact[2]}-${compact[3]}T12:00:00+09:00`;
+    const ts = Date.parse(iso) || 0;
+    if (ts) return { timestamp: ts, publishedAt: new Date(ts).toISOString() };
+  }
+
+  return { timestamp: 0, publishedAt: "" };
+}
+
+/**
+ * 記事ページ HTML の meta / JSON-LD / <time> から実際の公開日時を抽出する
+ */
+export function extractPublishedDateFromHtml(html = "") {
+  if (typeof html !== "string" || !html) return { timestamp: 0, publishedAt: "" };
+
+  const patterns = [
+    /<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']article:published_time["']/i,
+    /<meta[^>]+name=["'](?:pubdate|publishdate|publish-date|date|DC\.date\.issued|cXenseParse:recs:publishtime)["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["'](?:pubdate|publishdate|publish-date|date|DC\.date\.issued|cXenseParse:recs:publishtime)["']/i,
+    /"datePublished"\s*:\s*"([^"]+)"/i,
+    /<time[^>]+datetime=["']([^"']+)["']/i
+  ];
+
+  for (const re of patterns) {
+    const m = html.match(re);
+    if (m && m[1]) {
+      const parsed = parseFlexibleDate(m[1]);
+      if (parsed.timestamp > 0) return parsed;
+    }
+  }
+  return { timestamp: 0, publishedAt: "" };
+}
+
 /**
  * 公式サイトの HTML から最近のニュース・イベントリンク一覧を安全に抽出する
  */
@@ -209,29 +303,15 @@ async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, excludePa
         continue;
       }
 
-      const dateMatch =
-        ctx.match(/(202\d)[年./-](\d{1,2})[月./-](\d{1,2})/) ||
-        absUrl.match(/(202\d)(\d{2})(\d{2})/);
-      let publishedAt = "";
-      let timestamp = 0;
-      if (dateMatch) {
-        const y = Number(dateMatch[1]);
-        const mo = Number(dateMatch[2]);
-        const d = Number(dateMatch[3]);
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}T00:00:00+09:00`;
-          timestamp = Date.parse(iso) || 0;
-          publishedAt = iso;
-        }
-      }
+      const parsedDate = parseFlexibleDate(ctx).timestamp ? parseFlexibleDate(ctx) : parseFlexibleDate(absUrl);
 
       seen.add(absUrl);
       results.push({
         title: clip(rawLabel, 180),
         url: absUrl,
         source: sourceName,
-        publishedAt,
-        timestamp,
+        publishedAt: parsedDate.publishedAt,
+        timestamp: parsedDate.timestamp,
         snippet: clip(ctx, 260)
       });
       if (results.length >= limit) break;
@@ -308,24 +388,35 @@ export function extractArticleTextFromHtml(html, maxChars = 2200) {
 }
 
 /**
- * 単一 URL から記事本文を安全にフェッチして抽出する
+ * 単一 URL から記事本文と実際の公開日時を安全にフェッチして抽出する
  */
-export async function fetchArticleBody(url, maxChars = 2200) {
+export async function fetchArticlePage(url, maxChars = 2400) {
   if (!url || !url.startsWith("https://") || url.includes("news.google.com/")) {
-    return "";
+    return { body: "", actualPublishedAt: "", actualTimestamp: 0 };
   }
   try {
     const { text: html } = await fetchText(url, 9000);
-    return extractArticleTextFromHtml(html, maxChars);
+    const body = extractArticleTextFromHtml(html, maxChars);
+    const pub = extractPublishedDateFromHtml(html);
+    return {
+      body,
+      actualPublishedAt: pub.publishedAt,
+      actualTimestamp: pub.timestamp
+    };
   } catch {
-    return "";
+    return { body: "", actualPublishedAt: "", actualTimestamp: 0 };
   }
 }
 
+export async function fetchArticleBody(url, maxChars = 2400) {
+  const { body } = await fetchArticlePage(url, maxChars);
+  return body;
+}
+
 /**
- * 複数アイテムの元ページ本文を並列数制限付きで取得して body フィールドに付与する
+ * 複数アイテムの元ページ本文と実際の公開日時を並列数制限付きで取得して付与する
  */
-export async function enrichItemsWithBodies(items, { concurrency = 4, maxChars = 2200 } = {}) {
+export async function enrichItemsWithBodies(items, { concurrency = 5, maxChars = 2400 } = {}) {
   let idx = 0;
   async function worker() {
     while (idx < items.length) {
@@ -333,43 +424,18 @@ export async function enrichItemsWithBodies(items, { concurrency = 4, maxChars =
       if (!current || current.body) continue;
       const targetUrl = current.url || current.sources?.[0]?.url;
       if (!targetUrl) continue;
-      const body = await fetchArticleBody(targetUrl, maxChars);
+      const { body, actualPublishedAt, actualTimestamp } = await fetchArticlePage(targetUrl, maxChars);
       if (body && body.length > (current.snippet?.length || 0)) {
         current.body = body;
+      }
+      if (actualTimestamp > 0) {
+        current.actualTimestamp = actualTimestamp;
+        current.actualPublishedAt = actualPublishedAt;
       }
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
   return items;
-}
-
-/**
- * Claude Code の CHANGELOG.md フォールバック（最新版の詳しい変更点付き）
- */
-async function fetchClaudeCodeChangelog() {
-  try {
-    const { text: md } = await fetchText(
-      "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
-    );
-    return md
-      .split(/^## /m)
-      .slice(1, 5)
-      .map((sec) => {
-        const ver = sec.split("\n")[0].trim();
-        const body = sec.slice(ver.length).trim();
-        return {
-          title: `Claude Code v${ver} リリース`,
-          url: `https://github.com/anthropics/claude-code/releases/tag/v${ver}`,
-          source: "Claude Code GitHub",
-          publishedAt: "",
-          timestamp: 0,
-          snippet: clip(body.replace(/\s+/g, " "), 300),
-          body: clip(body, 2000)
-        };
-      });
-  } catch {
-    return [];
-  }
 }
 
 /**
@@ -585,7 +651,8 @@ export async function resolveItemUrls(items) {
 export async function collectCategoryCandidates(categoryKey, ctx) {
   const { nowMs, isMonday, personalContext = "" } = ctx;
   const newsHours = isMonday ? 72 : 24;
-  const newsCutoffMs = nowMs - (newsHours + 10) * 3600 * 1000;
+  // 鮮度を厳守するためマージンは2時間のみ（通常26時間・月曜74時間）
+  const newsCutoffMs = nowMs - (newsHours + 2) * 3600 * 1000;
   const whenParam = isMonday ? "when:3d" : "when:1d";
   const privateTerms = extractPrivateBoostKeywords(personalContext);
 
@@ -594,7 +661,6 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
       const OLSHANSK = "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/";
       const tasks = [
         fetchRssSource("https://github.com/anthropics/claude-code/releases.atom", "Claude Code GitHub", 10),
-        fetchClaudeCodeChangelog(),
         fetchRssSource(OLSHANSK + "feed_anthropic_news.xml", "Anthropic News", 8),
         fetchRssSource(OLSHANSK + "feed_anthropic_engineering.xml", "Anthropic Engineering", 8),
         fetchHtmlLinks({
@@ -603,16 +669,10 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           linkPattern: /^https:\/\/antigravity\.google\//,
           limit: 8
         }),
-        fetchHtmlLinks({
-          url: "https://antigravity.google/blog/",
-          sourceName: "Google Antigravity Blog",
-          linkPattern: /^https:\/\/antigravity\.google\/blog\//,
-          limit: 8
-        }),
         fetchRssSource(
           buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic OR "Google Antigravity") ${whenParam}`),
           "Google News",
-          14
+          16
         ),
         fetchRssSource(
           buildGoogleNewsRssUrl(`("Claude Code" OR Anthropic OR "Google Antigravity") ${whenParam}`, {
@@ -621,17 +681,32 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
             ceid: "US:en"
           }),
           "Google News (EN)",
-          10
+          12
         ),
         fetchRssSource(
           buildGoogleNewsRssUrl(`("AIエージェント" OR "コーディングエージェント" OR Gemini OR OpenAI OR LLM) ${whenParam}`),
           "Google News",
-          14
+          16
         ),
-        fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "ITmedia AI+", 10)
+        fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "ITmedia AI+", 12),
+        fetchRssSource("https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf", "クラウド Watch", 12),
+        fetchRssSource("https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf", "窓の杜", 10)
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 34 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        maxItems: 38,
+        filterFn: (it) => {
+          if (it.source === "クラウド Watch" || it.source === "窓の杜") {
+            return /AI|Claude|Anthropic|Gemini|OpenAI|Copilot|LLM|エージェント|Antigravity|MCP|GPT/i.test(
+              `${it.title} ${it.snippet}`
+            );
+          }
+          if (/Yahoo!ファイナンス|株価・株式情報/.test(`${it.source} ${it.title}`)) return false;
+          return true;
+        }
+      });
     }
 
     case "tech": {
@@ -639,34 +714,49 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource(
           "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ja&gl=JP&ceid=JP:ja",
           "Google News Tech",
-          14
+          16
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`(IT業界 OR スタートアップ OR 半導体 OR 新製品 OR クラウド) ${whenParam}`),
+          buildGoogleNewsRssUrl(
+            `(IT業界 OR スタートアップ OR 半導体 OR 新製品 OR "クラウドサービス" OR AWS OR Azure OR Apple) -クラウドファンディング -CAMPFIRE -READYFOR ${whenParam}`
+          ),
           "Google News",
-          12
+          14
         ),
-        fetchRssSource("https://www.publickey1.jp/atom.xml", "Publickey", 10),
-        fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml", "ITmedia NEWS", 10),
-        fetchRssSource("https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf", "Impress Watch", 10)
+        fetchRssSource("https://www.publickey1.jp/atom.xml", "Publickey", 12),
+        fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml", "ITmedia NEWS", 12),
+        fetchRssSource("https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf", "Impress Watch", 12),
+        fetchRssSource("https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf", "PC Watch", 10),
+        fetchRssSource("https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf", "クラウド Watch", 10)
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 28 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 36,
+        filterFn: (it) => !/CAMPFIRE|READYFOR|Makuake|クラウドファンディング/i.test(`${it.source} ${it.title}`)
+      });
     }
 
     case "domestic": {
       const tasks = [
-        fetchRssSource("https://www.nhk.or.jp/rss/news/cat0.xml", "NHKニュース", 12),
-        fetchRssSource("https://www.nhk.or.jp/rss/news/cat4.xml", "NHK政治", 8),
-        fetchRssSource("https://www.nhk.or.jp/rss/news/cat1.xml", "NHK社会", 8),
+        fetchRssSource("https://www.nhk.or.jp/rss/news/cat0.xml", "NHKニュース", 14),
+        fetchRssSource("https://www.nhk.or.jp/rss/news/cat4.xml", "NHK政治", 10),
+        fetchRssSource("https://www.nhk.or.jp/rss/news/cat1.xml", "NHK社会", 10),
         fetchRssSource(
           "https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja",
           "Google News 国内",
-          12
+          14
         )
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 26 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 32
+      });
     }
 
     case "hokkaido": {
@@ -674,18 +764,18 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource(
           buildGoogleNewsRssUrl(`(札幌 OR 北海道) (北海道新聞 OR HTB OR HBC OR STV OR UHB OR TVh OR NHK札幌) ${whenParam}`),
           "Google News 北海道",
-          16
+          18
         ),
         fetchRssSource(
           buildGoogleNewsRssUrl(`札幌 (市政 OR JR北海道 OR 地下鉄 OR 除雪 OR 大雪 OR 天気 OR 災害 OR 経済) ${whenParam}`),
           "Google News 札幌",
-          14
+          16
         ),
         fetchHtmlLinks({
           url: "https://www.city.sapporo.jp/",
           sourceName: "札幌市公式",
           linkPattern: /^https:\/\/www\.city\.sapporo\.jp\//,
-          limit: 10
+          limit: 12
         })
       ];
       if (privateTerms.areaTerms.length > 0) {
@@ -693,7 +783,12 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         tasks.push(fetchRssSource(buildGoogleNewsRssUrl(areaQuery), "Google News 地域", 12));
       }
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 30 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 34
+      });
     }
 
     case "ntt_nexia": {
@@ -708,12 +803,14 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           url: "https://www.ntt-nexia.co.jp/information/",
           sourceName: "NTTネクシア公式",
           linkPattern: /^https:\/\/www\.ntt-nexia\.co\.jp\/information\//,
+          excludePattern: /\/information\/?$/,
           limit: 15
         }),
         fetchHtmlLinks({
           url: "https://www.ntt-nexia.co.jp/recruit/",
           sourceName: "NTTネクシア採用",
           linkPattern: /^https:\/\/www\.ntt-nexia\.co\.jp\/recruit\//,
+          excludePattern: /\/recruit\/?$/,
           limit: 8
         }),
         fetchHtmlLinks({
@@ -730,53 +827,80 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         })
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: weekCutoffMs, allowUndated: true, maxItems: 20 });
+      // 常設の採用案内ページ等の日付不明リンクを弾き、過去7日以内の日付が確認できる情報のみ残す
+      return dedupeAndFilter(all, { cutoffMs: weekCutoffMs, allowUndated: false, maxItems: 20 });
     }
 
     case "ntt_group": {
-      // クエリを2分割してヒット漏れを防止
+      // ｄメニューニュース（ポータル経由の無関係エンタメ記事）を除外し、NTTグループ本体の発表・報道に絞る
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTTドコモ" OR "ドコモビジネス" OR "NTT" 発表) ${whenParam}`),
+          buildGoogleNewsRssUrl(`("NTTドコモ" OR "ドコモビジネス" OR "NTT" 発表) -dメニュー -ｄメニュー ${whenParam}`),
           "Google News NTT",
-          14
+          16
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN") ${whenParam}`),
+          buildGoogleNewsRssUrl(`("NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN") -dメニュー -ｄメニュー ${whenParam}`),
           "Google News NTT",
-          14
+          16
         ),
+        fetchRssSource("https://k-tai.watch.impress.co.jp/data/rss/1.0/ktw/feed.rdf", "ケータイ Watch", 14),
         fetchHtmlLinks({
           url: "https://group.ntt/jp/newsrelease/",
           sourceName: "NTTグループ公式",
           linkPattern: /^https:\/\/group\.ntt\/jp\/newsrelease\//,
-          limit: 10
+          limit: 12
         }),
         fetchHtmlLinks({
           url: "https://www.ntt-east.co.jp/info/group.html",
           sourceName: "NTT東日本グループ",
-          limit: 8
+          limit: 10
         })
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 28 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 32,
+        filterFn: (it) => {
+          const text = `${it.title} ${it.snippet}`;
+          if (/dメニュー|ｄメニュー/i.test(it.source)) {
+            return /NTT|ドコモ|docomo|IOWN|ahamo|irumo|eximo|d払い|dポイント/i.test(text);
+          }
+          if (it.source === "ケータイ Watch") {
+            return /NTT|ドコモ|docomo|IOWN|ahamo|irumo|eximo|d払い|dポイント/i.test(text);
+          }
+          return true;
+        }
+      });
     }
 
     case "cx": {
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("コールセンター" OR "コンタクトセンター" OR "カスタマーエクスペリエンス") ${whenParam}`),
+          buildGoogleNewsRssUrl(
+            `("コールセンター" OR "コンタクトセンター" OR "カスタマーエクスペリエンス") -ごみ収集 -ゴミ収集 -粗大ごみ ${whenParam}`
+          ),
           "Google News CX",
-          14
+          16
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("コンタクトセンター" OR "カスタマーサポート" OR "BPO") (AI OR 生成AI OR 音声認識 OR 導入) ${whenParam}`),
+          buildGoogleNewsRssUrl(
+            `("コンタクトセンター" OR "カスタマーサポート" OR "BPO" OR "Zendesk" OR "Genesys" OR "PKSHA") (AI OR 生成AI OR 音声認識 OR 導入 OR 連携) -ごみ収集 ${whenParam}`
+          ),
           "Google News CX AI",
-          12
+          16
         )
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 24 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 28,
+        filterFn: (it) => !/ごみ収集|ゴミ収集|粗大ごみ/.test(it.title)
+      });
     }
 
     case "game": {
@@ -784,31 +908,47 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource(
           buildGoogleNewsRssUrl(`ゲーム (新作 OR 発表 OR 発売 OR 任天堂 OR PlayStation OR Steam OR Switch) ${whenParam}`),
           "Google News ゲーム",
-          14
+          16
         ),
-        fetchRssSource("https://automaton-media.com/feed/", "AUTOMATON", 10),
-        fetchRssSource("https://www.4gamer.net/rss/index.xml", "4Gamer.net", 10),
-        fetchRssSource("https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf", "GAME Watch", 10)
+        fetchRssSource("https://automaton-media.com/feed/", "AUTOMATON", 12),
+        fetchRssSource("https://www.4gamer.net/rss/index.xml", "4Gamer.net", 12),
+        fetchRssSource("https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf", "GAME Watch", 12)
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 26 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 34,
+        filterFn: (it) => !/が発売された日です|を振り返る/.test(it.title)
+      });
     }
 
     case "parenting": {
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`(子育て OR 育児 OR 保育 OR 教育 OR こども家庭庁) (制度 OR 政策 OR 支援 OR 研究 OR 話題) ${whenParam}`),
+          buildGoogleNewsRssUrl(
+            `(子育て OR 育児 OR 保育 OR 教育 OR こども家庭庁) (制度 OR 政策 OR 支援 OR 研究 OR 話題) -漫画 -マンガ -コミック ${whenParam}`
+          ),
           "Google News 子育て",
-          16
+          18
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`(少子化対策 OR 児童手当 OR 保育園 OR 小児医療 OR 予防接種) ${whenParam}`),
+          buildGoogleNewsRssUrl(
+            `(少子化対策 OR 児童手当 OR 保育園 OR 小児医療 OR 予防接種) -漫画 -マンガ ${whenParam}`
+          ),
           "Google News 育児",
-          12
+          14
         )
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 24 });
+      return dedupeAndFilter(all, {
+        cutoffMs: newsCutoffMs,
+        allowUndated: false,
+        requireJapanese: true,
+        maxItems: 28,
+        filterFn: (it) => !/漫画|マンガ|コミック|画像\d+\s*\//.test(it.title)
+      });
     }
 
     case "outing": {
@@ -819,14 +959,14 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           sourceName: "さっぽろ子育て情報サイト",
           linkPattern: /^https:\/\/kosodate\.city\.sapporo\.jp\/event\//,
           excludePattern: /calendar\.html|index\.html$/,
-          limit: 16
+          limit: 18
         }),
         fetchHtmlLinks({
           url: "https://www.city.sapporo.jp/cgi-bin/event_cal_multi/calendar.cgi?type=1",
           sourceName: "札幌市イベントカレンダー",
           linkPattern: /^https:\/\/www\.city\.sapporo\.jp\//,
           excludePattern: /calendar\.cgi|index\.html$/,
-          limit: 16
+          limit: 18
         }),
         fetchHtmlLinks({
           url: "https://www.city.sapporo.jp/kyoiku/kanko/event/index.html",
@@ -844,12 +984,12 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource(
           buildGoogleNewsRssUrl(`札幌 イベント (親子 OR 子ども OR キッズ OR 幼児 OR 無料 OR 体験) when:21d`),
           "Google News 札幌おでかけ",
-          16
+          18
         ),
         fetchRssSource(
           buildGoogleNewsRssUrl(`札幌 (イベント OR 展示 OR イルミネーション OR まつり OR フェス OR グルメ OR ライブ) when:14d`),
           "Google News 札幌イベント",
-          14
+          16
         )
       ];
       if (privateTerms.areaTerms.length > 0) {
@@ -861,7 +1001,12 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         tasks.push(fetchRssSource(buildGoogleNewsRssUrl(qFac), "Google News 施設イベント", 12));
       }
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: eventPubCutoffMs, allowUndated: true, maxItems: 42 });
+      return dedupeAndFilter(all, {
+        cutoffMs: eventPubCutoffMs,
+        allowUndated: true,
+        requireJapanese: true,
+        maxItems: 48
+      });
     }
 
     default:

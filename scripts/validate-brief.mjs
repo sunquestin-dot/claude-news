@@ -90,8 +90,8 @@ export function validateBrief(brief, options = {}) {
     errors.push("scope が空または短すぎます");
   }
 
-  if (!Array.isArray(brief.picks) || brief.picks.length < 1 || brief.picks.length > 3) {
-    errors.push("picks は 1〜3 件の配列である必要があります");
+  if (!Array.isArray(brief.picks) || brief.picks.length < 1 || brief.picks.length > 4) {
+    errors.push("picks は 1〜4 件の配列である必要があります");
   } else {
     brief.picks.forEach((p, idx) => {
       if (typeof p !== "string" || !p.trim()) {
@@ -196,8 +196,8 @@ export function validateBrief(brief, options = {}) {
     }
   }
 
-  if (totalNewsCount > 22) {
-    errors.push(`ニュース分野（1〜8、NTTネクシア除く）の本数が多すぎます: ${totalNewsCount}本（上限目安20本）`);
+  if (totalNewsCount > 28) {
+    errors.push(`ニュース分野（1〜8、NTTネクシア除く）の本数が多すぎます: ${totalNewsCount}本（上限目安26本）`);
   }
 
   if (!hasNexiaItem && typeof brief.footer === "string" && !brief.footer.includes(NEXIA_NONE_TEXT)) {
