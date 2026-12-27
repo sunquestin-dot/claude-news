@@ -137,11 +137,37 @@ export function parseRssOrAtom(xml, fallbackSource = "") {
     .filter((it) => it.title && it.url.startsWith("https://"));
 }
 
+let gnewsQueue = Promise.resolve();
+let lastGnewsAt = 0;
+
+function paceGoogleNews(fn) {
+  const run = gnewsQueue.then(async () => {
+    const wait = Math.max(0, 650 - (Date.now() - lastGnewsAt));
+    if (wait > 0) await sleep(wait);
+    lastGnewsAt = Date.now();
+    return fn();
+  });
+  gnewsQueue = run.catch(() => {});
+  return run;
+}
+
 async function fetchRssSource(url, fallbackSource, limit = 15) {
-  try {
+  const isGnews = url.includes("news.google.com/");
+  const attemptFetch = async () => {
     const { text } = await fetchText(url);
     return parseRssOrAtom(text, fallbackSource).slice(0, limit);
+  };
+  try {
+    return isGnews ? await paceGoogleNews(attemptFetch) : await attemptFetch();
   } catch {
+    if (isGnews) {
+      await sleep(1800);
+      try {
+        return await paceGoogleNews(attemptFetch);
+      } catch {
+        return [];
+      }
+    }
     return [];
   }
 }
