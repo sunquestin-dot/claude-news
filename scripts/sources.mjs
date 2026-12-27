@@ -1,4 +1,5 @@
 // 分野別の無料ニュース検索（Google News RSS・主要メディアRSS・公式サイト直接取得）
+// ＋ 選ばれた記事・イベントの元ページ本文を直接取得して精読データ化するモジュール
 // 外部ライブラリ不要（Node.js 22 標準 fetch のみ）
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -33,6 +34,8 @@ const stripTags = (html = "") =>
     html
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+      .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
       .replace(/<[^>]+>/g, " ")
   )
     .replace(/\s+/g, " ")
@@ -54,7 +57,7 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchText(url, timeoutMs = 12000) {
+async function fetchText(url, timeoutMs = 11000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -63,10 +66,15 @@ async function fetchText(url, timeoutMs = 12000) {
       signal: controller.signal,
       headers: {
         "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "ja,en-US;q=0.8,en;q=0.6"
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const contentType = res.headers.get("content-type") || "";
+    if (/application\/pdf|image\/|audio\/|video\//i.test(contentType)) {
+      throw new Error("Binary content");
+    }
     return { text: await res.text(), finalUrl: res.url || url };
   } finally {
     clearTimeout(timer);
@@ -97,7 +105,6 @@ export function parseRssOrAtom(xml, fallbackSource = "") {
       const sourceTag = extractTag(b, "source");
       let source = sourceTag || fallbackSource;
 
-      // Google News RSS のタイトル末尾の " - 媒体名" を分離
       if (sourceTag && title.endsWith(` - ${sourceTag}`)) {
         title = title.slice(0, -(sourceTag.length + 3)).trim();
       } else if (!source && title.includes(" - ")) {
@@ -114,7 +121,6 @@ export function parseRssOrAtom(xml, fallbackSource = "") {
         extractTag(b, "content:encoded") ||
         extractTag(b, "content");
       let snippet = stripTags(rawDesc);
-      // Google News の description はタイトル繰り返しのみなので軽く整理
       if (snippet === title || snippet.startsWith(title)) {
         snippet = snippet.slice(title.length).trim();
       }
@@ -125,7 +131,7 @@ export function parseRssOrAtom(xml, fallbackSource = "") {
         source: source || fallbackSource || "Web",
         publishedAt: timestamp ? new Date(timestamp).toISOString() : "",
         timestamp,
-        snippet: clip(snippet, 260)
+        snippet: clip(snippet, 300)
       };
     })
     .filter((it) => it.title && it.url.startsWith("https://"));
@@ -143,20 +149,19 @@ async function fetchRssSource(url, fallbackSource, limit = 15) {
 /**
  * 公式サイトの HTML から最近のニュース・イベントリンク一覧を安全に抽出する
  */
-async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, filterKeyword, limit = 12 }) {
+async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, excludePattern, filterKeyword, limit = 14 }) {
   try {
     const { text: html, finalUrl } = await fetchText(url);
     const base = baseUrl || finalUrl || url;
     const results = [];
     const seen = new Set();
 
-    // 周辺の日付も拾えるよう、<a> タグと直前のコンテキストを走査
     const anchorRe = /<a\s+[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
     let m;
     while ((m = anchorRe.exec(html)) !== null) {
       const href = decodeEntities(m[1]).trim();
       const rawLabel = stripTags(m[2]);
-      if (!href || !rawLabel || rawLabel.length < 6) continue;
+      if (!href || !rawLabel || rawLabel.length < 5) continue;
       if (/^(javascript:|mailto:|tel:)/i.test(href)) continue;
 
       let absUrl;
@@ -167,11 +172,11 @@ async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, filterKey
       }
       if (!absUrl.startsWith("https://")) continue;
       if (linkPattern && !linkPattern.test(absUrl)) continue;
+      if (excludePattern && excludePattern.test(absUrl)) continue;
       if (seen.has(absUrl)) continue;
 
-      // リンクの前後 220 文字から日付を抽出
-      const ctxStart = Math.max(0, m.index - 180);
-      const ctxEnd = Math.min(html.length, m.index + m[0].length + 120);
+      const ctxStart = Math.max(0, m.index - 220);
+      const ctxEnd = Math.min(html.length, m.index + m[0].length + 180);
       const ctx = stripTags(html.slice(ctxStart, ctxEnd));
 
       if (filterKeyword && !filterKeyword.test(`${rawLabel} ${ctx}`)) {
@@ -201,7 +206,7 @@ async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, filterKey
         source: sourceName,
         publishedAt,
         timestamp,
-        snippet: clip(ctx, 220)
+        snippet: clip(ctx, 260)
       });
       if (results.length >= limit) break;
     }
@@ -213,7 +218,107 @@ async function fetchHtmlLinks({ url, sourceName, baseUrl, linkPattern, filterKey
 }
 
 /**
- * Claude Code の CHANGELOG.md フォールバック
+ * 記事・公式イベントページの HTML から本文テキスト（段落・テーブル・定義リスト・meta概要）を抽出する
+ */
+export function extractArticleTextFromHtml(html, maxChars = 2200) {
+  if (typeof html !== "string" || !html) return "";
+
+  const metaDesc =
+    extractAttr(html, /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i) ||
+    extractAttr(html, /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i) ||
+    extractAttr(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ||
+    extractAttr(html, /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
+
+  // ノイズ領域を除去
+  let cleaned = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<header[\s\S]*?<\/header>/gi, " ")
+    .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
+    .replace(/<aside[\s\S]*?<\/aside>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ");
+
+  // <article> または <main> があれば優先的にスコープを絞る
+  const articleMatch = cleaned.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  const mainMatch = cleaned.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  const scope =
+    (articleMatch && stripTags(articleMatch[1]).length > 180 && articleMatch[1]) ||
+    (mainMatch && stripTags(mainMatch[1]).length > 180 && mainMatch[1]) ||
+    cleaned;
+
+  // テーブル行・定義リスト・見出し・段落を構造を保って読みやすくテキスト化
+  const formatted = decodeEntities(
+    scope
+      .replace(/<\/(tr|dt|dd|p|li|h[1-6]|div|section|br)>/gi, "\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(th|td)>/gi, "：")
+      .replace(/<[^>]+>/g, " ")
+  );
+
+  const lines = formatted
+    .split(/\n+/)
+    .map((l) => l.replace(/[ \t]+/g, " ").replace(/：+/g, "：").trim())
+    .filter((l) => l.length >= 6 && !/^(メニュー|トップへ|閉じる|ホーム|検索|シェア|ツイート|ログイン|会員登録|広告|PR)$/.test(l));
+
+  // 重複行を省いて連結
+  const uniqueLines = [];
+  const seen = new Set();
+  if (metaDesc && metaDesc.length >= 15) {
+    uniqueLines.push(`【概要】${metaDesc}`);
+    seen.add(metaDesc.slice(0, 40));
+  }
+  for (const line of lines) {
+    const key = line.slice(0, 40);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    uniqueLines.push(line);
+    if (uniqueLines.join("\n").length >= maxChars) break;
+  }
+
+  return clip(uniqueLines.join("\n"), maxChars);
+}
+
+/**
+ * 単一 URL から記事本文を安全にフェッチして抽出する
+ */
+export async function fetchArticleBody(url, maxChars = 2200) {
+  if (!url || !url.startsWith("https://") || url.includes("news.google.com/")) {
+    return "";
+  }
+  try {
+    const { text: html } = await fetchText(url, 9000);
+    return extractArticleTextFromHtml(html, maxChars);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * 複数アイテムの元ページ本文を並列数制限付きで取得して body フィールドに付与する
+ */
+export async function enrichItemsWithBodies(items, { concurrency = 4, maxChars = 2200 } = {}) {
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const current = items[idx++];
+      if (!current || current.body) continue;
+      const targetUrl = current.url || current.sources?.[0]?.url;
+      if (!targetUrl) continue;
+      const body = await fetchArticleBody(targetUrl, maxChars);
+      if (body && body.length > (current.snippet?.length || 0)) {
+        current.body = body;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
+  return items;
+}
+
+/**
+ * Claude Code の CHANGELOG.md フォールバック（最新版の詳しい変更点付き）
  */
 async function fetchClaudeCodeChangelog() {
   try {
@@ -222,17 +327,18 @@ async function fetchClaudeCodeChangelog() {
     );
     return md
       .split(/^## /m)
-      .slice(1, 6)
+      .slice(1, 5)
       .map((sec) => {
         const ver = sec.split("\n")[0].trim();
-        const body = sec.slice(ver.length).trim().replace(/\s+/g, " ");
+        const body = sec.slice(ver.length).trim();
         return {
           title: `Claude Code v${ver} リリース`,
           url: `https://github.com/anthropics/claude-code/releases/tag/v${ver}`,
           source: "Claude Code GitHub",
           publishedAt: "",
           timestamp: 0,
-          snippet: clip(body, 260)
+          snippet: clip(body.replace(/\s+/g, " "), 300),
+          body: clip(body, 2000)
         };
       });
   } catch {
@@ -245,7 +351,7 @@ async function fetchClaudeCodeChangelog() {
  */
 function extractPrivateBoostKeywords(personalContext = "") {
   if (!personalContext || typeof personalContext !== "string") {
-    return { areaTerms: [], outingTerms: [] };
+    return { areaTerms: [], outingTerms: [], ageTerms: [] };
   }
   const areaTerms = [];
   const wardMatches = personalContext.match(/[一-龥ぁ-んァ-ヶ]{1,5}区/g) ?? [];
@@ -258,22 +364,30 @@ function extractPrivateBoostKeywords(personalContext = "") {
   }
 
   const outingTerms = [];
-  // 一般的な施設カテゴリ語のみを抽出（具体的な施設名は PERSONAL_CONTEXT から動的に拾う）
+  // 一般的な施設カテゴリ語やカタカナ複合語を PERSONAL_CONTEXT から動的に拾う（ログ非出力）
   const facilityMatches =
     personalContext.match(
-      /[一-龥ぁ-んァ-ヶー]{2,12}(?:動物園|科学館|公園|児童会館|博物館|美術館|水族館|図書館|モール|プラザ)/g
+      /[一-龥ぁ-んァ-ヶー]{2,12}(?:動物園|科学館|公園|児童会館|博物館|美術館|水族館|図書館|モール|プラザ|センター)|[ァ-ヶー]{4,14}/g
     ) ?? [];
   for (const f of facilityMatches) {
-    if (!outingTerms.includes(f)) outingTerms.push(f);
+    if (!outingTerms.includes(f) && !/^(イベント|アクセス|スポット|エリア|キッズ)$/.test(f)) {
+      outingTerms.push(f);
+    }
+  }
+
+  const ageTerms = [];
+  if (/未就学|幼児|歳|子ども|親子|キッズ/.test(personalContext)) {
+    ageTerms.push("未就学児", "親子", "キッズ", "幼児");
   }
 
   return {
     areaTerms: areaTerms.slice(0, 4),
-    outingTerms: outingTerms.slice(0, 6)
+    outingTerms: outingTerms.slice(0, 6),
+    ageTerms: ageTerms.slice(0, 4)
   };
 }
 
-function dedupeAndFilter(items, { cutoffMs = 0, allowUndated = false, maxItems = 28 } = {}) {
+function dedupeAndFilter(items, { cutoffMs = 0, allowUndated = false, maxItems = 30 } = {}) {
   const seenUrl = new Set();
   const seenTitle = new Set();
   const out = [];
@@ -297,7 +411,6 @@ function dedupeAndFilter(items, { cutoffMs = 0, allowUndated = false, maxItems =
 
 /**
  * 選択された Google News RSS URL を元記事の正規 URL へ解決する
- * 1) 旧 Base64 Protobuf デコード  2) 2-step batchexecute (Fbv4je)
  */
 export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
   if (typeof url !== "string" || !url.startsWith("https://news.google.com/")) {
@@ -314,7 +427,6 @@ export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
     const buf = Buffer.from(b64, "base64");
     const httpIdx = buf.indexOf("https://");
     if (httpIdx > 0) {
-      // 直前バイトが varint 長さなら正確に切り出す（127バイト以下または2バイトvarint）
       let urlLen = buf[httpIdx - 1];
       if (httpIdx >= 2 && (buf[httpIdx - 2] & 0x80) !== 0) {
         urlLen = (buf[httpIdx - 2] & 0x7f) | (buf[httpIdx - 1] << 7);
@@ -384,22 +496,26 @@ export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
 }
 
 /**
- * 選ばれたアイテムの Google News URL をまとめて解決する（429回避のため間隔を空けて直列実行）
+ * 選ばれたアイテム（または候補）の Google News URL を解決する
  */
 export async function resolveItemUrls(items) {
   const urlCache = new Map();
   for (const item of items) {
-    if (!Array.isArray(item.sources)) continue;
+    if (item?.url && item.url.startsWith("https://news.google.com/")) {
+      if (!urlCache.has(item.url)) {
+        urlCache.set(item.url, await decodeGoogleNewsUrl(item.url));
+        await sleep(320);
+      }
+      item.url = urlCache.get(item.url);
+    }
+    if (!Array.isArray(item?.sources)) continue;
     for (const src of item.sources) {
       if (!src?.url || !src.url.startsWith("https://news.google.com/")) continue;
-      if (urlCache.has(src.url)) {
-        src.url = urlCache.get(src.url);
-        continue;
+      if (!urlCache.has(src.url)) {
+        urlCache.set(src.url, await decodeGoogleNewsUrl(src.url));
+        await sleep(320);
       }
-      const resolved = await decodeGoogleNewsUrl(src.url);
-      urlCache.set(src.url, resolved);
-      src.url = resolved;
-      await sleep(350);
+      src.url = urlCache.get(src.url);
     }
   }
   return items;
@@ -407,13 +523,10 @@ export async function resolveItemUrls(items) {
 
 /**
  * 分野ごとの候補記事リストを収集する
- * @param {string} categoryKey
- * @param {{ nowMs: number, isMonday: boolean, isFriday: boolean, personalContext?: string }} ctx
  */
 export async function collectCategoryCandidates(categoryKey, ctx) {
   const { nowMs, isMonday, personalContext = "" } = ctx;
   const newsHours = isMonday ? 72 : 24;
-  // 配信時刻のズレを考慮した安全な取得幅
   const newsCutoffMs = nowMs - (newsHours + 10) * 3600 * 1000;
   const whenParam = isMonday ? "when:3d" : "when:1d";
   const privateTerms = extractPrivateBoostKeywords(personalContext);
@@ -460,7 +573,7 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource("https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "ITmedia AI+", 10)
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 32 });
+      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 34 });
     }
 
     case "tech": {
@@ -517,17 +630,15 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           limit: 10
         })
       ];
-      // PERSONAL_CONTEXT 由来の地域語があればメモリ上のみで補助検索（ログ非出力）
       if (privateTerms.areaTerms.length > 0) {
         const areaQuery = `札幌 (${privateTerms.areaTerms.slice(0, 3).join(" OR ")}) ${whenParam}`;
-        tasks.push(fetchRssSource(buildGoogleNewsRssUrl(areaQuery), "Google News 地域", 10));
+        tasks.push(fetchRssSource(buildGoogleNewsRssUrl(areaQuery), "Google News 地域", 12));
       }
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 28 });
+      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 30 });
     }
 
     case "ntt_nexia": {
-      // NTTネクシアだけは過去7日間に広げて徹底確認
       const weekCutoffMs = nowMs - 8 * 24 * 3600 * 1000;
       const tasks = [
         fetchRssSource(
@@ -565,11 +676,17 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
     }
 
     case "ntt_group": {
+      // クエリを2分割してヒット漏れを防止
       const tasks = [
         fetchRssSource(
-          buildGoogleNewsRssUrl(`("NTT" OR "NTTドコモ" OR "ドコモビジネス" OR "NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN") ${whenParam}`),
+          buildGoogleNewsRssUrl(`("NTTドコモ" OR "ドコモビジネス" OR "NTT" 発表) ${whenParam}`),
           "Google News NTT",
-          16
+          14
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(`("NTT東日本" OR "NTT西日本" OR "NTTデータ" OR "IOWN") ${whenParam}`),
+          "Google News NTT",
+          14
         ),
         fetchHtmlLinks({
           url: "https://group.ntt/jp/newsrelease/",
@@ -584,7 +701,7 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         })
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 24 });
+      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: true, maxItems: 28 });
     }
 
     case "cx": {
@@ -601,7 +718,7 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         )
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 22 });
+      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 24 });
     }
 
     case "game": {
@@ -629,28 +746,36 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         fetchRssSource(
           buildGoogleNewsRssUrl(`(少子化対策 OR 児童手当 OR 保育園 OR 小児医療 OR 予防接種) ${whenParam}`),
           "Google News 育児",
-          10
+          12
         )
       ];
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 22 });
+      return dedupeAndFilter(all, { cutoffMs: newsCutoffMs, allowUndated: false, maxItems: 24 });
     }
 
     case "outing": {
-      // イベント告知は少し前に公開されていても今後2週間開催なら対象なので30日以内の告知を広く集める
-      const eventPubCutoffMs = nowMs - 30 * 24 * 3600 * 1000;
+      const eventPubCutoffMs = nowMs - 45 * 24 * 3600 * 1000;
       const tasks = [
         fetchHtmlLinks({
           url: "https://kosodate.city.sapporo.jp/event/calendar.html",
           sourceName: "さっぽろ子育て情報サイト",
-          linkPattern: /^https:\/\/kosodate\.city\.sapporo\.jp\//,
+          linkPattern: /^https:\/\/kosodate\.city\.sapporo\.jp\/event\//,
+          excludePattern: /calendar\.html|index\.html$/,
           limit: 16
         }),
         fetchHtmlLinks({
-          url: "https://www.city.sapporo.jp/cgi-bin/event_cal_multi/calendar.cgi",
+          url: "https://www.city.sapporo.jp/cgi-bin/event_cal_multi/calendar.cgi?type=1",
           sourceName: "札幌市イベントカレンダー",
           linkPattern: /^https:\/\/www\.city\.sapporo\.jp\//,
+          excludePattern: /calendar\.cgi|index\.html$/,
           limit: 16
+        }),
+        fetchHtmlLinks({
+          url: "https://www.city.sapporo.jp/kyoiku/kanko/event/index.html",
+          sourceName: "札幌市観光イベント",
+          linkPattern: /^https:\/\/www\.city\.sapporo\.jp\//,
+          excludePattern: /index\.html$/,
+          limit: 10
         }),
         fetchHtmlLinks({
           url: "https://association.sapporo.travel/",
@@ -659,23 +784,26 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           limit: 8
         }),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`札幌 イベント (子ども OR 親子 OR ファミリー OR 無料 OR 体験) when:14d`),
+          buildGoogleNewsRssUrl(`札幌 イベント (親子 OR 子ども OR キッズ OR 幼児 OR 無料 OR 体験) when:21d`),
           "Google News 札幌おでかけ",
-          14
+          16
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`札幌 (イベント OR 展示 OR まつり OR イルミネーション OR ライブ OR グルメ) when:14d`),
+          buildGoogleNewsRssUrl(`札幌 (イベント OR 展示 OR イルミネーション OR まつり OR フェス OR グルメ OR ライブ) when:14d`),
           "Google News 札幌イベント",
-          12
+          14
         )
       ];
-      if (privateTerms.areaTerms.length > 0 || privateTerms.outingTerms.length > 0) {
-        const extraTerms = [...privateTerms.areaTerms.slice(0, 2), ...privateTerms.outingTerms.slice(0, 4)];
-        const q = `札幌 イベント (${extraTerms.join(" OR ")}) when:21d`;
-        tasks.push(fetchRssSource(buildGoogleNewsRssUrl(q), "Google News 札幌おでかけ", 12));
+      if (privateTerms.areaTerms.length > 0) {
+        const qArea = `札幌 (${privateTerms.areaTerms.slice(0, 3).join(" OR ")}) (イベント OR 子ども OR 遊び OR 開催) when:21d`;
+        tasks.push(fetchRssSource(buildGoogleNewsRssUrl(qArea), "Google News 地域イベント", 12));
+      }
+      if (privateTerms.outingTerms.length > 0) {
+        const qFac = `札幌 (${privateTerms.outingTerms.slice(0, 4).join(" OR ")}) (イベント OR 開催 OR 体験 OR 展示) when:21d`;
+        tasks.push(fetchRssSource(buildGoogleNewsRssUrl(qFac), "Google News 施設イベント", 12));
       }
       const all = (await Promise.all(tasks)).flat();
-      return dedupeAndFilter(all, { cutoffMs: eventPubCutoffMs, allowUndated: true, maxItems: 34 });
+      return dedupeAndFilter(all, { cutoffMs: eventPubCutoffMs, allowUndated: true, maxItems: 42 });
     }
 
     default:

@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "使用する Gemini モデル（空欄ならデフォルト: gemini-3.5-flash-lite）"
+        description: "一次選別モデル（空欄ならデフォルト: gemini-3.5-flash-lite）"
+        required: false
+        default: ""
+      writer_model:
+        description: "本執筆・編集モデル（空欄ならデフォルト: gemini-helium → gemini-3.8-flash）"
         required: false
         default: ""
       use_grounding:
@@ -49,6 +53,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PERSONAL_CONTEXT: ${{ secrets.PERSONAL_CONTEXT }}
           GEMINI_MODEL: ${{ github.event.inputs.model || '' }}
+          GEMINI_WRITER_MODEL: ${{ github.event.inputs.writer_model || '' }}
           GEMINI_USE_GROUNDING: ${{ github.event.inputs.use_grounding || 'false' }}
           TARGET_DATE: ${{ github.event.inputs.target_date || '' }}
         run: node scripts/generate-brief.mjs

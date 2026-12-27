@@ -1,30 +1,46 @@
 // Gemini API クライアント（外部依存なし・APIキーはヘッダー送信＆ログ出力禁止）
+// モデル別のレート制限ペーシングと上位モデル→フォールバック切替に対応
 
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
-const MIN_INTERVAL_MS = Number(process.env.GEMINI_MIN_INTERVAL_MS || 4500);
 
-let lastRequestAt = 0;
-let totalCalls = 0;
+const lastCallByModel = new Map();
+const callCountsByModel = new Map();
+
+export function getCallCounts() {
+  return Object.fromEntries(callCountsByModel.entries());
+}
 
 export function getCallCount() {
-  return totalCalls;
+  let sum = 0;
+  for (const n of callCountsByModel.values()) sum += n;
+  return sum;
 }
 
 export function resetCallCount() {
-  totalCalls = 0;
+  callCountsByModel.clear();
 }
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function paceRequest() {
-  const now = Date.now();
-  const wait = lastRequestAt + MIN_INTERVAL_MS - now;
+function getMinIntervalMs(model) {
+  if (process.env.GEMINI_MIN_INTERVAL_MS) {
+    return Number(process.env.GEMINI_MIN_INTERVAL_MS);
+  }
+  // Flash-Lite は 15 RPM 目安（4.5秒間隔）、上位モデル (Helium / 3.8 Flash 等) は 5 RPM 目安（13秒間隔）
+  if (/flash-lite/i.test(model)) return 4500;
+  return 13000;
+}
+
+async function paceRequest(model) {
+  const interval = getMinIntervalMs(model);
+  const last = lastCallByModel.get(model) || 0;
+  const wait = last + interval - Date.now();
   if (wait > 0) {
     await sleep(wait);
   }
-  lastRequestAt = Date.now();
+  lastCallByModel.set(model, Date.now());
 }
 
 export function extractJsonObject(text) {
@@ -32,7 +48,6 @@ export function extractJsonObject(text) {
     throw new Error("Gemini 応答テキストが空です");
   }
   let cleaned = text.trim();
-  // Markdown コードブロックを剥がす
   const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenced) {
     cleaned = fenced[1].trim();
@@ -93,7 +108,8 @@ export async function callGeminiJson({
   userPrompt,
   useGrounding = false,
   temperature = 0.2,
-  maxOutputTokens = 4096
+  maxOutputTokens = 4096,
+  timeoutMs = 90000
 }) {
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY が設定されていません");
@@ -122,15 +138,15 @@ export async function callGeminiJson({
     body.generationConfig.responseMimeType = "application/json";
   }
 
-  const maxAttempts = 4;
+  const maxAttempts = 3;
   let lastError = null;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    await paceRequest();
-    totalCalls++;
+    await paceRequest(model);
+    callCountsByModel.set(model, (callCountsByModel.get(model) || 0) + 1);
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 60000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
       const res = await fetch(endpoint, {
@@ -145,7 +161,6 @@ export async function callGeminiJson({
 
       const rawText = await res.text();
       if (!res.ok) {
-        // API キーが万が一含まれても出さないよう、ステータスと簡潔なエラーメッセージのみ抽出
         let errMsg = `HTTP ${res.status}`;
         let errStatus = "";
         try {
@@ -160,13 +175,12 @@ export async function callGeminiJson({
         err.httpStatus = res.status;
         err.apiStatus = errStatus;
 
-        // 429 / 500 / 503 はリトライ（ただし無料枠の Search Grounding 非対応 429 は即フォールバック判定できるよう短縮）
         const retryable = res.status === 429 || res.status === 500 || res.status === 503;
         if (retryable && attempt < maxAttempts) {
           const backoff = useGrounding && res.status === 429
             ? 3000 * attempt
-            : Math.min(30000, 4000 * 2 ** (attempt - 1));
-          console.warn(`[gemini] リトライ ${attempt}/${maxAttempts - 1} (${res.status}) - ${backoff}ms 待機`);
+            : Math.min(25000, 4000 * 2 ** (attempt - 1));
+          console.warn(`[gemini:${model}] リトライ ${attempt}/${maxAttempts - 1} (${res.status}) - ${backoff}ms 待機`);
           await sleep(backoff);
           lastError = err;
           continue;
@@ -185,7 +199,7 @@ export async function callGeminiJson({
 
       if (!text) {
         const reason = candidate?.finishReason || payload?.promptFeedback?.blockReason || "EMPTY";
-        throw new Error(`Gemini 応答が空でした (reason=${reason})`);
+        throw new Error(`Gemini 応答が空でした (${model}, reason=${reason})`);
       }
 
       const groundingChunks = [];
@@ -200,12 +214,12 @@ export async function callGeminiJson({
       }
 
       const data = extractJsonObject(text);
-      return { data, groundingChunks };
+      return { data, groundingChunks, model };
     } catch (err) {
       lastError = err;
       const isNetworkOrParse = !err.httpStatus && attempt < maxAttempts;
       if (isNetworkOrParse) {
-        console.warn(`[gemini] 一時エラーのためリトライ ${attempt}/${maxAttempts - 1}: ${err.message}`);
+        console.warn(`[gemini:${model}] 一時エラーのためリトライ ${attempt}/${maxAttempts - 1}: ${err.message}`);
         await sleep(3000 * attempt);
         continue;
       }
@@ -215,5 +229,26 @@ export async function callGeminiJson({
     }
   }
 
-  throw lastError || new Error("Gemini API 呼び出しに失敗しました");
+  throw lastError || new Error(`Gemini API 呼び出しに失敗しました (${model})`);
+}
+
+/**
+ * 候補モデルの優先順位リストを順に試し、混雑 (503) や上限 (429) や未提供 (404) の場合は次へフォールバックする
+ */
+export async function callGeminiJsonWithFallback({ models, ...rest }) {
+  const uniqueModels = [...new Set(models.filter(Boolean))];
+  let lastErr = null;
+  for (let i = 0; i < uniqueModels.length; i++) {
+    const model = uniqueModels[i];
+    try {
+      return await callGeminiJson({ ...rest, model });
+    } catch (err) {
+      lastErr = err;
+      if (i < uniqueModels.length - 1) {
+        console.warn(`[gemini] ${model} で失敗したため ${uniqueModels[i + 1]} へフォールバックします: ${err.message}`);
+        continue;
+      }
+    }
+  }
+  throw lastErr || new Error("すべてのモデルで Gemini API 呼び出しに失敗しました");
 }
