@@ -308,13 +308,28 @@ export async function decodeGoogleNewsUrl(url, timeoutMs = 9000) {
   if (!idMatch) return url;
   const articleId = idMatch[1];
 
-  // 1) レガシー Base64 Protobuf 内に平文 URL があるケース
+  // 1) レガシー Base64 Protobuf 内に平文 URL があるケース（varint 長さで正確に切り出す）
   try {
     const b64 = articleId.replace(/-/g, "+").replace(/_/g, "/");
-    const decoded = Buffer.from(b64, "base64").toString("latin1");
-    const plain = decoded.match(/https:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/);
-    if (plain && !plain[0].includes("news.google.com") && !plain[0].includes("AU_yqL")) {
-      return plain[0];
+    const buf = Buffer.from(b64, "base64");
+    const httpIdx = buf.indexOf("https://");
+    if (httpIdx > 0) {
+      // 直前バイトが varint 長さなら正確に切り出す（127バイト以下または2バイトvarint）
+      let urlLen = buf[httpIdx - 1];
+      if (httpIdx >= 2 && (buf[httpIdx - 2] & 0x80) !== 0) {
+        urlLen = (buf[httpIdx - 2] & 0x7f) | (buf[httpIdx - 1] << 7);
+      }
+      if (urlLen > 10 && httpIdx + urlLen <= buf.length) {
+        const candidate = buf.subarray(httpIdx, httpIdx + urlLen).toString("utf8");
+        if (
+          candidate.startsWith("https://") &&
+          !/[\s\x00-\x1f\x7f]/.test(candidate) &&
+          !candidate.includes("news.google.com") &&
+          !candidate.includes("AU_yqL")
+        ) {
+          return candidate;
+        }
+      }
     }
   } catch {
     // 次へ

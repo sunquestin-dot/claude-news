@@ -221,8 +221,9 @@ export function validateBrief(brief, options = {}) {
       errors.push("script 内の NTT は「エヌティーティー」と表記してください");
     }
     const sentences = script.split("。").map((s) => s.trim()).filter(Boolean);
-    if (sentences.length < 3) {
-      errors.push("script の文数が少なすぎます（「。」で区切ってください）");
+    const minSentences = Math.max(4, (Array.isArray(brief.sections) ? brief.sections.length : 1) * 2);
+    if (sentences.length < minSentences) {
+      errors.push(`script の文数が少なすぎます（${sentences.length}文 / 最低${minSentences}文以上。全分野を読み上げてください）`);
     }
   }
 
