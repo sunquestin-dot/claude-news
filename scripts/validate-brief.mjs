@@ -196,8 +196,8 @@ export function validateBrief(brief, options = {}) {
     }
   }
 
-  if (totalNewsCount > 30) {
-    errors.push(`ニュース分野（1〜8、NTTネクシア除く）の本数が多すぎます: ${totalNewsCount}本（上限目安28本）`);
+  if (totalNewsCount > 32) {
+    errors.push(`ニュース分野（1〜8、NTTネクシア除く）の本数が多すぎます: ${totalNewsCount}本（上限目安30本）`);
   }
 
   if (!hasNexiaItem && typeof brief.footer === "string" && !brief.footer.includes(NEXIA_NONE_TEXT)) {

@@ -952,6 +952,23 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
 
     case "game": {
       const tasks = [
+        // FF14 公式 Lodestone RSS（トピックス＆お知らせ）
+        fetchRssSource("https://jp.finalfantasyxiv.com/lodestone/news/topics.xml", "FF14 Lodestone公式", 12),
+        fetchRssSource("https://jp.finalfantasyxiv.com/lodestone/news/news.xml", "FF14 Lodestoneお知らせ", 10),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `("FF14" OR "ファイナルファンタジーXIV" OR "ファイナルファンタジー14" OR "FFXIV") -YouTube ${whenParam}`
+          ),
+          "Google News FF14",
+          16
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `("スクウェア・エニックス" OR "スクエニ" OR "ドラゴンクエスト" OR "ファイナルファンタジー" OR "キングダムハーツ" OR "ニーア") -FF14 -YouTube ${whenParam}`
+          ),
+          "Google News スクエニ",
+          16
+        ),
         fetchRssSource(
           buildGoogleNewsRssUrl(`ゲーム (新作 OR 発表 OR 発売 OR 任天堂 OR PlayStation OR Steam OR Switch) ${whenParam}`),
           "Google News ゲーム",
@@ -966,8 +983,19 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         cutoffMs: newsCutoffMs,
         allowUndated: false,
         requireJapanese: true,
-        maxItems: 34,
-        filterFn: (it) => !/が発売された日です|を振り返る/.test(it.title)
+        maxItems: 46,
+        filterFn: (it) => {
+          if (/YouTube/i.test(it.source)) return false;
+          if (/が発売された日です|を振り返る|今日は何の日|画像\d+\s*\//.test(it.title)) return false;
+          // 海外DC単体の緊急メンテなど日本プレイヤーに関係薄い細かい告知を除外
+          if (
+            it.source === "FF14 Lodestoneお知らせ" &&
+            /^\[(Primal|Aether|Crystal|Dynamis|Chaos|Light|Materia)\]/i.test(it.title)
+          ) {
+            return false;
+          }
+          return true;
+        }
       });
     }
 
