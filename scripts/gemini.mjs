@@ -108,14 +108,23 @@ export async function callGeminiJson({
   userPrompt,
   useGrounding = false,
   temperature = 0.2,
-  maxOutputTokens = 4096,
-  timeoutMs = 90000
+  maxOutputTokens = 16384,
+  thinkingLevel = "",
+  timeoutMs = 55000
 }) {
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY が設定されていません");
   }
 
   const endpoint = `${API_BASE}/${encodeURIComponent(model)}:generateContent`;
+  const generationConfig = {
+    temperature,
+    maxOutputTokens
+  };
+  if (thinkingLevel) {
+    generationConfig.thinkingConfig = { thinkingLevel };
+  }
+
   const body = {
     system_instruction: {
       parts: [{ text: systemInstruction }]
@@ -126,10 +135,7 @@ export async function callGeminiJson({
         parts: [{ text: userPrompt }]
       }
     ],
-    generationConfig: {
-      temperature,
-      maxOutputTokens
-    }
+    generationConfig
   };
 
   if (useGrounding) {
@@ -138,7 +144,7 @@ export async function callGeminiJson({
     body.generationConfig.responseMimeType = "application/json";
   }
 
-  const maxAttempts = 3;
+  const maxAttempts = 2;
   let lastError = null;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {

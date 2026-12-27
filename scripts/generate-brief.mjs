@@ -530,7 +530,8 @@ ${dossier}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.3,
-    maxOutputTokens: 8192
+    maxOutputTokens: 20480,
+    thinkingLevel: "low"
   });
 
   console.log(`[writer:news] 使用モデル: ${res.model}`);
@@ -628,7 +629,8 @@ ${dossier}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.25,
-    maxOutputTokens: 4096
+    maxOutputTokens: 16384,
+    thinkingLevel: "low"
   });
 
   console.log(`[writer:outing] 使用モデル: ${res.model}`);
@@ -753,7 +755,8 @@ ${JSON.stringify(finalSections, null, 2)}
     userPrompt: editorialPrompt,
     useGrounding: false,
     temperature: 0.4,
-    maxOutputTokens: 8192
+    maxOutputTokens: 20480,
+    thinkingLevel: "low"
   });
 
   console.log(`[writer:editorial] 使用モデル: ${res.model}`);
@@ -1024,7 +1027,7 @@ async function main() {
     (groundingMode === "true" ? "gemini-2.5-flash-lite" : "gemini-3.5-flash-lite")
   ).trim();
   const primaryWriter = (process.env.GEMINI_WRITER_MODEL || "gemini-helium").trim();
-  const writerModels = [primaryWriter, "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const writerModels = [primaryWriter, "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
 
   const personalContext = (process.env.PERSONAL_CONTEXT || "").trim();
   const dateInfo = getJstDateInfo(process.env.TARGET_DATE);
