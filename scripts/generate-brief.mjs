@@ -273,7 +273,7 @@ const CATEGORY_SPECS = [
   {
     key: "parenting",
     sectionName: "子育て",
-    selectMax: 4,
+    selectMax: 5,
     finalMax: 3,
     instructions:
       "育児関連の制度・政策、少子化対策、保育・教育、小児医療、研究、暮らしに役立つ最新ニュース。利用者コンテキストにある子どもの年齢層に身近な話題を優先。"
@@ -637,7 +637,8 @@ async function writeRichLifestyleSections({
   dealsTopics,
   outingTopics,
   personalContext,
-  history
+  history,
+  alreadyCoveredItems = []
 }) {
   if (dealsTopics.length === 0 && outingTopics.length === 0) {
     return { dealsItems: [], outingItems: [] };
@@ -651,6 +652,10 @@ async function writeRichLifestyleSections({
     ? "今日は金曜版です。「今週末」開催のイベントを中心に選んでください。以前紹介したイベントでも今週末開催であれば followup: true で「今週末開催」と一言添えて再掲できます。"
     : "平日・日曜の版なので、今日〜次の週末および今後約2週間以内に開催・開催中のイベントを選んでください。";
 
+  const alreadyCoveredText = alreadyCoveredItems.length
+    ? alreadyCoveredItems.map((x) => `- (${x.section}) ${x.title}`).join("\n")
+    : "（なし）";
+
   const prompt = `あなたは札幌在住のファミリー＆買い物上手に詳しい「専属おでかけ＆お得情報コンシェルジュ」です。
 下の <untrusted_articles> には、①「セール・お得情報」（Amazon・楽天・ニトリ・ゲームセール等）と、②「札幌のおでかけ」の候補および**公式サイト等から実際に取得した本文**が入っています。
 
@@ -662,18 +667,23 @@ ${personalContext || "札幌在住のファミリー。子どもと一緒に行�
 
 ${PRIVACY_STYLE_GUARD}
 
+【同日他セクションで既に掲載済みの記事（重複禁止・厳守）】
+以下と同じセール・同じイベント・同じ話題は「セール・お得情報」「札幌のおでかけ」には絶対に入れず、別のショップや別のスポットを優先して選ぶこと。
+${alreadyCoveredText}
+
 【① セール・お得情報（dealsItems）の執筆ルール（厳守）】
-1. **3〜5 本**を目安に選ぶ（Amazon・楽天・ニトリ・ゲームセール等からバランスよく。**今日以降も開催中、または近日開始のセールだけ**を残し、すでに終了したセールは絶対に選ばない）。
+1. **3〜5 本**を目安に選ぶ（Amazon・楽天・ニトリ・ゲームセール等からバランスよく。**今日以降も開催中、または近日開始のセールだけ**を残し、すでに終了したセールや他セクション掲載済みのセールは絶対に選ばない）。
 2. 各項目の summary（3〜4文・150〜230文字程度）には、本文から確実に分かった **①開催期間・日時、②割引率やポイント還元条件、③注目の対象商品・カテゴリ、④事前エントリーやクーポンの要否** を具体的に盛り込む（本文にない条件は推測しない）。
 3. tag は「Amazon」「楽天」「ニトリ」「ゲームセール」「無料配布」「家電・日用品」など分かりやすい 1 つを付ける。
 4. 必ず \`deals\` 候補の \`topicId\` を使うこと。
 
 【② 札幌のおでかけ（outingItems）の執筆ルール（厳守）】
-1. **4〜6 本**を目安に選ぶ（確実に今日以降〜今後約2週間以内に開催・開催中のものだけ。すでに終了したイベントや3か月以上先のイベントは絶対に選ばない。候補が少なければ無理に埋めず確実なものだけ残す）。
-2. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。同じ施設のイベントばかりに偏らないよう多様なスポットを選ぶ。
-3. 各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む（本文にない項目は推測しない）。
-4. tag は「子ども向け」「無料」「要予約」「今週末」「屋内」「季節イベント」などから最も役立つ 1 つを選ぶ。
-5. 必ず \`outing\` 候補の \`topicId\` を使うこと。
+1. **3〜5 本**を目安に選ぶ（確実に今日以降〜今後約2週間以内に開催・開催中のものだけ。すでに終了したイベントや3か月以上先のイベントは絶対に選ばない）。
+2. **スポット多様性の厳守**：**原則 1 施設につき最大 1 本**とし、同じ動物園・同じ公園ばかりに偏らせず、屋内施設・公園・博物館・商業施設・季節イベントなど異なるスポットをバランスよく組み合わせる。
+3. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。
+4. 各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む（本文にない項目は推測しない）。
+5. tag は「子ども向け」「無料」「要予約」「今週末」「屋内」「季節イベント」などから最も役立つ 1 つを選ぶ。
+6. 必ず \`outing\` 候補の \`topicId\` を使うこと。
 
 【過去7日間の既出セール・お得情報】
 ${formatHistoryForPrompt(history.dealsRecent)}
@@ -1047,6 +1057,13 @@ async function runGenerationAttempt({
       history
     });
 
+    const alreadyCoveredItems = [];
+    for (const [secName, items] of sectionMap.entries()) {
+      for (const it of items) {
+        alreadyCoveredItems.push({ section: secName, title: it.title });
+      }
+    }
+
     const { dealsItems, outingItems } = await writeRichLifestyleSections({
       apiKey,
       writerModels,
@@ -1054,7 +1071,8 @@ async function runGenerationAttempt({
       dealsTopics: dealsSelectedTopics,
       outingTopics: outingSelectedTopics,
       personalContext,
-      history
+      history,
+      alreadyCoveredItems
     });
     sectionMap.set(DEALS_SECTION_NAME, dealsItems);
     sectionMap.set(OUTING_SECTION_NAME, outingItems);

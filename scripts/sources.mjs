@@ -1000,7 +1000,17 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
     }
 
     case "parenting": {
+      const parentingRe = /子ども|子供|育児|子育て|保育|幼児|乳幼児|小児|学校|教育|予防接種|インフル|RSウイルス|児童|出産|妊娠|少子化|こども家庭庁/i;
       const tasks = [
+        fetchHtmlLinks({
+          url: "https://www.cfa.go.jp/news/",
+          sourceName: "こども家庭庁公式",
+          linkPattern: /^https:\/\/www\.cfa\.go\.jp\//,
+          excludePattern: /\/news\/?$/,
+          limit: 12
+        }),
+        fetchRssSource("https://www.nhk.or.jp/rss/news/cat2.xml", "NHK 暮らし", 18),
+        fetchRssSource("https://www.nhk.or.jp/rss/news/cat3.xml", "NHK 科学・医療", 18),
         fetchRssSource(
           buildGoogleNewsRssUrl(
             `(子育て OR 育児 OR 保育 OR 教育 OR こども家庭庁) (制度 OR 政策 OR 支援 OR 研究 OR 話題) -漫画 -マンガ -コミック ${whenParam}`
@@ -1014,6 +1024,13 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           ),
           "Google News 育児",
           14
+        ),
+        fetchRssSource(
+          buildGoogleNewsRssUrl(
+            `(子ども OR 幼児 OR 育児 OR 保育 OR 小児科) (支援 OR 無償化 OR 手当 OR 予防 OR 注意 OR 対策) -漫画 -マンガ ${whenParam}`
+          ),
+          "Google News 子育て支援",
+          14
         )
       ];
       const all = (await Promise.all(tasks)).flat();
@@ -1021,8 +1038,14 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         cutoffMs: newsCutoffMs,
         allowUndated: false,
         requireJapanese: true,
-        maxItems: 28,
-        filterFn: (it) => !/漫画|マンガ|コミック|画像\d+\s*\//.test(it.title)
+        maxItems: 34,
+        filterFn: (it) => {
+          if (/漫画|マンガ|コミック|画像\d+\s*\//.test(it.title)) return false;
+          if (it.source === "NHK 暮らし" || it.source === "NHK 科学・医療") {
+            return parentingRe.test(`${it.title} ${it.snippet}`);
+          }
+          return true;
+        }
       });
     }
 
@@ -1083,6 +1106,21 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
       const eventPubCutoffMs = nowMs - 45 * 24 * 3600 * 1000;
       const tasks = [
         fetchHtmlLinks({
+          url: "https://www.sapporo.travel/event/",
+          sourceName: "ようこそさっぽろ",
+          linkPattern: /^https:\/\/www\.sapporo\.travel\/event\//,
+          excludePattern: /\/event\/?$/,
+          limit: 18
+        }),
+        fetchHtmlLinks({
+          url: "https://www.visit-hokkaido.jp/event/",
+          sourceName: "北海道公式観光",
+          linkPattern: /^https:\/\/www\.visit-hokkaido\.jp\/event\//,
+          excludePattern: /\/event\/?$/,
+          filterKeyword: /札幌/,
+          limit: 12
+        }),
+        fetchHtmlLinks({
           url: "https://kosodate.city.sapporo.jp/event/calendar.html",
           sourceName: "さっぽろ子育て情報サイト",
           linkPattern: /^https:\/\/kosodate\.city\.sapporo\.jp\/event\//,
@@ -1110,22 +1148,22 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
           limit: 8
         }),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`札幌 イベント (親子 OR 子ども OR キッズ OR 幼児 OR 無料 OR 体験) when:21d`),
+          buildGoogleNewsRssUrl(`札幌 イベント (親子 OR 子ども OR キッズ OR 幼児 OR 無料 OR 体験) -YouTube when:21d`),
           "Google News 札幌おでかけ",
           18
         ),
         fetchRssSource(
-          buildGoogleNewsRssUrl(`札幌 (イベント OR 展示 OR イルミネーション OR まつり OR フェス OR グルメ OR ライブ) when:14d`),
+          buildGoogleNewsRssUrl(`札幌 (イベント OR 展示 OR イルミネーション OR まつり OR フェス OR グルメ OR 屋内) (開催 OR 無料 OR 体験) -YouTube when:21d`),
           "Google News 札幌イベント",
-          16
+          18
         )
       ];
       if (privateTerms.areaTerms.length > 0) {
-        const qArea = `札幌 (${privateTerms.areaTerms.slice(0, 3).join(" OR ")}) (イベント OR 子ども OR 遊び OR 開催) when:21d`;
+        const qArea = `札幌 (${privateTerms.areaTerms.slice(0, 3).join(" OR ")}) (イベント OR 子ども OR 遊び OR 開催) -YouTube when:21d`;
         tasks.push(fetchRssSource(buildGoogleNewsRssUrl(qArea), "Google News 地域イベント", 12));
       }
       if (privateTerms.outingTerms.length > 0) {
-        const qFac = `札幌 (${privateTerms.outingTerms.slice(0, 4).join(" OR ")}) (イベント OR 開催 OR 体験 OR 展示) when:21d`;
+        const qFac = `札幌 (${privateTerms.outingTerms.slice(0, 4).join(" OR ")}) (イベント OR 開催 OR 体験 OR 展示) -YouTube when:21d`;
         tasks.push(fetchRssSource(buildGoogleNewsRssUrl(qFac), "Google News 施設イベント", 12));
       }
       const all = (await Promise.all(tasks)).flat();
@@ -1133,7 +1171,8 @@ export async function collectCategoryCandidates(categoryKey, ctx) {
         cutoffMs: eventPubCutoffMs,
         allowUndated: true,
         requireJapanese: true,
-        maxItems: 48
+        maxItems: 56,
+        filterFn: (it) => !/YouTube|画像\d+\s*\//.test(`${it.source} ${it.title}`)
       });
     }
 

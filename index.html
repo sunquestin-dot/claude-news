@@ -76,6 +76,10 @@
   --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --target-size: 36px;
   --topbar-height: 3.5rem;
+  --star-light: #b87400;
+  --star-dark: #f5c451;
+  --star: var(--star-light);
+  --toc-height: 0px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -96,6 +100,7 @@
     --nexia-ink: var(--nexia-ink-dark);
     --unread-bg: var(--unread-bg-dark);
     --unread-ink: var(--unread-ink-dark);
+    --star: var(--star-dark);
     --shadow: var(--shadow-dark);
   }
 }
@@ -118,6 +123,7 @@
     --nexia-ink: light-dark(var(--nexia-ink-light), var(--nexia-ink-dark));
     --unread-bg: light-dark(var(--unread-bg-light), var(--unread-bg-dark));
     --unread-ink: light-dark(var(--unread-ink-light), var(--unread-ink-dark));
+    --star: light-dark(var(--star-light), var(--star-dark));
   }
 }
 
@@ -137,7 +143,7 @@
 
 html {
   margin: 0;
-  scroll-padding-top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px) + 0.75rem);
+  scroll-padding-top: calc(var(--topbar-height) + var(--toc-height) + env(safe-area-inset-top, 0px) + 0.85rem);
   background: var(--bg);
 }
 
@@ -207,9 +213,9 @@ button {
 header.topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 25;
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -219,29 +225,29 @@ header.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem;
   min-block-size: var(--topbar-height);
   padding-block: 0.45rem;
 }
 
 .brand-link {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ink);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   min-block-size: var(--target-size);
-  padding-inline: 0.25rem;
+  padding-inline: 0.2rem;
   white-space: nowrap;
 }
 
 .brand-mark {
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 0.62rem;
+  height: 0.62rem;
   border-radius: 50%;
   background: var(--accent);
   flex: none;
@@ -250,31 +256,33 @@ header.topbar {
 .nav-controls {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  flex-wrap: wrap;
+  gap: 0.3rem;
+  flex-wrap: nowrap;
 }
 
 .nav-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.25rem;
   min-block-size: var(--target-size);
   min-inline-size: var(--target-size);
-  padding: 0.3rem 0.7rem;
+  padding: 0.25rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .nav-btn.icon-step {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1;
-  padding: 0.25rem 0.55rem;
+  padding: 0.25rem 0.5rem;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -293,13 +301,95 @@ header.topbar {
   cursor: not-allowed;
 }
 
+.nav-saved-count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--star);
+}
+
+/* 分野クイックジャンプ（横スクロール目次チップ） */
+.toc-bar {
+  position: sticky;
+  top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+  z-index: 18;
+  margin-inline: calc(max(1rem, env(safe-area-inset-left, 0px)) * -1);
+  padding: 0.45rem max(1rem, env(safe-area-inset-left, 0px));
+  margin-bottom: 1.25rem;
+  background: color-mix(in oklab, var(--bg) 93%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  --scrollbar-thumb: var(--muted);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .toc-bar {
+    scrollbar-width: auto;
+  }
+  .toc-bar::-webkit-scrollbar {
+    height: 6px;
+  }
+  .toc-bar::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  .toc-bar::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+.toc-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.toc-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toc-chip.is-current,
+.toc-chip[aria-current="location"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toc-chip-count {
+  font-size: 0.74rem;
+  font-weight: 400;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
 /* メイン領域 */
 main {
-  padding-top: 1.35rem;
+  padding-top: 1.25rem;
 }
 
 .edition-head {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 .edition-date {
@@ -316,7 +406,7 @@ main {
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.04em;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.6rem;
   text-wrap: balance;
 }
 
@@ -328,9 +418,9 @@ main {
   text-wrap: pretty;
 }
 
-/* 読み上げバー */
+/* 読み上げバー（強化版） */
 .speech-box {
-  margin: 1.25rem 0 1.6rem;
+  margin: 1.15rem 0 1.2rem;
   padding: 0.9rem 1rem;
   border-radius: 0.9rem;
   background: var(--surface);
@@ -338,22 +428,28 @@ main {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
+}
+
+.speech-main-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 .speech-btn {
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  width: 100%;
-  min-block-size: 3.1rem;
-  padding: 0.7rem 1.15rem;
+  gap: 0.5rem;
+  min-block-size: 3rem;
+  padding: 0.65rem 1rem;
   border: 0;
   border-radius: 0.7rem;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -369,8 +465,8 @@ main {
 }
 
 .speech-btn.is-speaking {
-  background: var(--stop);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .speech-btn:disabled {
@@ -379,9 +475,93 @@ main {
   cursor: not-allowed;
 }
 
+.speech-stop-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  padding: 0.65rem 0.95rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--stop);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.speech-stop-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.speech-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.speech-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.15rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mini-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mini-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.speech-progress {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.speech-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
 .speech-status {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   color: var(--muted);
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -393,7 +573,7 @@ main {
 
 /* 今日の注目 */
 .picks-box {
-  margin: 0 0 2rem;
+  margin: 0 0 1.85rem;
   padding: 1.1rem 1.2rem;
   border-radius: 0.9rem;
   background: var(--surface-tint);
@@ -429,6 +609,7 @@ main {
 /* 分野セクション */
 .news-section {
   margin-bottom: 2.1rem;
+  outline: none;
 }
 
 .section-heading {
@@ -467,15 +648,23 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 0.85rem;
-  padding: 1rem 1.1rem;
+  padding: 0.95rem 1.05rem;
   box-shadow: var(--shadow);
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 0.45rem;
+  align-items: center;
 }
 
 .badge {
@@ -502,6 +691,42 @@ main {
 .badge-followup {
   background: var(--followup-bg);
   color: var(--followup-ink);
+}
+
+.badge-date {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.pin-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-block-size: 2rem;
+  min-inline-size: 2rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.pin-btn:hover {
+  border-color: var(--star);
+  color: var(--star);
+}
+
+.pin-btn[aria-pressed="true"] {
+  border-color: var(--star);
+  background: color-mix(in oklab, var(--star) 14%, var(--surface));
+  color: var(--star);
 }
 
 .item-title {
@@ -562,7 +787,7 @@ main {
   text-wrap: pretty;
 }
 
-/* バックナンバー一覧 */
+/* バックナンバー・保存済み一覧 */
 .list-heading {
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 1.25rem + 1vw, 1.8rem);
@@ -571,10 +796,23 @@ main {
   text-wrap: balance;
 }
 
+.list-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.25rem;
+}
+
 .list-sub {
   margin: 0 0 1.25rem;
   font-size: 0.88rem;
   color: var(--muted);
+}
+
+.list-sub-row .list-sub {
+  margin: 0;
 }
 
 .archive-list {
@@ -674,17 +912,22 @@ main {
 
 @media (forced-colors: active) {
   header.topbar,
+  .toc-bar,
   .speech-box,
   .picks-box,
   .news-card,
   .archive-card,
   .state-panel,
   .nav-btn,
+  .toc-chip,
+  .mini-btn,
+  .pin-btn,
   .source-link {
     border: 1px solid CanvasText;
     box-shadow: none;
   }
   .speech-btn,
+  .speech-stop-btn,
   .badge {
     border: 1px solid ButtonText;
   }
@@ -700,9 +943,14 @@ main {
       <span class="brand-mark" aria-hidden="true"></span>
       朝のニュース
     </a>
-    <nav class="nav-controls" aria-label="日付と一覧の切り替え">
+    <nav class="nav-controls" aria-label="日付・保存・一覧の切り替え">
       <button type="button" class="nav-btn icon-step" id="btn-prev" aria-label="前の日へ" disabled>‹</button>
       <button type="button" class="nav-btn icon-step" id="btn-next" aria-label="次の日へ" disabled>›</button>
+      <button type="button" class="nav-btn" id="btn-saved" aria-label="保存した記事">
+        <span aria-hidden="true">☆</span>
+        <span>保存</span>
+        <span class="nav-saved-count" id="saved-count" hidden></span>
+      </button>
       <button type="button" class="nav-btn" id="btn-list">一覧</button>
     </nav>
   </div>
@@ -719,11 +967,26 @@ main {
   "use strict";
 
   const KEY_READ_DATES = "morning-news.readDates.v1";
+  const KEY_SAVED_ITEMS = "morning-news.savedItems.v1";
+  const KEY_SPEECH_RATE = "morning-news.speechRate.v1";
+  const SPEECH_RATES = [1.0, 1.25, 1.5];
   const PREFERRED_VOICES = ["Kyoko", "O-ren", "Google 日本語", "Google", "Nanami", "Haruka", "Ayumi", "Ichiro"];
+  const SECTION_SHORT_LABELS = {
+    "AI・開発ツール": "AI・開発",
+    "テック全般": "テック",
+    "北海道・札幌": "北海道・札幌",
+    "NTTグループ": "NTT",
+    "NTTネクシア": "ネクシア",
+    "コールセンター・CX": "CX",
+    "セール・お得情報": "セール",
+    "札幌のおでかけ": "おでかけ"
+  };
 
   const $app = document.getElementById("app");
   const $btnPrev = document.getElementById("btn-prev");
   const $btnNext = document.getElementById("btn-next");
+  const $btnSaved = document.getElementById("btn-saved");
+  const $savedCount = document.getElementById("saved-count");
   const $btnList = document.getElementById("btn-list");
   const $brandHome = document.getElementById("brand-home");
 
@@ -733,6 +996,9 @@ main {
     if (text != null) node.textContent = text;
     return node;
   };
+
+  const makeItemId = (date, section, title) =>
+    `${date || ""}::${section || ""}::${(title || "").trim().slice(0, 80)}`;
 
   const store = {
     getReadSet() {
@@ -754,15 +1020,80 @@ main {
       } catch {
         // storage unavailable
       }
+    },
+    getSpeechRate() {
+      try {
+        const v = Number(localStorage.getItem(KEY_SPEECH_RATE));
+        return SPEECH_RATES.includes(v) ? v : 1.0;
+      } catch {
+        return 1.0;
+      }
+    },
+    setSpeechRate(rate) {
+      try {
+        localStorage.setItem(KEY_SPEECH_RATE, String(rate));
+      } catch {
+        // ignore
+      }
+    },
+    getSavedItems() {
+      try {
+        const raw = localStorage.getItem(KEY_SAVED_ITEMS);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    },
+    isSaved(id) {
+      return this.getSavedItems().some((it) => it && it.id === id);
+    },
+    toggleSaved(record) {
+      const list = this.getSavedItems();
+      const idx = list.findIndex((it) => it && it.id === record.id);
+      let saved = false;
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.unshift({ ...record, savedAt: Date.now() });
+        saved = true;
+      }
+      try {
+        localStorage.setItem(KEY_SAVED_ITEMS, JSON.stringify(list.slice(0, 200)));
+      } catch {
+        // ignore
+      }
+      updateSavedBadge();
+      return saved;
     }
   };
 
+  function updateSavedBadge() {
+    const count = store.getSavedItems().length;
+    if (count > 0) {
+      $savedCount.textContent = String(count);
+      $savedCount.hidden = false;
+    } else {
+      $savedCount.textContent = "";
+      $savedCount.hidden = true;
+    }
+  }
+
   let indexList = []; // 新しい順: [{ date, label, pick }]
   let currentDate = null;
-  let currentView = "brief"; // "brief" | "list"
+  let currentView = "brief"; // "brief" | "list" | "saved"
   let briefCache = new Map();
+  let tocObserver = null;
 
-  // ---- Web Speech API 読み上げ管理 ----
+  function clearTocObserver() {
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+    document.documentElement.style.setProperty("--toc-height", "0px");
+  }
+
+  // ---- Web Speech API 読み上げ管理（倍速・一時停止/再開・前後/分野スキップ対応） ----
   const speechSupported =
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
@@ -770,11 +1101,15 @@ main {
 
   let speechState = {
     active: false,
+    paused: false,
+    rate: store.getSpeechRate(),
     sentences: [],
+    sectionCueIndices: [],
     index: 0,
     keepAliveTimer: null,
-    btnEl: null,
-    statusEl: null
+    utteranceToken: 0,
+    scriptText: "",
+    ui: null
   };
 
   function pickJapaneseVoice() {
@@ -789,51 +1124,6 @@ main {
     return jaVoices[0];
   }
 
-  function updateSpeechUi() {
-    const { btnEl, statusEl, active, index, sentences } = speechState;
-    if (!btnEl || !statusEl) return;
-    if (!speechSupported) {
-      btnEl.disabled = true;
-      btnEl.textContent = "▶ 読み上げる";
-      btnEl.classList.remove("is-speaking");
-      btnEl.setAttribute("aria-pressed", "false");
-      statusEl.textContent = "このブラウザでは音声読み上げに対応していません";
-      return;
-    }
-    if (active) {
-      btnEl.textContent = "■ 止める";
-      btnEl.classList.add("is-speaking");
-      btnEl.setAttribute("aria-pressed", "true");
-      statusEl.textContent = `読み上げ中 ${Math.min(index + 1, sentences.length)} / ${sentences.length}`;
-    } else {
-      btnEl.textContent = "▶ 読み上げる";
-      btnEl.classList.remove("is-speaking");
-      btnEl.setAttribute("aria-pressed", "false");
-      statusEl.textContent = "";
-    }
-  }
-
-  function stopSpeech(statusMessage = "") {
-    if (speechState.keepAliveTimer) {
-      clearInterval(speechState.keepAliveTimer);
-      speechState.keepAliveTimer = null;
-    }
-    speechState.active = false;
-    speechState.sentences = [];
-    speechState.index = 0;
-    if (speechSupported) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
-    }
-    updateSpeechUi();
-    if (statusMessage && speechState.statusEl) {
-      speechState.statusEl.textContent = statusMessage;
-    }
-  }
-
   function splitSentences(script) {
     if (typeof script !== "string") return [];
     return script
@@ -843,51 +1133,85 @@ main {
       .map((s) => s + "。");
   }
 
-  function speakCurrentSentence() {
-    if (!speechState.active) return;
-    if (speechState.index >= speechState.sentences.length) {
-      stopSpeech("読み上げが終わりました");
-      return;
+  function findSectionCueIndices(sentences) {
+    const cues = [];
+    for (let i = 1; i < sentences.length; i++) {
+      if (/^(続いて|最後に|はじめに|まずは|おしまいに)/.test(sentences[i])) {
+        cues.push(i);
+      }
     }
-
-    updateSpeechUi();
-    const text = speechState.sentences[speechState.index];
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = "ja-JP";
-    const voice = pickJapaneseVoice();
-    if (voice) utt.voice = voice;
-
-    utt.onend = () => {
-      if (!speechState.active) return;
-      speechState.index += 1;
-      speakCurrentSentence();
-    };
-
-    utt.onerror = (ev) => {
-      if (!speechState.active) return;
-      if (ev?.error === "interrupted" || ev?.error === "canceled") return;
-      stopSpeech("読み上げを続けられませんでした");
-    };
-
-    window.speechSynthesis.speak(utt);
+    return cues;
   }
 
-  function startSpeech(scriptText) {
-    if (!speechSupported) return;
-    const sentences = splitSentences(scriptText);
-    if (!sentences.length) {
-      if (speechState.statusEl) speechState.statusEl.textContent = "読み上げる原稿がありません";
+  function updateSpeechUi(overrideStatus = null) {
+    const ui = speechState.ui;
+    if (!ui) return;
+    const { playBtn, stopBtn, prevBtn, nextBtn, nextSecBtn, rateBtns, progressFill, statusEl } = ui;
+
+    for (const btn of rateBtns) {
+      const r = Number(btn.dataset.rate);
+      btn.setAttribute("aria-pressed", String(r === speechState.rate));
+      btn.disabled = !speechSupported;
+    }
+
+    if (!speechSupported) {
+      playBtn.disabled = true;
+      playBtn.textContent = "▶ 読み上げる";
+      playBtn.setAttribute("aria-pressed", "false");
+      stopBtn.hidden = true;
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      nextSecBtn.disabled = true;
+      progressFill.style.width = "0%";
+      statusEl.textContent = "このブラウザでは音声読み上げに対応していません";
       return;
     }
 
-    stopSpeech();
-    speechState.active = true;
-    speechState.sentences = sentences;
-    speechState.index = 0;
+    const total = speechState.sentences.length;
+    const inSession = speechState.active || speechState.paused;
+    stopBtn.hidden = !inSession;
+    prevBtn.disabled = !inSession || speechState.index <= 0;
+    nextBtn.disabled = !inSession || speechState.index >= total - 1;
+    const hasNextCue =
+      inSession && speechState.sectionCueIndices.some((cueIdx) => cueIdx > speechState.index);
+    nextSecBtn.disabled = !hasNextCue;
 
-    // 長時間再生で止まるブラウザ対策：5秒ごとに paused なら resume()
+    if (speechState.active && !speechState.paused) {
+      playBtn.textContent = "⏸ 一時停止";
+      playBtn.classList.add("is-speaking");
+      playBtn.setAttribute("aria-pressed", "true");
+      const pct = total ? Math.min(100, Math.round(((speechState.index + 1) / total) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+      statusEl.textContent =
+        overrideStatus ?? `読み上げ中 ${Math.min(speechState.index + 1, total)} / ${total}（${speechState.rate}x）`;
+    } else if (speechState.paused) {
+      playBtn.textContent = "▶ 再開する";
+      playBtn.classList.remove("is-speaking");
+      playBtn.setAttribute("aria-pressed", "false");
+      const pct = total ? Math.min(100, Math.round(((speechState.index + 1) / total) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+      statusEl.textContent =
+        overrideStatus ?? `一時停止中 ${Math.min(speechState.index + 1, total)} / ${total}（${speechState.rate}x）`;
+    } else {
+      playBtn.textContent = "▶ 読み上げる";
+      playBtn.classList.remove("is-speaking");
+      playBtn.setAttribute("aria-pressed", "false");
+      progressFill.style.width = "0%";
+      statusEl.textContent = overrideStatus ?? "";
+    }
+  }
+
+  function clearKeepAlive() {
+    if (speechState.keepAliveTimer) {
+      clearInterval(speechState.keepAliveTimer);
+      speechState.keepAliveTimer = null;
+    }
+  }
+
+  function ensureKeepAlive() {
+    clearKeepAlive();
     speechState.keepAliveTimer = setInterval(() => {
-      if (!speechState.active) return;
+      if (!speechState.active || speechState.paused) return;
       try {
         if (window.speechSynthesis.paused) {
           window.speechSynthesis.resume();
@@ -896,8 +1220,127 @@ main {
         // ignore
       }
     }, 5000);
+  }
 
+  function stopSpeech(statusMessage = "") {
+    clearKeepAlive();
+    speechState.utteranceToken += 1;
+    speechState.active = false;
+    speechState.paused = false;
+    speechState.sentences = [];
+    speechState.sectionCueIndices = [];
+    speechState.index = 0;
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    updateSpeechUi(statusMessage);
+  }
+
+  function pauseSpeech() {
+    if (!speechState.active || speechState.paused) return;
+    clearKeepAlive();
+    speechState.utteranceToken += 1;
+    speechState.active = false;
+    speechState.paused = true;
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    updateSpeechUi();
+  }
+
+  function speakCurrentSentence() {
+    if (!speechState.active || speechState.paused) return;
+    if (speechState.index >= speechState.sentences.length) {
+      stopSpeech("読み上げが終わりました");
+      return;
+    }
+
+    updateSpeechUi();
+    const token = ++speechState.utteranceToken;
+    const text = speechState.sentences[speechState.index];
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = "ja-JP";
+    utt.rate = speechState.rate;
+    const voice = pickJapaneseVoice();
+    if (voice) utt.voice = voice;
+
+    utt.onend = () => {
+      if (token !== speechState.utteranceToken || !speechState.active || speechState.paused) return;
+      speechState.index += 1;
+      speakCurrentSentence();
+    };
+
+    utt.onerror = (ev) => {
+      if (token !== speechState.utteranceToken || !speechState.active || speechState.paused) return;
+      if (ev?.error === "interrupted" || ev?.error === "canceled") return;
+      stopSpeech("読み上げを続けられませんでした");
+    };
+
+    window.speechSynthesis.speak(utt);
+  }
+
+  function startOrResumeSpeech(scriptText) {
+    if (!speechSupported) return;
+    if (speechState.paused && speechState.sentences.length) {
+      speechState.paused = false;
+      speechState.active = true;
+      ensureKeepAlive();
+      speakCurrentSentence();
+      return;
+    }
+
+    const sentences = splitSentences(scriptText);
+    if (!sentences.length) {
+      updateSpeechUi("読み上げる原稿がありません");
+      return;
+    }
+
+    stopSpeech();
+    speechState.active = true;
+    speechState.paused = false;
+    speechState.sentences = sentences;
+    speechState.sectionCueIndices = findSectionCueIndices(sentences);
+    speechState.index = 0;
+    ensureKeepAlive();
     speakCurrentSentence();
+  }
+
+  function jumpSpeechTo(newIndex) {
+    if (!speechState.sentences.length) return;
+    const clamped = Math.max(0, Math.min(speechState.sentences.length - 1, newIndex));
+    speechState.index = clamped;
+    speechState.utteranceToken += 1;
+    if (speechSupported) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+    if (speechState.active && !speechState.paused) {
+      speakCurrentSentence();
+    } else {
+      updateSpeechUi();
+    }
+  }
+
+  function setSpeechRate(rate) {
+    if (!SPEECH_RATES.includes(rate)) return;
+    speechState.rate = rate;
+    store.setSpeechRate(rate);
+    if (speechState.active && !speechState.paused) {
+      jumpSpeechTo(speechState.index);
+    } else {
+      updateSpeechUi();
+    }
   }
 
   if (speechSupported && typeof window.speechSynthesis.addEventListener === "function") {
@@ -931,23 +1374,32 @@ main {
 
   // ---- ナビゲーション更新 ----
   function updateNavControls() {
-    if (currentView === "list" || !indexList.length || !currentDate) {
+    if (currentView !== "brief" || !indexList.length || !currentDate) {
       $btnPrev.disabled = true;
       $btnNext.disabled = true;
     } else {
       const idx = indexList.findIndex((it) => it.date === currentDate);
-      // indexList は新しい順（0が最新）。前の日 = 1つ古い(idx + 1)、次の日 = 1つ新しい(idx - 1)
       $btnPrev.disabled = idx === -1 || idx >= indexList.length - 1;
       $btnNext.disabled = idx <= 0;
     }
+
     if (currentView === "list") {
       $btnList.setAttribute("aria-current", "page");
     } else {
       $btnList.removeAttribute("aria-current");
     }
+
+    if (currentView === "saved") {
+      $btnSaved.setAttribute("aria-current", "page");
+    } else {
+      $btnSaved.removeAttribute("aria-current");
+    }
+
+    updateSavedBadge();
   }
 
   function renderState(message, { showRetry = false } = {}) {
+    clearTocObserver();
     const panel = el("div", "state-panel");
     panel.append(el("p", null, message));
     if (showRetry) {
@@ -959,9 +1411,128 @@ main {
     $app.replaceChildren(panel);
   }
 
+  // ---- 記事カード生成（通常ビュー・保存済みビュー共通） ----
+  function buildNewsCard(item, { date, dateLabel, sectionName, showMetaBadges = false, onUnpin = null }) {
+    const li = el("li", "news-card");
+    const itemId = item.id || makeItemId(date, sectionName, item.title);
+    const saved = store.isSaved(itemId);
+
+    const metaRow = el("div", "card-meta-row");
+    const badges = el("div", "badges");
+
+    if (showMetaBadges) {
+      if (dateLabel || date) badges.append(el("span", "badge badge-date", dateLabel || date));
+      if (sectionName) badges.append(el("span", "badge badge-date", sectionName));
+    }
+    if (item.followup) {
+      badges.append(el("span", "badge badge-followup", "続報"));
+    }
+    if (item.tag) {
+      const cls = item.tag === "NTTネクシア" ? "badge badge-nexia" : "badge badge-tag";
+      badges.append(el("span", cls, item.tag));
+    }
+
+    const pinBtn = el("button", "pin-btn", saved ? "★" : "☆");
+    pinBtn.type = "button";
+    pinBtn.setAttribute("aria-pressed", String(saved));
+    pinBtn.setAttribute("aria-label", saved ? "保存を解除" : "あとで読むに保存");
+    pinBtn.title = saved ? "保存済み（クリックで解除）" : "あとで読むに保存";
+    pinBtn.addEventListener("click", () => {
+      const nowSaved = store.toggleSaved({
+        id: itemId,
+        date: date || "",
+        dateLabel: dateLabel || date || "",
+        section: sectionName || "",
+        title: item.title || "",
+        summary: item.summary || "",
+        tag: item.tag || "",
+        followup: Boolean(item.followup),
+        sources: Array.isArray(item.sources) ? item.sources : []
+      });
+      pinBtn.textContent = nowSaved ? "★" : "☆";
+      pinBtn.setAttribute("aria-pressed", String(nowSaved));
+      pinBtn.setAttribute("aria-label", nowSaved ? "保存を解除" : "あとで読むに保存");
+      pinBtn.title = nowSaved ? "保存済み（クリックで解除）" : "あとで読むに保存";
+      if (!nowSaved && typeof onUnpin === "function") {
+        onUnpin();
+      }
+    });
+
+    metaRow.append(badges, pinBtn);
+    li.append(metaRow);
+
+    li.append(el("h3", "item-title", item.title || ""));
+    if (item.summary) {
+      li.append(el("p", "item-summary", item.summary));
+    }
+
+    if (Array.isArray(item.sources) && item.sources.length) {
+      const srcWrap = el("div", "sources");
+      for (const src of item.sources) {
+        if (!src?.url || !src.url.startsWith("https://")) continue;
+        const a = el("a", "source-link");
+        a.href = src.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.append(document.createTextNode(src.label || "出典"));
+        const arrow = el("span", "source-ext", "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        a.append(arrow);
+        srcWrap.append(a);
+      }
+      if (srcWrap.childElementCount) li.append(srcWrap);
+    }
+
+    return li;
+  }
+
+  // ---- 保存済み（あとで読む）画面 ----
+  function renderSavedView() {
+    stopSpeech();
+    clearTocObserver();
+    currentView = "saved";
+    document.title = "保存済み | 朝のニュース";
+    updateNavControls();
+
+    const savedList = store.getSavedItems();
+    const frag = document.createDocumentFragment();
+    frag.append(el("h1", "list-heading", "あとで読む"));
+
+    if (!savedList.length) {
+      frag.append(el("p", "list-sub", "0 件"));
+      const panel = el("div", "state-panel");
+      panel.append(el("p", null, "まだ保存した記事はありません。気になる記事カードの ☆ を押すとここに保存されます。"));
+      frag.append(panel);
+      $app.replaceChildren(frag);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    frag.append(el("p", "list-sub", `全 ${savedList.length} 件（このブラウザに保存）`));
+    const ul = el("ul", "item-list");
+    ul.setAttribute("role", "list");
+
+    for (const savedItem of savedList) {
+      ul.append(
+        buildNewsCard(savedItem, {
+          date: savedItem.date,
+          dateLabel: savedItem.dateLabel,
+          sectionName: savedItem.section,
+          showMetaBadges: true,
+          onUnpin: () => renderSavedView()
+        })
+      );
+    }
+
+    frag.append(ul);
+    $app.replaceChildren(frag);
+    window.scrollTo(0, 0);
+  }
+
   // ---- 一覧画面 ----
   function renderListView() {
     stopSpeech();
+    clearTocObserver();
     currentView = "list";
     document.title = "一覧 | 朝のニュース";
     updateNavControls();
@@ -1008,6 +1579,7 @@ main {
   // ---- 1日分の表示 ----
   function renderBriefView(brief) {
     stopSpeech();
+    clearTocObserver();
     currentView = "brief";
     currentDate = brief.date;
     store.markRead(brief.date);
@@ -1025,29 +1597,85 @@ main {
     }
     frag.append(head);
 
-    // 読み上げボックス
+    // 読み上げプレイヤー（倍速・一時停止/再開・前後/分野スキップ）
     const speechBox = el("div", "speech-box");
-    const speechBtn = el("button", "speech-btn", "▶ 読み上げる");
-    speechBtn.type = "button";
-    speechBtn.setAttribute("aria-pressed", "false");
+    const mainRow = el("div", "speech-main-row");
+
+    const playBtn = el("button", "speech-btn", "▶ 読み上げる");
+    playBtn.type = "button";
+    playBtn.setAttribute("aria-pressed", "false");
+
+    const stopBtn = el("button", "speech-stop-btn", "■ 止める");
+    stopBtn.type = "button";
+    stopBtn.hidden = true;
+
+    mainRow.append(playBtn, stopBtn);
+
+    const subRow = el("div", "speech-sub-row");
+    const rateGroup = el("div", "speech-group");
+    rateGroup.setAttribute("role", "group");
+    rateGroup.setAttribute("aria-label", "読み上げ速度");
+    const rateBtns = SPEECH_RATES.map((rate) => {
+      const btn = el("button", "mini-btn", `${rate}x`);
+      btn.type = "button";
+      btn.dataset.rate = String(rate);
+      btn.setAttribute("aria-pressed", String(rate === speechState.rate));
+      btn.addEventListener("click", () => setSpeechRate(rate));
+      rateGroup.append(btn);
+      return btn;
+    });
+
+    const stepGroup = el("div", "speech-group");
+    stepGroup.setAttribute("role", "group");
+    stepGroup.setAttribute("aria-label", "読み上げ位置の移動");
+    const prevBtn = el("button", "mini-btn", "⏮ 戻る");
+    prevBtn.type = "button";
+    const nextBtn = el("button", "mini-btn", "⏭ 次へ");
+    nextBtn.type = "button";
+    const nextSecBtn = el("button", "mini-btn", "⏭ 次の分野");
+    nextSecBtn.type = "button";
+    stepGroup.append(prevBtn, nextBtn, nextSecBtn);
+    subRow.append(rateGroup, stepGroup);
+
+    const progressTrack = el("div", "speech-progress");
+    progressTrack.setAttribute("aria-hidden", "true");
+    const progressFill = el("div", "speech-progress-fill");
+    progressTrack.append(progressFill);
+
     const speechStatus = el("p", "speech-status", "");
     speechStatus.setAttribute("aria-live", "polite");
 
-    speechState.btnEl = speechBtn;
-    speechState.statusEl = speechStatus;
+    speechState.scriptText = brief.script || "";
+    speechState.ui = {
+      playBtn,
+      stopBtn,
+      prevBtn,
+      nextBtn,
+      nextSecBtn,
+      rateBtns,
+      progressFill,
+      statusEl: speechStatus
+    };
     updateSpeechUi();
 
     if (speechSupported) {
-      speechBtn.addEventListener("click", () => {
-        if (speechState.active) {
-          stopSpeech("読み上げを止めました");
+      playBtn.addEventListener("click", () => {
+        if (speechState.active && !speechState.paused) {
+          pauseSpeech();
         } else {
-          startSpeech(brief.script || "");
+          startOrResumeSpeech(brief.script || "");
         }
+      });
+      stopBtn.addEventListener("click", () => stopSpeech("読み上げを止めました"));
+      prevBtn.addEventListener("click", () => jumpSpeechTo(speechState.index - 1));
+      nextBtn.addEventListener("click", () => jumpSpeechTo(speechState.index + 1));
+      nextSecBtn.addEventListener("click", () => {
+        const nextCue = speechState.sectionCueIndices.find((cueIdx) => cueIdx > speechState.index);
+        if (nextCue != null) jumpSpeechTo(nextCue);
       });
     }
 
-    speechBox.append(speechBtn, speechStatus);
+    speechBox.append(mainRow, subRow, progressTrack, speechStatus);
     frag.append(speechBox);
 
     // 今日の注目
@@ -1062,10 +1690,45 @@ main {
       frag.append(picksBox);
     }
 
+    // 分野クイックジャンプ（横スクロール目次チップ）
+    const activeSections = (Array.isArray(brief.sections) ? brief.sections : []).filter(
+      (s) => s && Array.isArray(s.items) && s.items.length > 0
+    );
+    const tocChips = [];
+    const sectionEls = [];
+    let tocNav = null;
+
+    if (activeSections.length >= 2) {
+      tocNav = el("nav", "toc-bar");
+      tocNav.setAttribute("aria-label", "分野へ移動");
+      activeSections.forEach((sec, idx) => {
+        const secId = `sec-${idx}`;
+        const shortLabel = SECTION_SHORT_LABELS[sec.name] || sec.name;
+        const chip = el("button", "toc-chip");
+        chip.type = "button";
+        chip.dataset.target = secId;
+        chip.append(document.createTextNode(shortLabel));
+        chip.append(el("span", "toc-chip-count", String(sec.items.length)));
+        chip.addEventListener("click", () => {
+          const target = document.getElementById(secId);
+          if (!target) return;
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          target.focus({ preventScroll: true });
+        });
+        tocNav.append(chip);
+        tocChips.push(chip);
+      });
+      frag.append(tocNav);
+    }
+
     // 分野ごとのセクション
-    for (const sec of Array.isArray(brief.sections) ? brief.sections : []) {
-      if (!sec?.items?.length) continue;
+    activeSections.forEach((sec, idx) => {
+      const secId = `sec-${idx}`;
       const sectionEl = el("section", "news-section");
+      sectionEl.id = secId;
+      sectionEl.tabIndex = -1;
+
       const h2 = el("h2", "section-heading");
       h2.append(document.createTextNode(sec.name));
       h2.append(el("span", "section-count", `${sec.items.length}件`));
@@ -1075,48 +1738,19 @@ main {
       ul.setAttribute("role", "list");
 
       for (const item of sec.items) {
-        const li = el("li", "news-card");
-
-        if (item.followup || item.tag) {
-          const badges = el("div", "badges");
-          if (item.followup) {
-            badges.append(el("span", "badge badge-followup", "続報"));
-          }
-          if (item.tag) {
-            const cls = item.tag === "NTTネクシア" ? "badge badge-nexia" : "badge badge-tag";
-            badges.append(el("span", cls, item.tag));
-          }
-          li.append(badges);
-        }
-
-        li.append(el("h3", "item-title", item.title || ""));
-        if (item.summary) {
-          li.append(el("p", "item-summary", item.summary));
-        }
-
-        if (Array.isArray(item.sources) && item.sources.length) {
-          const srcWrap = el("div", "sources");
-          for (const src of item.sources) {
-            if (!src?.url || !src.url.startsWith("https://")) continue;
-            const a = el("a", "source-link");
-            a.href = src.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.append(document.createTextNode(src.label || "出典"));
-            const arrow = el("span", "source-ext", "↗");
-            arrow.setAttribute("aria-hidden", "true");
-            a.append(arrow);
-            srcWrap.append(a);
-          }
-          if (srcWrap.childElementCount) li.append(srcWrap);
-        }
-
-        ul.append(li);
+        ul.append(
+          buildNewsCard(item, {
+            date: brief.date,
+            dateLabel: brief.label,
+            sectionName: sec.name
+          })
+        );
       }
 
       sectionEl.append(ul);
+      sectionEls.push(sectionEl);
       frag.append(sectionEl);
-    }
+    });
 
     // フッター
     if (brief.footer) {
@@ -1126,6 +1760,42 @@ main {
 
     $app.replaceChildren(frag);
     window.scrollTo(0, 0);
+
+    // 目次チップの現在セクション追跡（Scrollspy）
+    if (tocNav && sectionEls.length) {
+      const tocHeight = Math.ceil(tocNav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--toc-height", `${tocHeight}px`);
+
+      const setActiveChip = (activeId) => {
+        for (const chip of tocChips) {
+          const isMatch = chip.dataset.target === activeId;
+          chip.classList.toggle("is-current", isMatch);
+          if (isMatch) {
+            chip.setAttribute("aria-current", "location");
+            chip.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+          } else {
+            chip.removeAttribute("aria-current");
+          }
+        }
+      };
+
+      setActiveChip(sectionEls[0].id);
+
+      if ("IntersectionObserver" in window) {
+        tocObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length) {
+              setActiveChip(visible[0].target.id);
+            }
+          },
+          { rootMargin: "-22% 0px -65% 0px", threshold: 0 }
+        );
+        sectionEls.forEach((s) => tocObserver.observe(s));
+      }
+    }
   }
 
   // ---- ルーティング ----
@@ -1135,6 +1805,11 @@ main {
 
     if (hash === "list") {
       renderListView();
+      return;
+    }
+
+    if (hash === "saved") {
+      renderSavedView();
       return;
     }
 
@@ -1178,6 +1853,14 @@ main {
     }
   });
 
+  $btnSaved.addEventListener("click", () => {
+    if (currentView === "saved" && indexList.length) {
+      location.hash = `#${currentDate || indexList[0].date}`;
+    } else {
+      location.hash = "#saved";
+    }
+  });
+
   $btnList.addEventListener("click", () => {
     if (currentView === "list" && indexList.length) {
       location.hash = `#${currentDate || indexList[0].date}`;
@@ -1199,6 +1882,7 @@ main {
   window.addEventListener("hashchange", handleRoute);
 
   async function initApp() {
+    updateSavedBadge();
     renderState("読み込んでいます…");
     try {
       await loadIndex();
