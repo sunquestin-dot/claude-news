@@ -1616,7 +1616,8 @@ main {
     rateGroup.setAttribute("role", "group");
     rateGroup.setAttribute("aria-label", "読み上げ速度");
     const rateBtns = SPEECH_RATES.map((rate) => {
-      const btn = el("button", "mini-btn", `${rate}x`);
+      const label = rate === 1 ? "1.0x" : `${rate}x`;
+      const btn = el("button", "mini-btn", label);
       btn.type = "button";
       btn.dataset.rate = String(rate);
       btn.setAttribute("aria-pressed", String(rate === speechState.rate));
@@ -1712,8 +1713,12 @@ main {
         chip.addEventListener("click", () => {
           const target = document.getElementById(secId);
           if (!target) return;
+          const topbarEl = document.querySelector("header.topbar");
+          const topbarH = topbarEl ? topbarEl.getBoundingClientRect().height : 56;
+          const tocH = tocNav ? tocNav.getBoundingClientRect().height : 0;
+          const y = Math.max(0, window.scrollY + target.getBoundingClientRect().top - topbarH - tocH - 12);
           const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
           target.focus({ preventScroll: true });
         });
         tocNav.append(chip);
@@ -1772,7 +1777,9 @@ main {
           chip.classList.toggle("is-current", isMatch);
           if (isMatch) {
             chip.setAttribute("aria-current", "location");
-            chip.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+            // ページの縦スクロールを中断しないよう tocNav.scrollLeft のみを安全に調整
+            const targetLeft = chip.offsetLeft - tocNav.clientWidth / 2 + chip.offsetWidth / 2;
+            tocNav.scrollLeft = Math.max(0, targetLeft);
           } else {
             chip.removeAttribute("aria-current");
           }
