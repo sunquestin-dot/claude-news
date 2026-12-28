@@ -209,31 +209,31 @@ const CATEGORY_SPECS = [
   {
     key: "ai",
     sectionName: "AI・開発ツール",
-    selectMax: 7,
-    finalMax: 6,
+    selectMax: 12,
+    finalMax: 12,
     instructions:
-      "**Google系AI（Google Antigravity、Gemini、Google DeepMind、NotebookLM、Google AI Studio、Vertex AI、Google Workspace AI等）を最優先で3〜4本選び**、あわせて Claude / Claude Code や主要LLMの重要動向を1〜2本（合計5〜6本）選ぶ。Google Antigravity と Claude Code の公式リリース・新機能・障害・実践ノウハウは逃さず拾う。tag に製品名（Google Antigravity / Gemini / DeepMind / NotebookLM / Claude Code / Claude 等）を入れる。"
+      "**Google系AI（Google Antigravity、Gemini、Google DeepMind、NotebookLM、Google AI Studio、Vertex AI、Google Workspace AI等）を最優先で厚く拾い**、あわせて Claude / Claude Code や主要LLMの重要な最新動向を本数制限なく選ぶ。Google Antigravity と Claude Code の公式リリース・新機能・障害・実践ノウハウは逃さず拾う。tag に製品名（Google Antigravity / Gemini / DeepMind / NotebookLM / Claude Code / Claude 等）を入れる。"
   },
   {
     key: "tech",
     sectionName: "テック全般",
-    selectMax: 5,
-    finalMax: 4,
+    selectMax: 10,
+    finalMax: 10,
     instructions:
-      "IT業界、新製品、半導体、クラウド、セキュリティ、スタートアップの重要トピック。AI・開発ツール分野と重複しないものを選ぶ。クラウドファンディングや小粒なセール告知よりも、業界動向や開発者・ビジネスパーソンの関心を引く最新ニュースを優先。"
+      "IT業界、新製品、半導体、クラウド、セキュリティ、スタートアップの重要トピック。AI・開発ツール分野と重複しないものを選ぶ。クラウドファンディングや小粒なセール告知よりも、業界動向や開発者・ビジネスパーソンの関心を引く最新ニュースを本数制限なく優先。"
   },
   {
     key: "domestic",
     sectionName: "国内",
-    selectMax: 5,
-    finalMax: 4,
-    instructions: "日本の政治・経済・社会・選挙・災害の最新トップニュース。NHKや大手メディアの一次情報・速報を優先。"
+    selectMax: 10,
+    finalMax: 10,
+    instructions: "日本の政治・経済・社会・選挙・災害の最新トップニュース。NHKや大手メディアの一次情報・速報を本数制限なく優先。"
   },
   {
     key: "hokkaido",
     sectionName: "北海道・札幌",
-    selectMax: 5,
-    finalMax: 4,
+    selectMax: 10,
+    finalMax: 10,
     instructions:
       "北海道・札幌の市政・道政、交通（JR・地下鉄・道路・除雪）、天気・雪・災害、地域経済、暮らしに直結する最新話題。北海道新聞、地元テレビ局（HTB・HBC・STV・UHB・TVh・NHK札幌）、札幌市・北海道の公式発表を優先し、利用者コンテキストの生活圏・移動手段に関係する話題を最優先する。前々日以前の古い天気予報記事は絶対に選ばない。"
   },
@@ -241,60 +241,60 @@ const CATEGORY_SPECS = [
     key: "ntt_nexia",
     sectionName: NEXIA_SECTION_NAME,
     isNexia: true,
-    selectMax: 3,
-    finalMax: 3,
+    selectMax: 10,
+    finalMax: 10,
     instructions:
-      "NTTネクシア（NTT東日本グループのコンタクトセンター会社）専用の独立セクション調査。プレスリリース、受託・導入事例、拠点、採用、イベント、地域活動、表彰、メディア掲載など小さな話題も拾う。対象期間は過去7日間。採用するすべての項目の tag は必ず \"NTTネクシア\" にする。過去7日以内の確実な新情報が無ければ必ず空配列 [] にする。"
+      "NTTネクシア（NTT東日本グループのコンタクトセンター会社）専用の独立セクション調査。プレスリリース、受託・導入事例、拠点、採用、イベント、地域活動、表彰、メディア掲載など小さな話題も漏らさず拾う。対象期間は過去7日間。採用するすべての項目の tag は必ず \"NTTネクシア\" にする。過去7日以内の確実な新情報が無ければ必ず空配列 [] にする。"
   },
   {
     key: "ntt_group",
     sectionName: "NTTグループ",
-    selectMax: 6,
-    finalMax: 4,
+    selectMax: 10,
+    finalMax: 10,
     instructions:
-      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN、量子暗号(PQC)などの事業・技術・通信インフラの最新ニュースを必ず3〜4本しっかり拾う。NTTネクシア単独の話題は別セクションで調査しているためここには入れない。実業団スポーツ結果や無関係なエンタメ・株価記事は絶対に選ばない。"
+      "NTT（持株会社）、NTTドコモ、ドコモビジネス、NTT東日本・西日本、NTTデータ、IOWN、量子暗号(PQC)などの事業・技術・通信インフラの最新ニュースを本数制限なくしっかり拾う。NTTネクシア単独の話題は別セクションで調査しているためここには入れない。実業団スポーツ結果や無関係なエンタメ・株価記事は絶対に選ばない。"
   },
   {
     key: "cx",
     sectionName: "コールセンター・CX",
-    selectMax: 4,
-    finalMax: 3,
+    selectMax: 8,
+    finalMax: 8,
     instructions:
-      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの最新実務ニュース。NTTグループ・NTTネクシア分野と重複しないものを選ぶ。"
+      "コンタクトセンター、コールセンター、CX（顧客体験）、BPO、顧客応対へのAI活用などの最新実務ニュース。NTTグループ・NTTネクシア分野と重複しないものを本数制限なく選ぶ。"
   },
   {
     key: "game",
     sectionName: "ゲーム",
-    selectMax: 7,
-    finalMax: 6,
+    selectMax: 12,
+    finalMax: 12,
     instructions:
-      "**FF14（Lodestone公式トピックス・PLL・イベント・パッチ・ベンチマーク・障害/メンテ等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を最優先で2〜3本拾い**（tag は \"FF14\" や \"スクエニ\"）、あわせてゲーム業界全般の新作・大型アップデート・主要発表を2〜3本（合計4〜6本）選ぶ。大型セール情報は「セール・お得情報」セクションでも扱うため重複に注意。信頼できるゲームメディアや公式発表を優先。「今日は〇〇の発売日」「今日は何の日」のような過去回顧記事は除外。"
+      "**FF14（Lodestone公式トピックス・PLL・イベント・パッチ・ベンチマーク・障害/メンテ等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を最優先で拾い**（tag は \"FF14\" や \"スクエニ\"）、あわせてゲーム業界全般の新作・大型アップデート・主要発表を本数制限なく選ぶ。大型セール情報は「セール・お得情報」セクションでも扱うため重複に注意。信頼できるゲームメディアや公式発表を優先。「今日は〇〇の発売日」「今日は何の日」のような過去回顧記事は除外。"
   },
   {
     key: "parenting",
     sectionName: "子育て",
-    selectMax: 5,
-    finalMax: 3,
+    selectMax: 8,
+    finalMax: 8,
     instructions:
-      "育児関連の制度・政策、少子化対策、保育・教育、小児医療、研究、暮らしに役立つ最新ニュース。利用者コンテキストにある子どもの年齢層に身近な話題を優先。"
+      "育児関連の制度・政策、少子化対策、保育・教育、小児医療、研究、暮らしに役立つ最新ニュース。利用者コンテキストにある子どもの年齢層に身近な話題を本数制限なく優先。"
   },
   {
     key: "deals",
     sectionName: DEALS_SECTION_NAME,
     isDeals: true,
-    selectMax: 7,
-    finalMax: 5,
+    selectMax: 12,
+    finalMax: 12,
     instructions:
-      "Amazon（初売り・タイムセール・スマイルSALE・ポイントアップ等）、楽天（楽天市場・お買い物マラソン・スーパーSALE・初売り等）、ニトリ（初売り・期間限定価格・値下げキャンペーン等）、ゲームセール（Nintendo eShop / Steam / PS Store / Epic無料配布）などの現在開催中・まもなく開催される注目セール・お得情報を3〜5本選ぶ。1つのショップばかりに偏らず、Amazon・楽天・ニトリ・ゲームからバランスよく拾う。終了済みセールや単発の無名商品PRは除外。"
+      "Amazon（初売り・タイムセール・スマイルSALE・ポイントアップ等）、楽天（楽天市場・お買い物マラソン・スーパーSALE・初売り等）、ニトリ（初売り・期間限定価格・値下げキャンペーン等）、ゲームセール（Nintendo eShop / Steam / PS Store / Epic無料配布）などの現在開催中・まもなく開催される注目セール・お得情報を本数制限なく選ぶ。1つのショップばかりに偏らず、Amazon・楽天・ニトリ・ゲームから幅広く拾う。終了済みセールや単発の無名商品PRは除外。"
   },
   {
     key: "outing",
     sectionName: "札幌のおでかけ",
     isOuting: true,
-    selectMax: 9,
-    finalMax: 6,
+    selectMax: 12,
+    finalMax: 12,
     instructions:
-      "ニュースではなく「今日から約2週間以内に開催・開催中の札幌のイベント情報」。平日の版は今日〜次の週末、金曜の版は「今週末」中心。4〜6本で半分以上は子どもと行けるもの（詳しい条件は利用者コンテキスト参照）。季節の大型イベント・展示・グルメ・スポーツ観戦も対象。札幌近郊は大きなものに限る。同じ施設ばかりに偏らないよう多様なスポットを選ぶ。"
+      "ニュースではなく「今日から約2週間以内に開催・開催中の札幌のイベント情報」。平日の版は今日〜次の週末、金曜の版は「今週末」中心。本数制限なく価値のあるイベントを拾い、半分以上は子どもと行けるもの（詳しい条件は利用者コンテキスト参照）。季節の大型イベント・展示・グルメ・スポーツ観戦も対象。札幌近郊は大きなものに限る。同じ施設ばかりに偏らないよう多様なスポットを選ぶ。"
   }
 ];
 
@@ -333,7 +333,7 @@ async function selectCandidatesForCategory({
     const prompt = `今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 対象分野: ${spec.sectionName}${spec.isNexia ? "（NTTネクシア個別調査）" : ""}
 対象期間: ${periodNote}
-上限本数: 最大 ${spec.finalMax} 本（該当する新情報がなければ空配列 []）
+本数: 上限なし（価値のある最新トピックをすべて収録。該当する新情報がなければ空配列 []）
 
 【選定基準】
 ${spec.instructions}
@@ -352,7 +352,7 @@ URLは検索結果に実在する https:// URL のみを返してください。
   "items": [
     {
       "title": "見出し",
-      "summary": "具体的な数値・背景・実用ポイントを含む2〜3文の要約",
+      "summary": "具体的な数値・背景・実用ポイントを含む3〜4文の要約",
       "sources": [{"label": "出典名", "url": "https://..."}],
       "tag": "任意の短い札",
       "followup": false
@@ -367,7 +367,7 @@ URLは検索結果に実在する https:// URL のみを返してください。
       userPrompt: prompt,
       useGrounding: true,
       temperature: 0.2,
-      maxOutputTokens: 2500
+      maxOutputTokens: 3200
     });
     return { mode: "grounding", rawItems: res.data?.items ?? [], groundingChunks: res.groundingChunks };
   }
@@ -384,7 +384,7 @@ URLは検索結果に実在する https:// URL のみを返してください。
   const prompt = `今日の日付（日本時間）: ${dateInfo.label} (${dateInfo.date})
 対象分野: ${spec.sectionName}${spec.isNexia ? "（NTTネクシア個別調査）" : ""}
 対象期間: ${periodNote}
-選ぶトピック数: 最大 ${spec.selectMax} トピック（該当する新しい話題が無ければ空配列 []）
+選ぶトピック数: 上限なし（鮮度が高く価値のある最新トピックを漏らさず選ぶ。該当する新しい話題が無ければ空配列 []）
 
 【選定基準】
 ${spec.instructions}
@@ -421,13 +421,13 @@ ${formatCandidatesForSelection(candidates)}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.15,
-    maxOutputTokens: 1800
+    maxOutputTokens: 2400
   });
 
   const candidateMap = new Map(candidates.map((c, idx) => [`S${idx + 1}`, c]));
   const selectedTopics = [];
 
-  for (const p of Array.isArray(res.data?.picks) ? res.data.picks.slice(0, spec.selectMax) : []) {
+  for (const p of Array.isArray(res.data?.picks) ? res.data.picks : []) {
     const ids = Array.isArray(p?.sourceIds) ? p.sourceIds : [];
     const matchedSources = [];
     const seen = new Set();
@@ -545,17 +545,17 @@ ${PRIVACY_STYLE_GUARD}
 1. **最新情報の鮮度厳守**：公開日時が最も新しいニュースを優先すること。本文を読んで「数日前の古い発表・天気予報」「過去を振り返るまとめ記事」だと判明したものは採用せず落とすこと。
 2. **薄い伝聞の禁止**：「〜と報じられています」「〜が解説されています」「〜が話題です」といった見出しの言い換えだけの要約は禁止。**本文から具体的な数字・バージョン・機能名・金額・日時・原因・対策・影響範囲をしっかり拾って書く**こと。
 3. **読者目線の深い解説（「だから何？」まで書く）**：
-   - **AI・開発ツール**：**Google系AI（Google Antigravity / Gemini / DeepMind / NotebookLM / Vertex AI / Google AI Studio等）を中心に手厚く扱い（3〜4本）**、Claude Code / Anthropic ほか主要LLM（1〜2本）とあわせて計 **5〜6本** 収録する。開発者にとって何がどう変わり、実務のワークフローやコスト・安全性にどう効くかを具体的に書く。
+   - **AI・開発ツール**：**Google系AI（Google Antigravity / Gemini / DeepMind / NotebookLM / Vertex AI / Google AI Studio等）を中心に手厚く扱い**、Claude Code / Anthropic ほか主要LLMも重要トピックを漏らさず収録する。開発者にとって何がどう変わり、実務のワークフローやコスト・安全性にどう効くかを具体的に書く。
    - **北海道・札幌**：雪・交通・除雪・市政ニュースは、運休本数・積雪量・エリア・生活への具体的な影響や確認先まで丁寧に書く。
-   - **NTTグループ／NTTネクシア／コールセンター・CX**：NTTグループ本体（持株・ドコモ・東西・データ・IOWN等）の事業・技術ニュースを **3〜4本** しっかり収録し、事業・技術・現場運用の視点で何が新しいのかを明確に書く。
-   - **ゲーム**：**FF14（Lodestone公式・PLL・イベント・パッチ・ベンチマーク等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を優先して 2〜3 本** 拾い、ゲーム業界全般（2〜3本）とあわせて **4〜6 本** 収録する。
+   - **NTTグループ／NTTネクシア／コールセンター・CX**：NTTグループ本体（持株・ドコモ・東西・データ・IOWN等）の事業・技術ニュースを漏らさず収録し、事業・技術・現場運用の視点で何が新しいのかを明確に書く。
+   - **ゲーム**：**FF14（Lodestone公式・PLL・イベント・パッチ・ベンチマーク等）とスクウェア・エニックス関連（FF・ドラクエ・新作・コラボ等）を優先**し、ゲーム業界全般の注目ニュースも幅広く収録する。
    - **子育て**：制度・支援・小児医療・保育などの具体的な対象・条件・時期・日本や生活への示唆が本文にあれば盛り込む。
 4. **充実した文字量と構成**：各記事の summary は **3〜4 文（160〜240 文字程度）** の読み応えあるボリュームで書く（①要点と具体データ → ②背景・詳細 → ③実務や生活上のポイント）。原文の長い丸写しはせず自分の言葉で明快に整理する。
-5. **本数バランス（ボリューム重視）**：
-   - **AI・開発ツールは 5〜6 本（Google系中心）、NTTグループは 3〜4 本、ゲームは 4〜6 本（FF14・スクエニ優先）**、その他の分野は **2〜4 本** を目安とし、一般ニュース分野合計で **24〜30 本目安** をしっかり収録する。
+5. **本数上限なし（質重視で惜しまず収録）**：
+   - **各分野・全体の記事本数に上限は設けない**。鮮度が高く内容が濃い重要ニュースは、価値のあるものを惜しまずすべて収録すること。
    - 同じ話題が別分野にまたがる場合は最もふさわしい 1 分野だけに残す。
-   - 明らかに古い記事・無関係な記事・既出トピックと重複する記事は落とす。
-   - **NTTネクシア枠（独立セクション「NTTネクシア」）** は本数上限に数えず、「NTTグループ」とは別の独立セクション「NTTネクシア」として出力する（該当候補があれば必ず独立セクション化、無ければ省略）。
+   - 明らかに古い記事・無関係な記事・中身のない記事・既出トピックと重複する記事だけは落とす。
+   - **NTTネクシア枠（独立セクション「NTTネクシア」）** は「NTTグループ」とは別の独立セクション「NTTネクシア」として出力する（該当候補があれば必ず独立セクション化、無ければ省略）。
 6. **出典の厳守**：各記事に必ず元トピック ID（\`topicId\`: "T1" 等）を指定すること。本文にない事実や数字を推測・捏造しないこと。
 
 【既出トピック（重複除外の最終確認）】
@@ -590,7 +590,7 @@ ${dossier}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.3,
-    maxOutputTokens: 20480,
+    maxOutputTokens: 32768,
     thinkingLevel: "low"
   });
 
@@ -672,13 +672,13 @@ ${PRIVACY_STYLE_GUARD}
 ${alreadyCoveredText}
 
 【① セール・お得情報（dealsItems）の執筆ルール（厳守）】
-1. **3〜5 本**を目安に選ぶ（Amazon・楽天・ニトリ・ゲームセール等からバランスよく。**今日以降も開催中、または近日開始のセールだけ**を残し、すでに終了したセールや他セクション掲載済みのセールは絶対に選ばない）。
+1. **本数上限なし**：Amazon・楽天・ニトリ・ゲームセール等から、**今日以降も開催中または近日開始の有益なセール**をバランスよくすべて収録する（終了済みセールや他セクション掲載済みのセールは除外）。
 2. 各項目の summary（3〜4文・150〜230文字程度）には、本文から確実に分かった **①開催期間・日時、②割引率やポイント還元条件、③注目の対象商品・カテゴリ、④事前エントリーやクーポンの要否** を具体的に盛り込む（本文にない条件は推測しない）。
 3. tag は「Amazon」「楽天」「ニトリ」「ゲームセール」「無料配布」「家電・日用品」など分かりやすい 1 つを付ける。
 4. 必ず \`deals\` 候補の \`topicId\` を使うこと。
 
 【② 札幌のおでかけ（outingItems）の執筆ルール（厳守）】
-1. **3〜5 本**を目安に選ぶ（確実に今日以降〜今後約2週間以内に開催・開催中のものだけ。すでに終了したイベントや3か月以上先のイベントは絶対に選ばない）。
+1. **本数上限なし**：確実に今日以降〜今後約2週間以内に開催・開催中の有益なイベントを幅広く収録する（すでに終了したイベントや3か月以上先のイベントは除外）。
 2. **スポット多様性の厳守**：**原則 1 施設につき最大 1 本**とし、同じ動物園・同じ公園ばかりに偏らせず、屋内施設・公園・博物館・商業施設・季節イベントなど異なるスポットをバランスよく組み合わせる。
 3. **半分以上は子どもと行けるもの**（利用者コンテキストにある年齢層で楽しめるか、屋内/屋外、無料・予約不要か、アクセスしやすいかを重視）。
 4. 各イベントの summary（3〜4文・150〜230文字程度）には、本文から確実に読み取れた **①開催日時・期間、②会場・場所・アクセス、③料金、④対象年齢・子ども向けポイント、⑤予約の要否、⑥見どころ** を分かりやすく盛り込む（本文にない項目は推測しない）。
@@ -724,15 +724,15 @@ ${dossier}
     userPrompt: prompt,
     useGrounding: false,
     temperature: 0.25,
-    maxOutputTokens: 20480,
+    maxOutputTokens: 32768,
     thinkingLevel: "low"
   });
 
   console.log(`[writer:deals+outing] 使用モデル: ${res.model}`);
 
-  const parseList = (rawList, expectedFlag, maxLen, defaultTag) => {
+  const parseList = (rawList, expectedFlag, defaultTag) => {
     const out = [];
-    for (const raw of Array.isArray(rawList) ? rawList.slice(0, maxLen) : []) {
+    for (const raw of Array.isArray(rawList) ? rawList : []) {
       const origin = topicMap.get(String(raw?.topicId || "").trim());
       if (!origin || !origin[expectedFlag]) continue;
       const title = String(raw.title || "").trim();
@@ -753,8 +753,8 @@ ${dossier}
   };
 
   return {
-    dealsItems: parseList(res.data?.dealsItems, "isDeals", 5, "セール"),
-    outingItems: parseList(res.data?.outingItems, "isOuting", 6, "おでかけ")
+    dealsItems: parseList(res.data?.dealsItems, "isDeals", "セール"),
+    outingItems: parseList(res.data?.outingItems, "isOuting", "おでかけ")
   };
 }
 
@@ -777,27 +777,6 @@ async function assembleFinalBrief({
     orderedSections.push({ name, items });
   }
 
-  // 一般ニュース分野を30本以内に調整（NTTネクシア・セール・おでかけは別枠）
-  let newsCount = 0;
-  for (const sec of orderedSections) {
-    if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
-    newsCount += sec.items.length;
-  }
-  while (newsCount > 30) {
-    let targetSec = null;
-    let maxLen = 0;
-    for (const sec of orderedSections) {
-      if (!NEWS_SECTION_NAMES.includes(sec.name)) continue;
-      if (sec.items.length > maxLen) {
-        maxLen = sec.items.length;
-        targetSec = sec;
-      }
-    }
-    if (!targetSec || maxLen <= 1) break;
-    targetSec.items.pop();
-    newsCount--;
-  }
-
   const finalSections = orderedSections.filter((s) => s.items.length > 0);
   // NTTネクシアは footer で個別に明記するため、省略リストの重複表示から外す
   const finalOmitted = SECTION_NAMES.filter(
@@ -806,8 +785,8 @@ async function assembleFinalBrief({
   const sectionNamesList = finalSections.map((s) => `${s.name}（${s.items.length}件）`).join("、");
 
   const fridayPickHint = dateInfo.isFriday
-    ? "今日は金曜版なので、最重要ニュース2〜3本に加え、子どもと行ける今週末のおすすめを4つ目に加えてもよい（合計3〜4本）。"
-    : "今日いちばん押さえるべき重要トピックを 3 本、なぜ重要かと生活・仕事への影響が伝わる 1 行ずつで書く（合計 3 本）。";
+    ? "今日は金曜版なので、最重要ニュース2〜3本に加え、子どもと行ける今週末のおすすめを加えてよい（合計3〜5本）。"
+    : "今日いちばん押さえるべき重要トピックを 3〜4 本、なぜ重要かと生活・仕事への影響が伝わる 1 行ずつで書く（合計 3〜4 本）。";
 
   const retryHint =
     retryErrors.length > 0
@@ -841,7 +820,7 @@ ${JSON.stringify(finalSections, null, 2)}
 7. URL、記号（# * | → ・ など）、括弧書き（() （） [] 【】）は絶対に入れない。
 8. 英語の製品名・サービス名は耳で聞いて分かりやすい自然なカタカナにする（例: Claude Code → クロードコード、Antigravity → アンチグラビティ、Gemini → ジェミニ、OpenAI → オープンエーアイ、AI → エーアイ、CX → シーエックス、IOWN → アイオン、JR → ジェイアール、FF14 → ファイナルファンタジーフォーティーン、FFXIV → ファイナルファンタジーフォーティーン、PLL → ピーエルエル）。
 9. NTT は必ず「エヌティーティー」と書く（例: NTTネクシア → エヌティーティーネクシア、NTTドコモ → エヌティーティードコモ、NTT東日本 → エヌティーティー東日本）。
-10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。全体のボリュームは **45〜85 文（約 4〜6 分半の聴きごたえある朝ラジオ風）** にする。
+10. すべての文を必ず「。」で区切る（画面側が「。」で1文ずつ音声再生するため）。改行は入れない。収録記事数に合わせて端折らずしっかり読み上げる。
 
 【出力形式（JSON のみ）】
 {
@@ -856,14 +835,14 @@ ${JSON.stringify(finalSections, null, 2)}
     userPrompt: editorialPrompt,
     useGrounding: false,
     temperature: 0.4,
-    maxOutputTokens: 20480,
+    maxOutputTokens: 32768,
     thinkingLevel: "low"
   });
 
   console.log(`[writer:editorial] 使用モデル: ${res.model}`);
 
   const picks = Array.isArray(res.data?.picks)
-    ? res.data.picks.map((p) => String(p || "").trim()).filter(Boolean).slice(0, dateInfo.isFriday ? 4 : 3)
+    ? res.data.picks.map((p) => String(p || "").trim()).filter(Boolean).slice(0, 5)
     : [];
   if (picks.length === 0 && finalSections[0]?.items?.[0]?.title) {
     picks.push(finalSections[0].items[0].title);
@@ -993,7 +972,7 @@ async function runGenerationAttempt({
         }
       }
       const items = [];
-      for (const raw of (sel.rawItems || []).slice(0, spec.finalMax)) {
+      for (const raw of sel.rawItems || []) {
         const title = String(raw?.title || "").trim();
         const summary = String(raw?.summary || "").trim();
         if (!title || !summary) continue;

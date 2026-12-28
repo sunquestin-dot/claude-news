@@ -3,7 +3,7 @@
 // 固有の接頭辞 "morning-news-" を持つキャッシュだけを管理・削除する。
 
 const CACHE_PREFIX = "morning-news-";
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v3`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v4`;
 const DATA_CACHE = `${CACHE_PREFIX}data-v1`;
 const SHELL_ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 

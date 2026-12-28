@@ -96,8 +96,8 @@ export function validateBrief(brief, options = {}) {
     errors.push("scope が空または短すぎます");
   }
 
-  if (!Array.isArray(brief.picks) || brief.picks.length < 1 || brief.picks.length > 4) {
-    errors.push("picks は 1〜4 件の配列である必要があります");
+  if (!Array.isArray(brief.picks) || brief.picks.length < 1 || brief.picks.length > 5) {
+    errors.push("picks は 1〜5 件の配列である必要があります");
   } else {
     brief.picks.forEach((p, idx) => {
       if (typeof p !== "string" || !p.trim()) {
@@ -116,7 +116,6 @@ export function validateBrief(brief, options = {}) {
 
   // 2. sections の分野名・順序・各記事の検証
   let lastSectionIdx = -1;
-  let totalNewsCount = 0;
   let hasNexiaItem = false;
 
   if (Array.isArray(brief.sections)) {
@@ -185,16 +184,8 @@ export function validateBrief(brief, options = {}) {
         if (sec.name === NEXIA_SECTION_NAME) {
           hasNexiaItem = true;
         }
-
-        if (NEWS_SECTION_NAMES.includes(sec.name)) {
-          totalNewsCount++;
-        }
       }
     }
-  }
-
-  if (totalNewsCount > 32) {
-    errors.push(`一般ニュース分野の本数が多すぎます: ${totalNewsCount}本（上限目安30本）`);
   }
 
   if (!hasNexiaItem && typeof brief.footer === "string" && !brief.footer.includes(NEXIA_NONE_TEXT)) {
